@@ -1,0 +1,2979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub profile</title>
+<link rel="icon" href="data:,">
+<script>
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+document.documentElement.classList.toggle("dark", systemDark.matches);
+</script>
+<style>
+  @font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+  :root {
+    --paper: #f8f6f1; --card: #fdfcf9; --sunken: #f1eee7;
+    --ink: #1b1a17; --muted: #6b675e;
+    --hairline: #e3ded3; --rule-strong: #cbc4b6; --bar: #3d3a34;
+    --calendar-0: #ece8df; --calendar-1: #d4cdbf; --calendar-2: #a9a192; --calendar-3: #6f695e; --calendar-4: #2e2c27;
+    --added: #2f7a46; --removed: #b4473a;
+    --shadow-rest: 0 1px 2px rgba(27, 26, 23, .03);
+    --shadow-raised: 0 1px 2px rgba(27, 26, 23, .04), 0 14px 36px rgba(27, 26, 23, .09);
+    --shadow-tooltip: 0 10px 28px rgba(27, 26, 23, .14);
+    --series-tail-0: #4f4b44; --series-tail-1: #6e685e; --series-tail-2: #8c867a;
+    color-scheme: light;
+  }
+  :root.dark {
+    --paper: #1f1e1c; --card: #262523; --sunken: #2c2b28;
+    --ink: #edebe6; --muted: #a8a397;
+    --hairline: #393734; --rule-strong: #4d4a45; --bar: #d6d2ca;
+    --calendar-0: #2f2e2b; --calendar-1: #48453f; --calendar-2: #6f6a61; --calendar-3: #a5a095; --calendar-4: #e6e3dc;
+    --added: #6fbf86; --removed: #e58373;
+    --shadow-rest: 0 1px 2px rgba(0, 0, 0, .2);
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .38);
+    --shadow-tooltip: 0 12px 32px rgba(0, 0, 0, .45);
+    --series-tail-0: #d6d1c8; --series-tail-1: #b3ada2; --series-tail-2: #918b80;
+    color-scheme: dark;
+  }
+
+  :root {
+    --system: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --font-body: "Manrope", var(--system);
+    --serif-fallback: Georgia, serif;
+    --font-heading: "Bodoni Moda", var(--serif-fallback); --heading-weight: 560; --heading-tracking: -.01em;
+    --heading-variation: "opsz" 24; --figure-opsz: 9;
+    --text-label: 11px; --text-small: 12px; --text-compact: 14px; --text-body: 15px; --text-title: 16px;
+    --text-moment: clamp(28px, 3.6vw, 40px);
+    --tracking-label: .12em; --leading-body: 1.55; --leading-figure: 1.05; --leading-moment: 1.14; --leading-caption: 1.35;
+  }
+
+  :root {
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+    --space-7: 48px; --space-8: 72px; --space-9: 112px;
+    --section-gap: 144px; --lead-gap: var(--space-8); --moment-after: var(--space-7); --card-gap: var(--space-6);
+    --card-pad: 40px; --card-pad-end: var(--space-6); --tile-pad: var(--space-6);
+    --radius: 12px; --radius-small: 6px; --hairline-width: 1px;
+  }
+
+  :root {
+    --column-width: 1032px; --page-gutter: var(--space-5);
+    --rail-width: 300px; --rail-gap: var(--space-6); --rail-tab: 28px; --rail-tab-edge: 22px; --rail-tab-bottom: 18vh; --rail-drawer: 360px; --rail-fade: var(--space-4);
+    --text-rail-moment: 24px; --view-top: var(--space-5);
+    --rail-top: var(--view-top); --rail-height: calc(100dvh - var(--rail-top) - var(--space-5));
+    --page-width: calc(var(--column-width) + 2 * var(--page-gutter));
+    --layer-menu: 4; --layer-rail: 20; --layer-tooltip: 30;
+    --scrim: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  @media (min-width: 1140px) {
+    :root { --page-width: calc(var(--column-width) + var(--rail-gap) + var(--rail-width) + 2 * var(--page-gutter)); }
+    :root[data-upstream="none"] { --page-width: calc(var(--column-width) + 2 * var(--page-gutter)); }
+  }
+
+  :root {
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --motion-reveal: 650ms; --motion-hover: 200ms; --motion-press: 120ms; --motion-theme: 360ms;
+    --stagger: 60ms; --reveal-shift: 18px; --press-scale: .97; --lift: -3px; --lift-small: -2px;
+    --glide: 70ms; --motion-slide: 380ms; --motion-swap: 240ms; --motion-layout: 520ms; --motion-scroll: 700ms;
+    --dim: .32; --dim-bar: .3;
+    --focus-width: 2px; --focus-offset: 3px; --focus-rest: 7px;
+    --focus-transition: outline-color var(--motion-hover) var(--ease-out), outline-offset var(--motion-hover) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --motion-reveal: 0ms; --motion-hover: 0ms; --motion-press: 0ms; --motion-theme: 0ms;
+            --stagger: 0ms; --reveal-shift: 0px; --press-scale: 1; --lift: 0px; --lift-small: 0px;
+            --glide: 0ms; --motion-slide: 0ms; --motion-swap: 0ms; --motion-layout: 0ms; --motion-scroll: 0ms; --focus-rest: var(--focus-offset); }
+    *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+
+  .reveal {
+    --reveal-delay: calc(var(--reveal-index, 0) * var(--stagger));
+    --reveal-transition: opacity var(--motion-reveal) var(--ease-out) var(--reveal-delay), transform var(--motion-reveal) var(--ease-out) var(--reveal-delay);
+    opacity: 0; transform: translateY(var(--reveal-shift)); transition: var(--reveal-transition);
+  }
+  .reveal.shown { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: var(--text-body)/var(--leading-body) var(--font-body);
+         -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  a { color: inherit; text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--hairline-width) no-repeat;
+      transition: background-size var(--motion-hover) var(--ease-out), var(--focus-transition); }
+  a:hover, a:focus-visible { background-size: 100% var(--hairline-width); }
+  :where(a, button, [tabindex]) { outline: var(--focus-width) solid transparent; outline-offset: var(--focus-rest); }
+  :focus-visible { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset); border-radius: var(--radius-small); }
+  main { max-width: var(--page-width); margin: 0 auto; padding: var(--space-6) var(--page-gutter) var(--space-9); }
+  h1, h2, h3 { font-weight: 600; margin: 0; }
+  h3 { font-size: var(--text-title); letter-spacing: -.005em; }
+  .muted { color: var(--muted); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden;
+                     clip-path: inset(50%); white-space: nowrap; }
+  .number { font-variant-numeric: tabular-nums lining-nums; }
+  .kicker, .label { font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+
+  .flow > .section-head { margin-top: var(--section-gap); }
+  .section-head > h2.kicker { padding-top: var(--space-3); border-top: var(--hairline-width) solid var(--ink); }
+  .layout { margin-top: calc(var(--lead-gap) / 2 + var(--type-room)); }
+  .flow { min-width: 0; }
+  .flow > .section-head:first-child { margin-top: 0; }
+  .moment { margin: var(--space-4) 0 var(--moment-after); max-width: 22em;
+            font: var(--heading-weight) var(--text-moment)/var(--leading-moment) var(--font-heading);
+            font-variation-settings: var(--heading-variation); letter-spacing: var(--heading-tracking); color: var(--muted); text-wrap: balance; }
+  .moment { font-variation-settings: "opsz" var(--figure-opsz); }
+  .moment .count { color: var(--ink); }
+  .count { font-variant-numeric: lining-nums; }
+
+  :root { --motion-count: 600ms; --count-lead: 140ms; --count-blur: 6px; --count-rise: .2em; --count-spread: .16em; }
+  .count-ink { display: inline-block; --count-delay: calc(var(--reveal-delay, 0ms) + var(--count-lead)); }
+  @keyframes count-soft { from { opacity: 0; filter: blur(var(--count-blur)); translate: 0 var(--count-rise); } }
+  @keyframes count-track { from { translate: calc((var(--c) - (var(--n) - 1) / 2) * var(--count-spread)) 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .count-char { display: inline-block; }
+    .reveal.shown .count-ink { animation: count-soft var(--motion-count) var(--ease-out) var(--count-delay) backwards; }
+    .reveal.shown .count-char { animation: count-track var(--motion-count) var(--ease-out) var(--count-delay) backwards; }
+  }
+
+  :root { --split-scale: .48; --split-slant: .9em; --split-gap: .45em; --split-row-gap: .1em;
+          --split-ink: color-mix(in srgb, var(--muted) 70%, var(--rule-strong)); }
+  @media (max-width: 600px) { :root { --split-scale: .6; } }
+  .split-whole { white-space: nowrap; }
+  .split { display: inline-grid; grid-template-columns: var(--split-slant) auto; grid-template-rows: auto auto; column-gap: var(--split-gap); row-gap: var(--split-row-gap);
+           margin-left: var(--split-gap); vertical-align: middle; font-size: calc(var(--split-scale) * 1em); line-height: var(--leading-caption);
+           letter-spacing: 0; white-space: nowrap; }
+  .split-high { grid-area: 1 / 2; }
+  .split-low { grid-area: 2 / 2; }
+  .split-rule { grid-area: 1 / 1 / 3 / 2; width: 100%; height: 100%; overflow: visible; }
+  .split-rule polyline { fill: none; stroke: var(--split-ink); stroke-width: var(--hairline-width); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  @media (prefers-reduced-motion: no-preference) {
+    .split-rule { --split-bleed: calc(-1 * var(--hairline-width)); clip-path: inset(var(--split-bleed) 100% var(--split-bleed) var(--split-bleed));
+                  transition: clip-path var(--motion-draw) var(--ease-out) calc(var(--reveal-delay, 0ms) + var(--count-lead)); }
+    .reveal.shown .split-rule { clip-path: inset(var(--split-bleed)); }
+  }
+  .has-detail { cursor: default; border-radius: var(--radius-small); }
+  :is(span, h3).has-detail { background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 0 var(--hairline-width) no-repeat;
+                             transition: background-size var(--motion-hover) var(--ease-out), var(--focus-transition); }
+  :is(span, h3).has-detail:is(:hover, :focus-visible) { background-size: 100% var(--hairline-width); }
+
+  button { font: inherit; color: var(--ink); background: var(--card); border: var(--hairline-width) solid var(--hairline);
+                   border-radius: var(--radius-small); padding: var(--space-1) var(--space-3);
+                   transition: background-color var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out),
+                               color var(--motion-hover) var(--ease-out), transform var(--motion-press) var(--ease-out), var(--focus-transition); }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--rule-strong); }
+  button:active { transform: scale(var(--press-scale)); }
+
+  :root { --text-name: 64px; --text-figure: 32px; --text-anchor: 52px; --text-subtitle: 20px; --type-room: 10px;
+          --masthead-gap: var(--space-4); --masthead-column-gap: var(--space-7); --window-gap: var(--space-3); --figures-gap: var(--space-7);
+          --anchor-pad: var(--space-5); --anchor-caption: 10em; --figure-min: 6.5em;
+          --window-clear: var(--space-3); --masthead-card-clear: var(--space-2); }
+  .masthead { display: grid; column-gap: var(--masthead-column-gap); align-items: last baseline;
+              padding-top: calc(var(--space-4) + var(--lead-gap) / 2 - var(--type-room)); border-top: var(--hairline-width) solid var(--ink); }
+  .identity, .figures { display: contents; }
+  .name, .links { justify-self: start; }
+  .name { grid-area: name; font: var(--heading-weight) var(--text-name)/var(--leading-figure) var(--font-heading);
+          font-variation-settings: var(--heading-variation); letter-spacing: var(--heading-tracking); }
+  .links { grid-area: links; min-width: 0; margin: 0; font-size: var(--text-small); color: var(--muted); }
+  :root { --font-quote: "Fraunces", var(--serif-fallback); --text-quote: 16.5px; --quote-scale: 1;
+          --quote-width: 17em; --leading-quote: 1.3; --quote-by-gap: var(--space-1); --quote-long-scale: .9; --quote-long-measure: 26;
+          --quote-long-width: calc(var(--quote-long-measure) * 1em); }
+  .quote.long { --quote-scale: var(--quote-long-scale); --quote-width: var(--quote-long-width); --balloon-width: var(--balloon-long-width); --balloon-scale: var(--balloon-long-scale); }
+  .quote { grid-area: quote; min-width: 0; width: fit-content; max-width: var(--quote-width); margin: 0; color: var(--muted);
+           font: italic 400 calc(var(--quote-scale) * var(--text-quote))/var(--leading-quote) var(--font-quote);
+           font-synthesis: none; text-wrap: pretty; }
+  .quote blockquote { display: inline; margin: 0; }
+  .quote blockquote::before { content: "\201C" / ""; }
+  .quote blockquote::after { content: "\201D" / ""; }
+  .quote figcaption { display: block; margin-top: var(--quote-by-gap); font: 400 var(--text-small)/1.4 var(--font-body);
+                      color: var(--muted); }
+  .quote-by, .quote-cite, .quote-status { white-space: nowrap; }
+  .quote-by::before { content: "\2014\2009" / ""; }
+  .quote-status { font-size: .85em; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .quote-status::before { content: "\2002\00B7\2002" / ", "; }
+  :root { --balloon-gap: calc(var(--hover-card-bleed-x) + var(--balloon-tail) + var(--space-1)); --balloon-tail: 13px;
+          --balloon-radius: 16px; --balloon-width: 20em; --balloon-scale: .9; --balloon-long-width: 24em; --balloon-long-scale: .82; --balloon-linger: 220ms; --balloon-shift: -6px; --balloon-surface: var(--card);
+          --balloon-edge: color-mix(in srgb, var(--shadow-hover-tone) 22%, transparent);
+          --balloon-shadow: drop-shadow(0 0 .5px var(--balloon-edge)) drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-hover-tone) var(--shadow-hover-near), transparent))
+                            drop-shadow(0 8px 14px color-mix(in srgb, var(--shadow-hover-tone) var(--shadow-hover-far), transparent)); }
+  :root.dark { --balloon-edge: color-mix(in srgb, #fff 14%, transparent); }
+  :root.language-picked { --balloon-surface: color-mix(in srgb, var(--picked-language) calc(1.4 * var(--tint-glaze)), var(--card)); }
+  @media (hover: hover) and (pointer: fine) and (min-width: 1180px) {
+    @supports (anchor-name: --name) {
+      .masthead { position: relative; }
+      .name { anchor-name: --name; }
+      :root .masthead.balloon .quote, :root .masthead .quote.probe {
+        position: absolute; position-anchor: --name; z-index: var(--layer-menu);
+        left: calc(anchor(right) + var(--balloon-gap)); bottom: calc(anchor(bottom) + var(--space-1));
+        right: calc(anchor(--window-ink left) + var(--space-4));
+        max-width: var(--balloon-width); --quote-scale: var(--balloon-scale); padding: var(--space-2) var(--space-4) var(--space-3);
+        width: fit-content; margin: 0;
+        border-radius: var(--balloon-radius); background: var(--balloon-surface); filter: var(--balloon-shadow); color: var(--ink);
+        opacity: 0; visibility: hidden; transform: none; translate: var(--balloon-shift) 0;
+        transition: opacity var(--motion-card-out) var(--ease-soft) var(--balloon-linger), translate var(--motion-card-out) var(--ease-soft) var(--balloon-linger),
+                    visibility 0s linear calc(var(--motion-card-out) + var(--balloon-linger)), background-color var(--motion-hover) var(--ease-out); }
+      :root .masthead.balloon .quote::before {
+        display: block; inset: auto; left: calc(1px - var(--balloon-tail)); bottom: var(--space-3);
+        width: calc(var(--balloon-tail) + var(--space-2)); height: calc(2 * var(--balloon-tail)); z-index: auto;
+        border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: var(--balloon-surface);
+        clip-path: polygon(0 100%, 100% 0, 100% 62%); transition: none; }
+      :root .masthead.balloon .quote::after { display: none; }
+      :root .masthead.balloon .name:is(:hover, :focus-visible) ~ .quote, :root .masthead.balloon .quote:hover {
+        opacity: 1; visibility: visible; translate: 0 0;
+        transition: opacity var(--motion-card-in) var(--ease-soft), translate var(--motion-card-in) var(--ease-soft), visibility 0s, background-color var(--motion-hover) var(--ease-out); }
+      :root .masthead.balloon .quote-spoken { display: block; }
+    }
+  }
+  .quote-spoken { display: none; }
+  :root { --brand-github: #8250df; --brand-linkedin: #0a66c2; --brand-mark-gap: .4em; }
+  :root.dark { --brand-github: #a371f7; --brand-linkedin: #70b5f9; }
+  .brand-github { color: var(--brand-github); }
+  .brand-linkedin { color: var(--brand-linkedin); }
+  .brand-mark { display: inline-block; width: .72em; height: .72em; width: 1cap; height: 1cap; margin-right: var(--brand-mark-gap);
+                vertical-align: baseline; fill: currentColor; }
+  .window { grid-area: window; display: grid; row-gap: var(--window-gap); min-width: 0; }
+  .window-title { margin: 0; }
+  .window-figures { anchor-name: --window-ink; display: flex; flex-wrap: wrap; column-gap: var(--figures-gap); row-gap: var(--space-2); }
+  .figure { display: flex; flex-direction: column; gap: var(--space-1); border-radius: 0; }
+  .figure-value { font: var(--heading-weight) var(--text-figure)/var(--leading-figure) var(--font-heading); letter-spacing: var(--heading-tracking);
+                  font-variation-settings: "opsz" var(--figure-opsz);
+                  font-variant-numeric: lining-nums; white-space: nowrap; transition: translate var(--motion-hover) var(--ease-out); }
+  .figure-caption { font-size: var(--text-small); line-height: var(--leading-caption); color: var(--muted); }
+  .figure { transition: var(--reveal-transition, opacity 0s), var(--focus-transition); }
+  .figure-caption { transition: color var(--motion-hover) var(--ease-out); }
+  .figure:is(:hover, :focus-visible) .figure-value { translate: 0 var(--lift-small); }
+  .figure:is(:hover, :focus-visible) .figure-caption { color: var(--ink); }
+  .figure.anchor { grid-area: anchor; align-self: stretch; justify-content: center; align-items: center; text-align: center;
+                   padding-inline: calc(var(--anchor-rule-inset) + var(--hairline-width) + var(--anchor-pad)) var(--anchor-pad); }
+  .anchor .figure-value { font-size: var(--text-anchor); }
+  .anchor .figure-caption { max-width: var(--anchor-caption); text-wrap: balance; }
+  .masthead::after { content: ""; grid-area: anchor; justify-self: start; align-self: stretch;
+                     margin-left: var(--anchor-rule-inset); border-left: var(--hairline-width) solid var(--anchor-rule); transform-origin: top; }
+  :root { --anchor-track: auto; --anchor-rule-inset: 0px; --anchor-rule: var(--hairline); }
+  @media (min-width: 1140px) {
+    :root:not([data-upstream="none"]) { --anchor-track: var(--rail-width); --anchor-rule-inset: var(--rail-dot-room); --anchor-rule: var(--timeline-rule);
+                                       --anchor-pad: var(--space-4); }
+  }
+  .window-title {
+    font: italic var(--heading-weight) var(--text-subtitle)/var(--leading-figure) var(--font-heading); font-synthesis: none;
+    letter-spacing: var(--heading-tracking); color: var(--muted); }
+
+  :root {
+    --side: "name window anchor" 1fr "quote window anchor" auto "links window anchor" auto / minmax(var(--identity-track), auto) minmax(0, 1fr) var(--anchor-track);
+    --stacked: "name anchor" auto "quote anchor" auto "links anchor" auto "window anchor" auto / minmax(0, 1fr) var(--anchor-track);
+    --phone: "name" "quote" "links" "window" "anchor" / minmax(0, 1fr);
+    --identity-track: calc(var(--quote-long-measure) * var(--quote-long-scale) * var(--text-quote)); }
+  .masthead { grid-template: var(--side); row-gap: var(--space-1); }
+  .quote, .links { margin-top: var(--space-1); }
+  @media (min-width: 1180px) {
+    .window { align-self: stretch; align-content: center; justify-content: center; grid-template-columns: auto;
+              margin-inline: calc(var(--hover-card-bleed-x) + var(--masthead-card-clear) - var(--masthead-column-gap))
+                             calc(var(--masthead-card-clear) - var(--masthead-column-gap) - var(--anchor-rule-inset));
+              padding-inline: calc(var(--anchor-pad) - var(--masthead-card-clear)); }
+    :root:has(.masthead.balloon) { --identity-track: 0px; }
+    .masthead.balloon .window { padding-inline-end: calc(var(--anchor-pad) - var(--masthead-card-clear) + var(--hover-card-bleed-x) + var(--anchor-rule-inset)); }
+  }
+
+  @keyframes rule-draw { from { scale: var(--rule-draw); } }
+  .masthead::after { --rule-draw: 1 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead:has(.anchor.reveal.shown)::after {
+      animation: rule-draw var(--motion-draw) var(--ease-out) calc(var(--reveal-delay, 0ms) + var(--count-lead)) backwards; }
+  }
+
+  @media (max-width: 1179.98px) {
+    :root { --text-name: 60px; --text-figure: 26px; --text-anchor: 48px; --figures-gap: var(--space-5); }
+    :root .masthead { grid-template: var(--stacked); }
+    :root .window { margin-top: var(--window-clear); }
+    :root .window-figures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--figure-min), 1fr); }
+    :root .window .figure { flex-direction: column; align-items: start; gap: var(--space-1); }
+    :root .window .figure-caption { font-size: var(--text-small); }
+  }
+  @media (max-width: 720px) {
+    :root { --text-name: 40px; --text-figure: 24px; --text-anchor: 34px; --figures-gap: var(--space-4); --figure-min: 0px;
+            --section-gap: var(--space-8); --lead-gap: var(--space-7); --moment-after: var(--space-6); --card-gap: var(--space-5);
+            --card-pad: var(--space-6); --card-pad-end: var(--space-5); --tile-pad: var(--space-5); }
+    :root .masthead { grid-template: var(--phone); }
+    :root .masthead { row-gap: var(--masthead-gap); }
+    :root :is(.quote, .window) { margin: 0; }
+    :root { --quote-width: none; --quote-long-width: none; }
+    :root .links { margin-top: calc(var(--space-1) - var(--masthead-gap)); padding-top: 0; }
+    .figure.anchor { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: start; column-gap: var(--space-3);
+                     text-align: start; padding: var(--space-3) 0 0; }
+    .anchor .figure-caption { max-width: none; }
+    .masthead::after { justify-self: stretch; align-self: start; border-left: 0; border-top: var(--hairline-width) solid var(--hairline);
+                      transform-origin: left; --rule-draw: 0 1; }
+  }
+
+  .card { border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius); padding: var(--card-pad) var(--card-pad) var(--card-pad-end);
+          margin-top: var(--card-gap); background: var(--card-surface); box-shadow: var(--shadow-rest);
+          transition: var(--reveal-transition, opacity 0s), border-color var(--motion-hover) var(--ease-out), box-shadow var(--motion-hover) var(--ease-out); }
+  .card:is(:hover, :focus-within) { border-color: var(--rule-strong); box-shadow: var(--shadow-raised); }
+
+  :root { --light-lift: .5; --light-strength: .24; --light-settle: 150ms; --light-tint-settle: 180ms; --glass: 72%; --card-surface: var(--card);
+          --light-neutral: var(--muted); --light-neutral-strength: .55; }
+  :root.dark { --light-lift: .12; --light-strength: .15; --glass: 88%; --light-neutral: #ffffff; --light-neutral-strength: 1; }
+  :root[data-lit] { --card-surface: color-mix(in srgb, var(--card) var(--glass), transparent); }
+  .light { display: none; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  :root[data-lit] .light { display: block; }
+  .card { position: relative; }
+
+  :root { --hover-card-bleed-y: var(--space-2); --hover-card-bleed-x: var(--space-3);
+          --motion-card-in: 200ms; --motion-card-out: 280ms; --ease-soft: cubic-bezier(.25, .1, .25, 1);
+          --shadow-hover-tone: rgb(27, 26, 23); --shadow-hover-near: 4%; --shadow-hover-far: 7%; }
+  :root.dark { --shadow-hover-tone: #000; --shadow-hover-near: 25%; --shadow-hover-far: 32%; }
+  @media (prefers-reduced-motion: reduce) { :root { --motion-card-in: 0ms; --motion-card-out: 0ms; } }
+  .hover-card { position: relative; }
+  .hover-card::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+                        inset: calc(-1 * var(--hover-card-bleed-y)) calc(-1 * var(--hover-card-bleed-x));
+                        border-radius: var(--radius); background: var(--card);
+                        opacity: 0; transition: opacity var(--motion-card-out) var(--ease-soft); }
+  :root { --tint-glaze: 12%; }
+  :root.dark { --tint-glaze: 13%; }
+  .hover-card::after { content: ""; position: absolute; pointer-events: none; display: none;
+                       inset: calc(-1 * var(--hover-card-bleed-y)) calc(-1 * var(--hover-card-bleed-x)); border-radius: var(--radius);
+                       background: color-mix(in srgb, var(--picked-language) var(--tint-glaze), transparent); mix-blend-mode: multiply;
+                       opacity: 0; transition: opacity var(--motion-card-out) var(--ease-soft); }
+  :root.dark .hover-card::after { mix-blend-mode: screen; }
+  :root.language-picked .hover-card::after { display: block; }
+  .hover-card:focus-visible::before, .hover-card:focus-visible::after { opacity: 1; transition-duration: var(--motion-card-in); }
+  .hover-card:has(:focus-visible)::before, .hover-card:has(:focus-visible)::after { opacity: 1; transition-duration: var(--motion-card-in); }
+  @media (hover: hover) and (pointer: fine) { .hover-card:hover::before, .hover-card:hover::after { opacity: 1; transition-duration: var(--motion-card-in); } }
+  .figure.anchor.hover-card::before, .figure.anchor.hover-card::after {
+    inset-inline: calc(var(--anchor-rule-inset) + var(--hairline-width) + var(--masthead-card-clear)) var(--masthead-card-clear); }
+  @media (max-width: 720px) {
+    .figure.anchor.hover-card::before, .figure.anchor.hover-card::after {
+      inset: calc(var(--hairline-width) + var(--space-1)) calc(-1 * var(--hover-card-bleed-x)) calc(-1 * var(--hover-card-bleed-y)); }
+  }
+  @media (min-width: 1180px) { .window.hover-card::before, .window.hover-card::after { inset-inline: 0; } }
+  .rail .hover-card { --hover-card-bleed-x: var(--space-2); }
+  .name.hover-card { --hover-card-bleed-y: calc(var(--space-2) + .25em); }
+
+  .leaving { position: absolute; margin: 0; pointer-events: none; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+               padding-bottom: var(--space-3); margin-bottom: var(--space-5); border-bottom: var(--hairline-width) solid var(--hairline); }
+  .card-head .muted { font-size: var(--text-small); text-align: right; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--card-gap); }
+  svg.chart { display: block; width: 100%; height: auto; max-height: var(--chart-height); overflow: visible; transition: var(--focus-transition); }
+  .chart-scroll { --scroll-bleed: calc(var(--focus-offset) + var(--focus-width));
+                  overflow-x: auto; overflow-y: hidden; padding: var(--scroll-bleed); margin: calc(-1 * var(--scroll-bleed)); }
+  .chart-scroll svg.chart { min-width: var(--chart-natural); }
+  svg.chart text { font-family: var(--font-body); fill: var(--muted); font-size: var(--text-label); font-variant-numeric: tabular-nums; }
+  svg.chart .label { fill: var(--ink); }
+  svg.chart .hit { fill: transparent; cursor: default; }
+  svg.chart :is(rect, circle, path, line, text, g) { transition: opacity var(--motion-hover) var(--ease-out); }
+  svg.chart stop { transition: stop-opacity var(--motion-hover) var(--ease-out); }
+
+  :root { --grid-dash: 2 4; --divider-dash: 0 4; --divider-width: 1.25; --area-opacity: .12; --axis-text: 10px;
+          --line-width: 2; --line-focus-width: 2.75; --area-focus-boost: 2.5; }
+  :root.dark { --area-opacity: .07; }
+  svg.chart .axis { font-size: var(--axis-text); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  svg.chart .grid { stroke: var(--hairline); stroke-dasharray: var(--grid-dash); }
+  svg.chart .baseline { stroke: var(--rule-strong); }
+  svg.chart .divider { fill: none; stroke: var(--rule-strong); stroke-width: var(--divider-width); stroke-dasharray: var(--divider-dash); stroke-linecap: round; }
+  svg.chart .divider:is(.year, .month) { stroke-dasharray: none; stroke-width: var(--hairline-width); }
+  svg.chart .line { fill: none; stroke-width: var(--line-width); stroke-linejoin: round; stroke-linecap: round; }
+  svg.chart .area-top { stop-opacity: var(--area-opacity); }
+  svg.chart .area-bottom { stop-opacity: 0; }
+  svg.chart .crosshair { stroke: var(--rule-strong); opacity: 0; }
+  svg.chart .crosshair.visible { opacity: 1; }
+  svg.chart .point { opacity: 0; stroke: var(--card); stroke-width: 2; }
+  svg.chart .points.active .point { opacity: 1; }
+  svg.chart .point.hollow { fill: var(--card); }
+  svg.chart .bar { fill: var(--bar); }
+  svg.chart .cell { stroke: var(--ink); stroke-width: 1.5; stroke-opacity: 0; }
+  svg.chart .cell.active { stroke-opacity: 1; }
+  :root { --calendar-tint-1: 42%; --calendar-tint-2: 62%; --calendar-tint-3: 82%; --calendar-tint-4: 100%; --key-swatch: 8px;
+          --calendar-other-line: var(--calendar-3); --calendar-other-ground: var(--calendar-1); --calendar-hatch: 3px; --calendar-hatch-line: 1px;
+          --calendar-other-fill: repeating-linear-gradient(135deg, var(--calendar-other-line) 0 var(--calendar-hatch-line),
+                                                           var(--calendar-other-ground) var(--calendar-hatch-line) var(--calendar-hatch)); }
+  svg.chart .cell-tint { pointer-events: none; }
+  svg.chart .cell.tinted { fill-opacity: 0; }
+  .calendar-key { padding-top: var(--space-4); }
+  .calendar-key ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; padding: 0;
+                     list-style: none; font-size: var(--text-small); color: var(--muted); }
+  .calendar-key li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .calendar-key .swatch { width: var(--key-swatch); height: var(--key-swatch); flex: none; }
+
+  svg.chart .line { transition: opacity var(--motion-hover) var(--ease-out), stroke-width var(--motion-hover) var(--ease-out); }
+  svg.chart .line.focus { stroke-width: var(--line-focus-width); }
+  svg.chart linearGradient.focus .area-top { stop-opacity: calc(var(--area-opacity) * var(--area-focus-boost)); }
+  svg.chart.focusing :is(.line, .area, .legend-item):not(.focus) { opacity: var(--dim); }
+  svg.chart.focusing .points.active .point:not(.focus) { opacity: var(--dim); }
+  svg.chart.focusing .bar:not(.active) { opacity: var(--dim-bar); }
+  svg.chart .legend-item { cursor: default; outline: none; }
+  svg.chart .legend-hit { fill: transparent; stroke: var(--ink); stroke-width: var(--focus-width); stroke-opacity: 0;
+                          transition: stroke-opacity var(--motion-hover) var(--ease-out); }
+  svg.chart .legend-item:focus-visible .legend-hit { stroke-opacity: 1; }
+
+  :root { --motion-draw: 700ms; --motion-cell: 400ms; --wave-step: 5ms; --chart-lead: 80ms; --cell-start: .35; }
+  @media (prefers-reduced-motion: reduce) { :root { --motion-draw: 0ms; --motion-cell: 0ms; --wave-step: 0ms; --chart-lead: 0ms; } }
+  svg.chart { --chart-delay: calc(var(--reveal-delay, 0ms) + var(--chart-lead)); }
+  svg.chart :is(.sweep, .grow-x) { transform-box: fill-box; transform-origin: 0 50%; }
+  svg.chart .grow-y { transform-box: fill-box; transform-origin: 50% 100%; }
+  svg.chart .cell { transform-box: fill-box; transform-origin: center; --wave-delay: calc(var(--chart-delay) + var(--wave, 0) * var(--wave-step)); }
+  svg.chart :is(.grow-x, .grow-y, .after) { --mark-delay: calc(var(--chart-delay) + var(--i, 0) * var(--stagger)); }
+  @media (prefers-reduced-motion: no-preference) {
+    svg.chart .line { stroke-dasharray: 1 2; stroke-dashoffset: 1;
+                      transition: stroke-dashoffset var(--motion-draw) var(--ease-out) var(--chart-delay), opacity var(--motion-hover) var(--ease-out),
+                                  stroke-width var(--motion-hover) var(--ease-out); }
+    svg.chart .sweep { transform: scaleX(0); transition: transform var(--motion-draw) var(--ease-out) var(--chart-delay); }
+    svg.chart .grow-x { transform: scaleX(0); transition: transform var(--motion-reveal) var(--ease-out) var(--mark-delay), opacity var(--motion-hover) var(--ease-out); }
+    svg.chart .grow-y { transform: scaleY(0); transition: transform var(--motion-reveal) var(--ease-out) var(--mark-delay), opacity var(--motion-hover) var(--ease-out); }
+    svg.chart .after { opacity: 0; transition: opacity var(--motion-reveal) var(--ease-out) calc(var(--mark-delay) + var(--motion-reveal) / 2); }
+    svg.chart .cell { opacity: 0; transform: scale(var(--cell-start));
+                      transition: opacity var(--motion-cell) var(--ease-out) var(--wave-delay), transform var(--motion-cell) var(--ease-out) var(--wave-delay),
+                                  stroke-opacity var(--motion-press) var(--ease-out); }
+    svg.chart.drawn .line { stroke-dashoffset: 0; }
+    svg.chart.drawn :is(.sweep, .grow-x, .grow-y, .cell) { transform: none; }
+    svg.chart.drawn :is(.after, .cell) { opacity: 1; }
+  }
+
+  .tooltip { position: fixed; left: 0; top: 0; will-change: translate; z-index: var(--layer-tooltip); pointer-events: none; min-width: 180px; max-width: 300px; padding: var(--space-3) var(--space-3);
+             background: var(--card); border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius-small); box-shadow: var(--shadow-tooltip);
+             font-size: var(--text-small); opacity: 0; transform: translateY(var(--space-1));
+             transition: opacity var(--motion-press) var(--ease-out), transform var(--motion-press) var(--ease-out); }
+  .tooltip.visible { opacity: 1; transform: none; }
+  .tooltip .title { font-weight: 600; margin-bottom: var(--space-2); }
+  .tooltip .row { display: grid; grid-template-columns: 12px 1fr auto; gap: 6px; align-items: center; }
+  .tooltip .row.plain { grid-template-columns: 1fr auto; }
+  .tooltip .row + .row { margin-top: 2px; }
+  .tooltip .swatch { width: 10px; height: 3px; border-radius: 2px; }
+  .tooltip .row.focus { font-weight: 600; }
+  .tooltip .row.dim { color: var(--muted); }
+  .tooltip .note { margin-top: 6px; }
+
+  :root { --strip-width: 30px; --strip-gap: var(--space-3); --label-spread-max: 1em; --label-leading: 1; --label-word: .5em;
+          --pick-option-pad: 6px; --pick-gap: 2px;
+          --motion-swipe: 420ms; --motion-swipe-out: 260ms; --pick-stagger: 16ms; --pick-linger: 260ms;
+          --pick-shift: calc(-1 * var(--space-3)); --pick-tint: 14%; --pick-tint-hover: 22%; --pick-tint-touch: 7%; --pick-marker: 3px; --pick-marker-height: 12px;
+          --pick-marker-grow: 18px; --pick-column: 148px; --pick-clip-room: var(--space-7); }
+  :root.dark { --pick-tint: 24%; --pick-tint-hover: 34%; --pick-tint-touch: 12%; }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --motion-swipe: 0ms; --motion-swipe-out: 0ms; --pick-stagger: 0ms; --pick-linger: 0ms; --pick-shift: 0px; }
+  }
+  .picked { display: grid; grid-template-columns: var(--strip-width) minmax(0, 1fr); column-gap: var(--strip-gap); }
+  .card + .picked { margin-top: var(--card-gap); }
+  .picked-content { position: relative; min-width: 0; }
+  .picked-content > :first-child { margin-top: 0; }
+  .picked > .picker.reveal, .picked-content > .card.reveal { --reveal-delay: 0s; }
+  .picked > .picker.reveal { transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .picked:has(> .picked-content > .card.reveal:first-child:not(.shown)) > .picker.reveal { opacity: 0; transform: translateY(var(--reveal-shift)); }
+    .picked:has(> .picked-content > .card.reveal:first-child.shown) > .picker.reveal { opacity: 1; }
+  }
+  .picker { position: relative; z-index: var(--layer-menu); contain: size; }
+  .picker-strip { position: relative; height: 100%; padding-right: var(--scope-width); overflow: clip;
+                  background: var(--strip-surface); border: var(--hairline-width) solid var(--hairline); border-right: 0;
+                  box-shadow: var(--shadow-rest); transition: border-color var(--motion-hover) var(--ease-out), box-shadow var(--motion-hover) var(--ease-out),
+                                                              --surface-tone var(--motion-layout) var(--ease-out); }
+  .picker:is(:hover, :focus-within) .picker-strip { border-color: var(--rule-strong); }
+  .strip-view { position: sticky; top: var(--view-top); display: grid; grid-auto-rows: minmax(0, 1fr); height: var(--strip-view, 100%); overflow: clip; }
+  .picker :focus-visible { border-radius: 0; }
+  .strip-half { --strip-color: var(--ink); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                width: 100%; min-height: 0; padding: var(--space-3) 0; border: 0; border-radius: 0; background: transparent; color: var(--ink);
+                box-shadow: inset 0 0 0 transparent; outline-offset: calc(-1 * var(--focus-rest));
+                transition: background-color var(--motion-hover) var(--ease-out),
+                            box-shadow var(--motion-hover) var(--ease-out), transform var(--motion-press) var(--ease-out), var(--focus-transition); }
+  .strip-half:focus-visible { outline-offset: calc(-1 * var(--focus-offset) - var(--focus-width)); }
+  .strip-half + .strip-half { border-top: var(--hairline-width) solid var(--hairline); }
+  .strip-half:active { transform: none; }
+  .strip-half:active .strip-label { scale: var(--press-scale); }
+  .strip-half:hover, .strip-half[aria-expanded="true"] { background: var(--strip-hover); }
+  .strip-half[aria-expanded="true"] { box-shadow: inset calc(-1 * var(--pick-marker)) 0 0 var(--strip-color); }
+  .strip-label { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--label-spread, var(--tracking-label));
+                 font: 600 var(--text-label)/var(--label-leading) var(--font-body); text-transform: uppercase;
+                 transition: scale var(--motion-press) var(--ease-out); }
+  .strip-space { height: var(--label-word); }
+  .picker-strip:not(.tracking) .strip-label.fitted { transition: gap var(--motion-swap) var(--ease-out), font-size var(--motion-swap) var(--ease-out),
+                                                    scale var(--motion-press) var(--ease-out); }
+
+  .pick-panel { position: absolute; left: 100%; top: 0; padding: var(--space-1);
+                max-width: calc(100vw - var(--strip-width) - 2 * var(--page-gutter));
+                background: var(--card); border: var(--hairline-width) solid var(--hairline); border-left: 0; box-shadow: var(--shadow-tooltip);
+                font: 400 var(--text-small)/var(--leading-body) var(--font-body); font-variant-numeric: tabular-nums; visibility: hidden;
+                clip-path: inset(calc(-1 * var(--pick-clip-room)) 100% calc(-1 * var(--pick-clip-room)) calc(-1 * var(--pick-clip-room)));
+                transition: clip-path var(--motion-swipe-out) var(--ease-out), visibility 0s linear var(--motion-swipe-out); }
+  .pick-panel.open { visibility: visible; transition: clip-path var(--motion-swipe) var(--ease-out), visibility 0s;
+                     clip-path: inset(calc(-1 * var(--pick-clip-room))); }
+  .pick-grid { position: relative; display: grid; grid-template-columns: minmax(var(--pick-column), max-content); gap: var(--pick-gap); }
+  .pick-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(var(--pick-column), max-content)); }
+  .pick-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(var(--pick-column), max-content)); }
+  .pick-grid:focus-visible { outline: none; }
+  .pick-option { position: relative; z-index: 1; display: grid; grid-template-columns: var(--space-3) minmax(0, 1fr) auto; align-items: center; gap: var(--space-2);
+                 padding: var(--pick-option-pad) var(--space-3) var(--pick-option-pad) var(--space-2); color: var(--ink); white-space: nowrap; cursor: pointer;
+                 outline-offset: calc(-1 * var(--focus-width)); opacity: 0; translate: var(--pick-shift) 0;
+                 transition: opacity var(--motion-swipe-out) var(--ease-out), translate var(--motion-swipe-out) var(--ease-out),
+                             background-color var(--motion-hover) var(--ease-out), var(--focus-transition); }
+  .pick-panel.open .pick-option { --pick-delay: calc(var(--i, 0) * var(--pick-stagger)); opacity: 1; translate: 0 0;
+    transition: opacity var(--motion-swipe) var(--ease-out) var(--pick-delay), translate var(--motion-swipe) var(--ease-out) var(--pick-delay),
+                background-color var(--motion-hover) var(--ease-out), var(--focus-transition); }
+  .pick-option:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  .pick-option:hover { background: color-mix(in srgb, var(--pick-color) var(--pick-tint-touch), var(--sunken)); }
+  .pick-option[aria-selected="true"] { background: transparent; }
+  .pick-option .pick-text { overflow: hidden; text-overflow: ellipsis; }
+  .pick-option .hint { color: var(--muted); transition: color var(--motion-hover) var(--ease-out); }
+  .pick-option:is(:hover, [aria-selected="true"]) .hint { color: var(--ink); }
+  .pick-marker { justify-self: center; width: var(--pick-marker); height: var(--pick-marker-height); background: var(--pick-color);
+                 transition: height var(--motion-hover) var(--ease-out); }
+  .pick-option:is(:hover, :focus-visible, [aria-selected="true"]) .pick-marker { height: var(--pick-marker-grow); }
+  .pick-indicator { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; opacity: 0;
+                    background: color-mix(in srgb, var(--pick-selected, var(--ink)) var(--pick-tint), var(--card));
+                    transition: background-color var(--motion-hover) var(--ease-out), opacity var(--motion-hover) var(--ease-out); }
+  .pick-indicator.placed { opacity: 1; }
+  .pick-indicator.sliding { transition: translate var(--motion-slide) var(--ease-out), width var(--motion-slide) var(--ease-out), height var(--motion-slide) var(--ease-out),
+                                        background-color var(--motion-slide) var(--ease-out), opacity var(--motion-hover) var(--ease-out); }
+  .pick-grid:has(.pick-option[aria-selected="true"]:hover) .pick-indicator { background: color-mix(in srgb, var(--pick-selected, var(--ink)) var(--pick-tint-hover), var(--card)); }
+  @media (max-width: 720px) {
+    :root { --strip-gap: var(--space-2); --pick-column: 120px; }
+    .pick-grid[data-columns="3"] { grid-template-columns: repeat(2, minmax(var(--pick-column), max-content)); }
+  }
+
+  @property --surface-tone { syntax: "<color>"; inherits: true; initial-value: transparent; }
+  :root { --strip-shift: 4.5%; --strip-ink: 5%; --strip-glass: 100%;
+          --strip-tone: color-mix(in srgb, var(--card) calc(100% - var(--strip-shift)), var(--ink));
+          --strip-surface: color-mix(in srgb, var(--strip-tone) var(--strip-glass), transparent);
+          --strip-hover: color-mix(in srgb, var(--ink) var(--strip-ink), transparent);
+          --strip-light-tint: 28%; --strip-light-base: #fff; --surface-neutral: #fff;
+          --glow-ink: 12%; --near-strength: 55%;
+          --sheen-strength: 95%; --sheen-length: 180px; --motion-sheen: 1300ms; --near-width: 32px; --near-height: 110px; }
+  :root.dark { --strip-shift: 5.5%; --strip-light-tint: 100%; --surface-neutral: var(--scope-neutral); --near-strength: 26%; --sheen-strength: 9%; }
+  :root[data-lit] { --strip-glass: var(--glass); }
+  @media (prefers-reduced-motion: reduce) { :root { --motion-sheen: 0ms; } }
+  .picker-strip { --strip-light: color-mix(in srgb, var(--surface-tone) var(--strip-light-tint), var(--strip-light-base)); --strip-glow: var(--strip-light); }
+  :root:not(.dark) .picker-strip { --strip-glow: color-mix(in srgb, var(--surface-tone), var(--ink) var(--glow-ink)); }
+  .picker-strip::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--strip-near, 0);
+                          background: radial-gradient(var(--near-width) var(--near-height) at 100% var(--near-y, 50%),
+                                                      color-mix(in srgb, var(--strip-glow) var(--near-strength), transparent), transparent);
+                          transition: opacity var(--motion-hover) var(--ease-out); }
+  .strip-sheen { --sheen-light: var(--strip-light); position: absolute; inset: 0; pointer-events: none; opacity: 0;
+                 background: linear-gradient(transparent calc(50% - var(--sheen-length) / 2), color-mix(in srgb, var(--sheen-light) var(--sheen-strength), transparent),
+                                             transparent calc(50% + var(--sheen-length) / 2)); }
+  :root { --idle-tint: 60%; --idle-strength: 85%; }
+  :root.dark { --idle-tint: 100%; --idle-strength: 24%; }
+  :root.language-picked .strip-sheen.idle { --sheen-light: color-mix(in srgb, var(--picked-language) var(--idle-tint), var(--strip-light-base)); --sheen-strength: var(--idle-strength); }
+
+  @property --scope-flow { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+  :root { --scope-width: 3px; --scope-rest: .8; --scope-feather: 48px; --ease-flow: cubic-bezier(.5, 0, .2, 1);
+          --scope-gap: 2px; --spark-width: 14px; --spark-length: 40px;
+          --scope-neutral: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+  :root.dark { --scope-rest: .84; --scope-neutral: color-mix(in srgb, #fff 80%, var(--paper)); }
+  .scope-line { position: absolute; top: 0; bottom: 0; right: 0; width: var(--scope-width);
+                pointer-events: none; opacity: var(--scope-rest); transform-origin: 50% 0;
+                transition: opacity var(--motion-hover) var(--ease-out), scale var(--motion-draw) var(--ease-out); }
+  @media (prefers-reduced-motion: no-preference) { .scope-line:not(.drawn) { scale: 1 0; } }
+  .picked:has(> .picker:is(:hover, :focus-within)) .scope-line { opacity: 1; }
+  .scope-stack { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .scope-segment { flex: 0 0 0; min-height: 0; clip-path: inset(0 0 var(--scope-gap) 0);
+                   transition: flex-grow var(--motion-layout) var(--ease-out), background-color var(--motion-layout) var(--ease-out); }
+  .scope-stack.still .scope-segment { transition: none; }
+  .scope-spark { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--spark-width); translate: -50% 0; opacity: 0;
+                 background: radial-gradient(calc(var(--spark-width) / 2) calc(var(--spark-length) / 2) at 50% calc(var(--scope-flow) - var(--scope-feather) / 2),
+                                             var(--scope-tone, var(--ink)), transparent); }
+  .projects { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); align-content: start; gap: var(--card-gap); }
+  .projects > * { min-width: 0; }
+  .project { border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius); padding: var(--tile-pad); display: flex; flex-direction: column; gap: var(--space-3);
+             background: var(--card-surface); box-shadow: var(--shadow-rest);
+             transition: var(--reveal-transition, opacity 0s), translate var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out),
+                         box-shadow var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out); }
+  .project.shown:focus-within { background: color-mix(in srgb, var(--tile-language, var(--card-surface)) var(--tint-glaze), var(--card-surface)); }
+  @media (hover: hover) and (pointer: fine) {
+    .project.shown:hover { background: color-mix(in srgb, var(--tile-language, var(--card-surface)) var(--tint-glaze), var(--card-surface)); }
+  }
+  @media (hover: hover) and (pointer: fine) { .project.shown:hover { translate: 0 var(--lift); border-color: var(--rule-strong); box-shadow: var(--shadow-raised); } }
+  .project.shown:focus-within { translate: 0 var(--lift); border-color: var(--rule-strong); box-shadow: var(--shadow-raised); }
+  @media (min-width: 721px) and (max-width: 1139.98px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .project h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .project :is(.mix, .meta a, .meta .has-detail) { position: relative; z-index: 1; }
+  .project h3 { font-size: var(--text-body); }
+  .project p { margin: 0; color: var(--muted); font-size: var(--text-compact); flex: 1; overflow-wrap: anywhere; }
+  .mix { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 2px; }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-small); color: var(--muted); }
+  .tag { font-size: var(--text-label); border: var(--hairline-width) solid var(--hairline); border-radius: 999px; padding: 0 var(--space-2); color: var(--muted); font-weight: 500; }
+  :is(h3, td) > .tag { margin-left: var(--space-2); }
+
+  :root { --timeline-rule: var(--rule-strong); --timeline-indent: var(--space-5); }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: var(--hairline-width) solid var(--timeline-rule); }
+  .timeline li { position: relative; isolation: isolate; padding: 0 0 var(--space-5) var(--timeline-indent); }
+  .timeline li:last-child { padding-bottom: var(--space-2); }
+  .timeline li::before { content: ""; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%;
+                         background: var(--rail-surface, var(--paper)); border: 1.5px solid var(--muted);
+                         transition: background-color var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out); }
+  .timeline li::after { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--space-2)) 0 var(--space-3) var(--space-3);
+                        border-radius: var(--radius-small); background: var(--sunken); opacity: 0; transition: opacity var(--motion-hover) var(--ease-out); }
+  .timeline li:not(.timeline-month):is(:hover, :focus-within)::before { background: var(--ink); border-color: var(--ink); transform: scale(1.2); }
+  .timeline li:not(.timeline-month):is(:hover, :focus-within)::after { opacity: 1; }
+  :root.language-picked .timeline li::after { background: color-mix(in srgb, var(--picked-language) var(--tint-glaze), var(--sunken)); }
+  .timeline .when { font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .timeline .what { font-weight: 600; margin: 2px 0; }
+  .timeline li:is(.own, .created)::before { border-color: var(--rule-strong); }
+  .timeline .tag { margin-left: var(--space-2); }
+  .timeline li.timeline-month { padding-bottom: var(--space-3); font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label);
+                                text-transform: uppercase; line-height: 1; color: var(--muted); }
+  .timeline li.timeline-month::before { top: .5em; left: calc(var(--scrub-tick-month) / -2); width: var(--scrub-tick-month); height: var(--hairline-width);
+                                        border: 0; border-radius: 0; background: var(--rule-strong); translate: 0 -50%; }
+  .timeline li.timeline-month.year { color: var(--ink); }
+  .timeline li.timeline-month.year::before { left: calc(var(--scrub-tick-year) / -2); width: var(--scrub-tick-year); height: var(--scrub-tick-weight); background: var(--muted); }
+  .timeline li.timeline-month::after { content: none; }
+  .added { color: var(--added); } .removed { color: var(--removed); }
+
+  :root { --rail-button: 24px; --rail-icon: 12px; --rail-dot-room: 6px; --rail-shift: var(--space-6); }
+  .rail { --rail-surface: var(--paper); }
+  .rail-panel { display: flex; flex-direction: column; min-height: 0; }
+  .rail-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+               padding-top: var(--space-3); border-top: var(--hairline-width) solid var(--ink); }
+  .rail .moment { margin: var(--space-3) 0 var(--space-2); max-width: none; font-size: var(--text-rail-moment); }
+  @supports (text-box: trim-start cap alphabetic) {
+    .moment { text-box: trim-start cap alphabetic; }
+    .rail .moment { margin-top: var(--space-4); }
+  }
+  .rail-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--scrub-width); }
+  .rail-scroll { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+                 padding: var(--rail-fade) var(--space-1) var(--rail-fade) var(--rail-dot-room);
+                 -webkit-mask: linear-gradient(transparent, #000 var(--rail-fade), #000 calc(100% - var(--rail-fade)), transparent);
+                 mask: linear-gradient(transparent, #000 var(--rail-fade), #000 calc(100% - var(--rail-fade)), transparent);
+                 scrollbar-width: none; }
+  .rail-scroll::-webkit-scrollbar { display: none; }
+  .rail-more { height: var(--hairline-width); }
+  :root { --scrub-width: 20px; --scrub-tick-month: 6px; --scrub-tick-year: 12px; --scrub-tick-weight: 2px; --scrub-grow: 1.75;
+          --scrub-thumb: 2px; --scrub-thumb-min: 12px; --scrub-mark: 7px; }
+  @media (pointer: coarse) { :root { --scrub-width: 28px; } }
+  .scrubber { position: relative; cursor: pointer; touch-action: none; border-radius: var(--radius-small); }
+  .scrub-track { position: absolute; inset: var(--rail-fade) 0; }
+  .scrub-tick { position: absolute; top: calc(var(--at) * 100%); right: calc(var(--scrub-thumb) + var(--space-1)); width: var(--scrub-tick-month);
+                height: var(--hairline-width); background: var(--rule-strong); translate: 0 -50%; transform-origin: right;
+                transition: scale var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out); }
+  .scrub-tick.year { width: var(--scrub-tick-year); height: var(--scrub-tick-weight); background: var(--muted); }
+  .scrub-tick.chosen { scale: var(--scrub-grow) 1; background: var(--ink); }
+  .scrub-thumb { position: absolute; right: 0; width: var(--scrub-thumb); border-radius: var(--scrub-thumb); background: var(--rule-strong);
+                 top: min(calc(var(--from, 0) * 100%), calc(100% - var(--scrub-thumb-min))); height: max(var(--scrub-thumb-min), calc(var(--size, 1) * 100%));
+                 transition: background-color var(--motion-hover) var(--ease-out); }
+  .scrubber:is(:hover, :focus-visible) .scrub-thumb { background: var(--muted); }
+  .scrub-mark, .scrub-label { position: absolute; top: calc(var(--chosen, 0) * 100%); opacity: 0; pointer-events: none;
+                              transition: opacity var(--motion-hover) var(--ease-out), top var(--motion-hover) var(--ease-out); }
+  .scrub-mark { right: calc(var(--scrub-thumb) / 2); width: var(--scrub-mark); height: var(--scrub-mark); translate: 50% -50%; border-radius: 50%;
+                background: var(--rail-surface, var(--paper)); border: 1.5px solid var(--ink); }
+  .scrub-label { right: calc(100% + var(--space-1)); translate: 0 -50%; white-space: nowrap; padding: var(--space-1) var(--space-2);
+                 font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; line-height: 1;
+                 color: var(--ink); background: var(--rail-surface, var(--paper)); border: var(--hairline-width) solid var(--hairline);
+                 border-radius: var(--radius-small); box-shadow: var(--shadow-rest); }
+  .scrubber.previewing :is(.scrub-mark, .scrub-label) { opacity: 1; }
+  .rail-button { display: grid; place-items: center; width: var(--rail-button); height: var(--rail-button); padding: 0;
+                 margin-block: calc(-1 * var(--space-1)); background: transparent; border-color: transparent; color: var(--muted); }
+  .rail-button:hover { color: var(--ink); background: var(--card); border-color: var(--hairline); }
+  .rail .icon { width: var(--rail-icon); height: var(--rail-icon); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .rail-tab { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: var(--rail-tab); padding: var(--space-3) 0;
+              background: var(--card); color: var(--muted); box-shadow: var(--shadow-rest); }
+  .rail-tab:hover { color: var(--ink); }
+  .rail-tab-label { writing-mode: vertical-rl; font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .rail-tab, .rail-panel, .rail-scrim {
+    --rail-in: opacity var(--motion-swap) var(--ease-out) var(--rail-delay, 0s), translate var(--motion-layout) var(--ease-out) var(--rail-delay, 0s), visibility 0s;
+    --rail-out: opacity var(--motion-swap) var(--ease-out), translate var(--motion-layout) var(--ease-out), visibility 0s linear var(--motion-layout);
+  }
+  .rail-tab { --rail-tab-hover: color var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out),
+                                transform var(--motion-press) var(--ease-out), var(--focus-transition);
+              transition: var(--rail-out), var(--rail-tab-hover); }
+
+  @media (min-width: 1140px) {
+    :root { --rail-track: var(--rail-width); }
+    :root[data-rail="compact"] { --rail-track: var(--rail-tab); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-track); column-gap: var(--rail-gap); align-items: start;
+              transition: grid-template-columns var(--motion-layout) var(--ease-out); }
+    :root[data-upstream="none"] .layout { display: block; }
+    .rail { position: sticky; top: var(--rail-top); display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; overflow-clip-margin: var(--space-2); }
+    .rail > * { grid-area: 1 / 1; }
+    .rail-panel { justify-self: end; width: var(--rail-width); max-height: var(--rail-height); transition: var(--rail-in); }
+    .rail-tab { justify-self: end; align-self: start; opacity: 0; translate: 100% 0; visibility: hidden; }
+    :root[data-rail="compact"] .rail-panel { opacity: 0; translate: var(--rail-shift) 0; visibility: hidden; transition: var(--rail-out); }
+    :root[data-rail="compact"] .rail-tab { --rail-delay: var(--motion-swap); opacity: 1; translate: 0 0; visibility: visible;
+      transition: var(--rail-in), var(--rail-tab-hover); }
+    .rail-scrim { display: none; }
+  }
+  @media (max-width: 1139.98px) {
+    :root { --rail-tab: var(--rail-tab-edge); }
+    .rail { --rail-surface: var(--card); }
+    .rail-panel { position: fixed; z-index: var(--layer-rail); top: 0; right: 0; bottom: 0; width: min(var(--rail-drawer), calc(100vw - var(--space-7)));
+                  padding: var(--space-5) var(--space-5) 0; background: var(--card); border-left: var(--hairline-width) solid var(--hairline);
+                  box-shadow: var(--shadow-raised); translate: 100% 0; visibility: hidden; transition: var(--rail-out); }
+    .rail-tab { position: fixed; z-index: var(--layer-rail); right: 0; bottom: var(--rail-tab-bottom); border-right: 0;
+                border-radius: var(--radius-small) 0 0 var(--radius-small); transition: var(--rail-in), var(--rail-tab-hover); }
+    .rail-scrim { position: fixed; inset: 0; z-index: calc(var(--layer-rail) - 1); background: var(--scrim); opacity: 0; visibility: hidden; transition: var(--rail-out); }
+    :root[data-drawer="open"] :is(.rail-panel, .rail-scrim) { translate: 0 0; opacity: 1; visibility: visible; transition: var(--rail-in); }
+    :root[data-drawer="open"] .rail-tab { opacity: 0; translate: 100% 0; visibility: hidden; transition: var(--rail-out), var(--rail-tab-hover); }
+  }
+
+  .table-wrap { overflow: auto hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  td:first-child { overflow-wrap: anywhere; }
+  td.published, td.n, td .tag { white-space: nowrap; }
+  .folded { display: none; font-size: var(--text-small); font-weight: 400; }
+  th, td { text-align: left; padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: var(--hairline-width) solid var(--hairline);
+           transition: background-color var(--motion-hover) var(--ease-out); }
+  tbody tr:is(:hover, :focus-within) td { background: var(--sunken); }
+  th { font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  th:first-child, td:first-child { padding-left: var(--space-3); }
+  .project-row td { font-weight: 600; }
+  .project-row td.muted { font-weight: 400; }
+  .release-row td { background: color-mix(in srgb, var(--sunken) 55%, transparent); font-size: var(--text-compact); }
+  .release-row td:first-child { padding-left: var(--space-6); }
+  footer { margin-top: var(--section-gap); padding-top: var(--space-3); border-top: var(--hairline-width) solid var(--hairline); font-size: var(--text-small); color: var(--muted); }
+  @media (max-width: 720px) {
+    .pair { grid-template-columns: 1fr; }
+    :root { --page-gutter: var(--space-4); --rail-tab-edge: var(--page-gutter); }
+    .rail-tab::before { content: ""; position: absolute; inset: 0 0 0 calc(-1 * var(--space-2)); }
+    .card { padding: var(--space-5) var(--space-4) var(--space-4); }
+    .published { display: none; }
+    .folded { display: block; }
+    th, td { padding-right: var(--space-3); }
+    th:first-child, td:first-child { padding-left: var(--space-2); }
+    .release-row td:first-child { padding-left: var(--space-5); }
+  }
+
+  :root.theme-fading body, :root.theme-fading body *, :root.theme-fading body *::before, :root.theme-fading body *::after {
+    transition-property: background-color, border-color, color, fill, stroke, stop-color, stop-opacity, box-shadow, outline-color !important;
+    transition-duration: var(--motion-theme) !important; transition-timing-function: var(--ease-out) !important; transition-delay: 0s !important;
+  }
+</style>
+</head>
+<body>
+<canvas class="light" id="light" aria-hidden="true"></canvas>
+<main>
+  <header class="masthead" id="header">
+    <div class="identity" id="identity"></div>
+    <section class="figures" id="figures" aria-label="At a glance"></section>
+  </header>
+
+  <div class="layout">
+    <div class="flow" id="flow">
+      <div class="section-head hover-card"><h2 class="kicker">Activity</h2><p class="moment" id="activity-moment"></p></div>
+      <div class="picked" id="activity-picked">
+        <div class="picked-content">
+          <section class="card" id="calendar"></section>
+          <section class="card" id="language-months"></section>
+          <div class="pair">
+            <section class="card" id="years"></section>
+            <section class="card" id="languages"></section>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head hover-card"><h2 class="kicker">Projects</h2><p class="moment" id="projects-moment"></p></div>
+      <div class="picked" id="projects-picked">
+        <div class="picked-content"><div class="projects" id="projects"></div></div>
+      </div>
+
+      <div class="section-head hover-card"><h2 class="kicker">Releases &amp; reach</h2><p class="moment" id="releases-moment"></p></div>
+      <div class="picked" id="releases-picked">
+        <div class="picked-content"><section class="card" id="releases"></section></div>
+      </div>
+
+      <footer class="hover-card" id="footer"></footer>
+    </div>
+    <aside class="rail" id="rail" aria-labelledby="upstream-title">
+      <button class="rail-tab" id="rail-tab" type="button" aria-controls="rail-panel" aria-expanded="true" aria-label="Show Upstream">
+        <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>
+        <span class="rail-tab-label" aria-hidden="true">Upstream</span>
+      </button>
+      <div class="rail-panel" id="rail-panel">
+        <div class="section-head hover-card">
+          <div class="rail-head">
+            <h2 class="kicker" id="upstream-title">Upstream</h2>
+            <button class="rail-button" id="rail-toggle" type="button" aria-controls="rail-panel" aria-label="Compact Upstream">
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+            </button>
+          </div>
+          <p class="moment" id="upstream-moment"></p>
+        </div>
+        <div class="rail-body">
+          <div class="rail-scroll" id="rail-scroll"><ul class="timeline" id="upstream"></ul><div class="rail-more" id="rail-more" aria-hidden="true"></div></div>
+          <div class="scrubber" id="scrubber" role="slider" tabindex="0" aria-orientation="vertical" aria-controls="rail-scroll"
+               aria-label="Skip to a month of Upstream; arrow keys choose a month, Page Up and Page Down a year, Enter skips" hidden>
+            <div class="scrub-track" id="scrub-track"><span class="scrub-thumb"></span><span class="scrub-mark"></span><span class="scrub-label"></span></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="rail-scrim" id="rail-scrim" aria-hidden="true"></div>
+<div class="tooltip" id="tooltip" role="status"></div>
+<script id="profile-data" type="application/json">PROFILE_DATA</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("profile-data").textContent);
+const curly = text => text.replace(/(^|[\s(\[—–-])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(\[—–“-])'(?!\d)/g, "$1‘").replace(/'/g, "’");
+(data.quotes || []).forEach(quote => { quote.text = curly(quote.text); });
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const SVG = "http://www.w3.org/2000/svg";
+const root = document.documentElement;
+function h(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key === "class") node.className = value; else node.setAttribute(key, value);
+  }
+  node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+  return node;
+}
+function s(tag, attributes = {}, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  node.append(...children.flat());
+  return node;
+}
+const token = name => getComputedStyle(root).getPropertyValue(name).trim();
+document.head.append(h("style", {}, Object.entries({ ":root": data.themes.light, ":root.dark": data.themes.dark })
+  .map(([selector, colors]) => `${selector} { ${colors.series.map((color, index) => `--series-${index}: ${color};`).join(" ")} --series-other: ${colors.other}; }`).join("\n")));
+const number = value => value.toLocaleString("en-GB");
+const percent = value => value >= 0.01 || value === 0 ? `${Math.round(value * 100)}%` : "<1%";
+const day = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const weekday = iso => new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const monthName = key => `${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
+const bytes = value => value >= 1e6 ? `${(value / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(value / 1e3))} KB`;
+const plural = (count, word) => `${number(count)} ${word}${count === 1 ? "" : "s"}`;
+const noun = (count, word, many = `${word}s`) => count === 1 ? word : many;
+const sum = (items, value = item => item) => items.reduce((total, item) => total + value(item), 0);
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+const shortName = name => name.startsWith(`${data.profile.login}/`) ? name.slice(data.profile.login.length + 1) : name;
+const WORD_SEAM = /(?<=[a-z0-9])(?=[A-Z])|(?<=[/_.-])(?=.)/;
+const breakable = name => name.split(WORD_SEAM).flatMap((part, index) => index ? [h("wbr"), part] : [part]);
+
+const STAGGER_MAX = 6, REVEAL_MARGIN = "0px 0px -8% 0px", REVEAL_THRESHOLD = 0.08;
+const motionDuration = name => parseFloat(token(name)) || 0;
+
+const revealCallbacks = new WeakMap();
+const revealer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  let index = 0;
+  for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+    if (target.classList.contains("reveal")) {
+      if (isIntersecting) target.style.setProperty("--reveal-index", Math.min(index++, STAGGER_MAX));
+      const below = boundingClientRect.top >= (rootBounds?.bottom ?? innerHeight);
+      if (isIntersecting || below) target.classList.toggle("shown", isIntersecting);
+    }
+    const callbacks = revealCallbacks.get(target);
+    if (callbacks && callbacks.visible !== isIntersecting) {
+      callbacks.visible = isIntersecting;
+      (isIntersecting ? callbacks.enter : callbacks.leave)?.(target);
+    }
+  }
+}, { rootMargin: REVEAL_MARGIN, threshold: REVEAL_THRESHOLD }) : null;
+function onReveal(node, enter, leave) {
+  if (revealCallbacks.has(node)) return;
+  if (!revealer) { enter?.(node); return; }
+  revealCallbacks.set(node, { enter, leave, visible: false });
+  revealer.observe(node);
+}
+const REVEALED = ".name, .quote, .links, .window-title, .figure, .section-head > h2, .rail-head, .moment, .card, .project, .timeline li, .picker";
+function reveal(nodes = document.querySelectorAll(REVEALED)) {
+  if (!revealer) return;
+  nodes.forEach(node => {
+    node.classList.add("reveal");
+    revealer.observe(node);
+  });
+}
+
+function count(value) {
+  const text = number(value), characters = [...text];
+  const ink = h("span", { class: "count-ink", style: `--n:${characters.length}`, "aria-hidden": "true" },
+    characters.map((character, index) => h("span", { class: "count-char", style: `--c:${index}` }, character)));
+  return h("span", { class: "count" }, ink, h("span", { class: "visually-hidden" }, text));
+}
+
+const Frame = (() => {
+  const reads = new Set(), writes = new Set();
+  let pending = false;
+  const drain = (tasks, now) => { const batch = [...tasks]; tasks.clear(); batch.forEach(task => task(now)); };
+  const run = now => { pending = false; drain(reads, now); drain(writes, now); };
+  const ask = () => { if (!pending) { pending = true; requestAnimationFrame(run); } };
+  return { read(task) { reads.add(task); ask(); }, write(task) { writes.add(task); ask(); } };
+})();
+
+const GLIDE_SETTLE = 0.5;
+function glider(apply) {
+  let current = null, target = null, last = 0, constant = 0, running = false;
+  const step = now => {
+    const elapsed = Math.max(0, now - last), pull = constant ? 1 - Math.exp(-elapsed / constant) : 1;
+    last = now;
+    current = current.map((value, index) => value + (target[index] - value) * pull);
+    if (current.every((value, index) => Math.abs(target[index] - value) < GLIDE_SETTLE)) { current = target; running = false; }
+    apply(current);
+    if (running) Frame.write(step);
+  };
+  return {
+    to(values, { jump = false } = {}) {
+      target = values;
+      if (jump || !current) { current = values; running = false; Frame.write(() => apply(current)); return; }
+      if (running) return;
+      running = true; constant = motionDuration("--glide"); last = performance.now();
+      Frame.write(step);
+    },
+  };
+}
+
+const TOOLTIP_OFFSET = 14, VIEWPORT_MARGIN = 8;
+const tooltip = document.getElementById("tooltip");
+const Tooltip = (() => {
+  let owner = null, anchor = null, width = 0, height = 0, visible = false;
+  const glide = glider(([x, y]) => tooltip.style.translate = `${x}px ${y}px`);
+  function fill({ title, rows = [], note = "" }) {
+    const swatches = rows.some(([color]) => color);
+    tooltip.replaceChildren(...[
+      h("div", { class: "title" }, title),
+      ...rows.map(([color, label, value, state]) => h("div", { class: ["row", swatches ? "" : "plain", state ?? ""].filter(Boolean).join(" ") },
+        swatches ? (color ? h("span", { class: "swatch", style: `background:${color}` }) : h("span")) : null,
+        h("span", {}, label), h("span", { class: "number" }, value))),
+      note ? h("div", { class: "muted note" }, note) : null,
+    ].filter(Boolean));
+    width = tooltip.offsetWidth; height = tooltip.offsetHeight;
+  }
+  function aim(x, y, { above = false } = {}) {
+    const under = y + TOOLTIP_OFFSET, over = y - height - TOOLTIP_OFFSET;
+    let left = x + TOOLTIP_OFFSET, top = above && over >= VIEWPORT_MARGIN ? over : under;
+    if (left + width > innerWidth - VIEWPORT_MARGIN) left = x - width - TOOLTIP_OFFSET;
+    if (top + height > innerHeight - VIEWPORT_MARGIN) top = over;
+    glide.to([Math.max(VIEWPORT_MARGIN, left), Math.max(VIEWPORT_MARGIN, top)], { jump: !visible });
+    if (!visible) { visible = true; tooltip.classList.add("visible"); }
+  }
+  const present = (key, build, x, y, options) => {
+    if (key !== owner) { owner = key; fill(build()); }
+    aim(x, y, options);
+  };
+  const below = node => { const box = node.getBoundingClientRect(); return [box.left, box.bottom]; };
+  const follow = () => { if (anchor) aim(...below(anchor)); };
+  return {
+    show(key, build, x, y, options) { anchor = null; present(key, build, x, y, options); },
+    showAt(key, build, node) { anchor = node; present(key, build, ...below(node)); },
+    hide(key) {
+      if (key !== undefined && key !== owner) return;
+      owner = null; anchor = null; visible = false;
+      tooltip.classList.remove("visible");
+    },
+    scrolled() { if (anchor) Frame.read(follow); else Tooltip.hide(); },
+  };
+})();
+addEventListener("keydown", event => { if (event.key === "Escape") Tooltip.hide(); });
+addEventListener("scroll", () => Tooltip.scrolled(), { passive: true });
+
+function bindDetail(node, build, { focusable = true, pointer = true } = {}) {
+  node.classList.add("has-detail");
+  if (pointer) {
+    node.addEventListener("pointermove", event => Tooltip.show(node, build, event.clientX, event.clientY), { passive: true });
+    node.addEventListener("pointerleave", () => Tooltip.hide(node), { passive: true });
+  }
+  if (focusable) {
+    node.tabIndex = 0;
+    node.addEventListener("focus", () => Tooltip.showAt(node, build, node));
+    node.addEventListener("blur", () => Tooltip.hide(node));
+  }
+  return node;
+}
+function cardHead(title, summary, detail) {
+  const heading = h("h3", {}, title);
+  const note = summary ? h("span", { class: "muted" }, summary) : null;
+  if (detail) bindDetail(note ?? heading, detail);
+  return h("div", { class: "card-head" }, heading, note);
+}
+
+const ARROWS = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 };
+const TAP_REACH = 12;
+function markDetails(svg, items, { label, steps = ARROWS, start = 0 }) {
+  const indexOf = new Map(items.map((item, index) => [item.hit, index]));
+  let active = -1;
+  const activate = index => {
+    if (index === active) return;
+    items[active]?.mark.classList.remove("active");
+    active = index;
+    items[active]?.mark.classList.add("active");
+    svg.classList.toggle("focusing", active >= 0);
+  };
+  const clear = () => { activate(-1); Tooltip.hide(); };
+  svg.addEventListener("pointermove", event => {
+    const index = indexOf.get(event.target);
+    if (index === undefined) return;
+    activate(index);
+    Tooltip.show(items[index].mark, items[index].detail, event.clientX, event.clientY);
+  }, { passive: true });
+  svg.addEventListener("pointerleave", clear, { passive: true });
+  svg.addEventListener("click", event => {
+    if (event.pointerType === "mouse") return;
+    const away = items.map(item => {
+      const box = item.hit.getBoundingClientRect();
+      return Math.hypot(Math.max(box.left - event.clientX, 0, event.clientX - box.right), Math.max(box.top - event.clientY, 0, event.clientY - box.bottom));
+    });
+    const index = away.indexOf(Math.min(...away));
+    if (away[index] <= TAP_REACH) select(index); else clear();
+  });
+  const select = index => {
+    activate(index);
+    items[index].mark.scrollIntoView({ block: "nearest", inline: "nearest" });
+    Tooltip.showAt(items[index].mark, items[index].detail, items[index].mark);
+  };
+  svg.tabIndex = 0;
+  svg.setAttribute("role", "group");
+  svg.setAttribute("aria-label", `${label}; arrow keys move between items`);
+  svg.addEventListener("focus", () => { if (svg.matches(":focus-visible")) select(active >= 0 ? active : start); });
+  svg.addEventListener("blur", clear);
+  svg.addEventListener("keydown", event => {
+    const move = { ...steps, Home: -items.length, End: items.length }[event.key];
+    if (move === undefined) return;
+    event.preventDefault();
+    select(Math.min(items.length - 1, Math.max(0, (active >= 0 ? active : start) + move)));
+  });
+}
+
+const chart = (width, height) => s("svg", { class: "chart", viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: "xMinYMin meet",
+  style: `--chart-height:${height}px` });
+const drawIn = node => node.classList.add("drawn"), drawOut = node => node.classList.remove("drawn");
+function forgetReveal(node) {
+  revealer?.unobserve(node);
+  revealCallbacks.delete(node);
+}
+function placeChildren(parent, nodes) {
+  nodes.forEach((node, index) => { if (parent.children[index] !== node) parent.insertBefore(node, parent.children[index] ?? null); });
+  return [...parent.children].slice(nodes.length);
+}
+function settle(node, fade) {
+  fade?.cancel();
+  node.classList.remove("leaving");
+  Object.assign(node.style, { left: "", top: "", width: "", height: "" });
+}
+const fades = new WeakMap(), FADE_GRACE = 100;
+function fadeAway(parent, nodes) {
+  const duration = motionDuration("--motion-swap");
+  if (!duration || !nodes.length) { nodes.forEach(node => { node.remove(); node.classList.remove("shown"); }); return; }
+  const frame = parent.getBoundingClientRect(), boxes = nodes.map(node => node.getBoundingClientRect()), easing = token("--ease-out");
+  nodes.forEach((node, index) => {
+    const box = boxes[index];
+    Object.assign(node.style, { left: `${box.left - frame.left - parent.clientLeft}px`, top: `${box.top - frame.top - parent.clientTop}px`,
+                                width: `${box.width}px`, height: `${box.height}px` });
+    node.classList.add("leaving");
+    const fade = node.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing, fill: "forwards" });
+    fades.set(node, fade);
+    const gone = () => {
+      if (!node.classList.contains("leaving") || fades.get(node) !== fade) return;
+      node.remove();
+      settle(node, fade);
+      node.classList.remove("shown");
+      fades.delete(node);
+    };
+    fade.finished.then(gone, () => {});
+    setTimeout(gone, duration + FADE_GRACE);
+  });
+}
+function stay(node) {
+  if (!node.classList.contains("leaving")) return node;
+  settle(node, fades.get(node));
+  fades.delete(node);
+  return node;
+}
+function mountChart(card, children, { quiet = false } = {}) {
+  const inView = card.classList.contains("shown");
+  if (inView) card.style.setProperty("--reveal-index", 0);
+  const fresh = children.flatMap(node => node.matches("svg.chart") ? [node] : [...node.querySelectorAll("svg.chart")]);
+  if (quiet && inView) fresh.forEach(drawIn);
+  const wanted = new Set(children), old = [...card.children].filter(node => !wanted.has(node) && !node.matches(".leaving"));
+  old.forEach(node => [node, ...node.querySelectorAll("svg.chart")].filter(item => item.matches("svg.chart")).forEach(forgetReveal));
+  if (inView && !quiet) fadeAway(card, old); else old.forEach(node => node.remove());
+  placeChildren(card, children);
+  fresh.forEach(svg => {
+    if (inView && !quiet) { svg.getBoundingClientRect(); drawIn(svg); }
+    onReveal(svg, drawIn, drawOut);
+  });
+}
+
+const CHART_MIN_WIDTH = 280, REFIT_SETTLE = 160;
+const fittedWidths = new Map(), refitters = new Map(), refitTimers = new Map(), measuredWidths = new Map();
+const contentWidth = card => {
+  const style = getComputedStyle(card);
+  return Math.round(card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+};
+function chartWidth(card, render) {
+  const width = measuredWidths.get(card) ?? contentWidth(card);
+  fittedWidths.set(card, width);
+  if (!refitters.has(card)) { refitters.set(card, render); chartRefit?.observe(card); }
+  return Math.max(CHART_MIN_WIDTH, width);
+}
+const chartRefit = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(({ target, contentRect }) => {
+  clearTimeout(refitTimers.get(target));
+  if (Math.round(contentRect.width) !== fittedWidths.get(target)) refitTimers.set(target, setTimeout(() => refitters.get(target)({ quiet: true }), REFIT_SETTLE));
+})) : null;
+const currentChart = card => [...card.querySelectorAll("svg.chart")].find(svg => !svg.closest(".leaving"));
+
+const GLIDE_ATTRIBUTES = ["x", "y", "width", "height", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry", "d"];
+const GLIDE_ROOT_ATTRIBUTES = ["viewBox", "style"], GLIDE_NUMBER = /-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi, GLIDE_DIGITS = 2;
+const STATE_CLASSES = /\b(?:active|focus|focusing|drawn|visible)\b/g;
+const ColumnGlide = (() => {
+  const layout = document.querySelector(".layout");
+  let transition = null, tracks = [], frame = 0;
+  const signature = node => [node.tagName, (node.getAttribute("class") ?? "").replace(STATE_CLASSES, "").trim(),
+                             node.dataset.series ?? "", node.tagName === "text" ? node.textContent : ""].join("|");
+  const track = (node, name, from, to) => {
+    if (from === null || to === null || from === to) return null;
+    const around = to.split(GLIDE_NUMBER), start = from.match(GLIDE_NUMBER) ?? [], end = to.match(GLIDE_NUMBER) ?? [];
+    if (start.length !== end.length || around.join("\0") !== from.split(GLIDE_NUMBER).join("\0")) return null;
+    return { node, name, to, around, start: start.map(Number), end: end.map(Number) };
+  };
+  const write = ({ node, name, around, start, end }, progress) => node.setAttribute(name, around.reduce((text, part, index) =>
+    text + part + (index < start.length ? +(start[index] + (end[index] - start[index]) * progress).toFixed(GLIDE_DIGITS) : ""), ""));
+  function pair(before, after) {
+    const waiting = new Map(), found = [], fresh = [];
+    before.querySelectorAll("*").forEach(node => {
+      const key = signature(node);
+      if (!waiting.has(key)) waiting.set(key, []);
+      waiting.get(key).push(node);
+    });
+    GLIDE_ROOT_ATTRIBUTES.forEach(name => found.push(track(after, name, before.getAttribute(name), after.getAttribute(name))));
+    after.querySelectorAll("*").forEach(node => {
+      const twin = waiting.get(signature(node))?.shift();
+      if (twin) GLIDE_ATTRIBUTES.forEach(name => found.push(track(node, name, twin.getAttribute(name), node.getAttribute(name))));
+      else if (!fresh.some(parent => parent.contains(node))) fresh.push(node);
+    });
+    return { found: found.filter(Boolean), fresh, gone: [...waiting.values()].flat().filter(node => node.matches("text")) };
+  }
+  const step = () => {
+    const progress = transition.playState === "finished" ? null : transition.effect?.getComputedTiming().progress;
+    if (progress === null || progress === undefined) {
+      tracks.forEach(entry => entry.node.setAttribute(entry.name, entry.to));
+      tracks = []; transition = null;
+      return;
+    }
+    tracks.forEach(entry => write(entry, progress));
+    frame = requestAnimationFrame(step);
+  };
+  const remaining = () => transition && transition.playState !== "finished"
+    ? Math.max(0, transition.effect.getComputedTiming().endTime - (transition.currentTime ?? 0)) : motionDuration("--motion-layout");
+  function follow(change) {
+    cancelAnimationFrame(frame);
+    tracks = [];
+    const shown = new Map();
+    refitters.forEach((_, card) => {
+      const svg = currentChart(card), box = card.getBoundingClientRect();
+      if (svg && box.bottom > 0 && box.top < innerHeight) shown.set(card, svg);
+    });
+    change();
+    transition = layout.getAnimations().find(animation => animation.transitionProperty === "grid-template-columns") ?? null;
+    const now = transition?.currentTime ?? 0, cards = transition ? [...shown.keys()] : [...refitters.keys()];
+    if (transition) transition.currentTime = transition.effect.getComputedTiming().endTime;
+    cards.forEach(card => measuredWidths.set(card, contentWidth(card)));
+    cards.forEach(card => { clearTimeout(refitTimers.get(card)); refitters.get(card)({ quiet: true }); });
+    measuredWidths.clear();
+    if (!transition) return;
+    transition.currentTime = now;
+    const easing = token("--ease-out"), swap = motionDuration("--motion-swap"), duration = remaining();
+    shown.forEach((before, card) => {
+      const after = currentChart(card);
+      if (!after || after === before) return;
+      const { found, fresh, gone } = pair(before, after);
+      tracks.push(...found);
+      fresh.forEach(node => node.animate([{ opacity: 0, offset: 0 }], { duration, easing }));
+      gone.forEach(node => {
+        const ghost = after.appendChild(node.cloneNode(true));
+        ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: swap, easing, fill: "forwards" }).finished.then(() => ghost.remove(), () => {});
+      });
+    });
+    tracks.forEach(entry => write(entry, 0));
+    frame = requestAnimationFrame(step);
+  }
+  return { follow, remaining };
+})();
+
+function slideIndicator(indicator, target, slide) {
+  if (!target.offsetWidth) return false;
+  indicator.classList.toggle("sliding", slide && indicator.classList.contains("placed") && Boolean(motionDuration("--motion-slide")));
+  const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = target;
+  Object.assign(indicator.style, { translate: `${left}px ${top}px`, width: `${width}px`, height: `${height}px` });
+  indicator.classList.add("placed");
+  return true;
+}
+const indicatorSettles = indicator =>
+  indicator.addEventListener("transitionend", event => { if (event.propertyName === "translate") indicator.classList.remove("sliding"); });
+
+const relabels = new WeakMap();
+function relabel(node, apply) {
+  const duration = motionDuration("--motion-swap");
+  relabels.get(node)?.cancel();
+  if (!duration) { apply(); return; }
+  const out = node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration / 2, easing: "ease-in", fill: "forwards" });
+  relabels.set(node, out);
+  out.finished.then(() => {
+    apply();
+    out.cancel();
+    relabels.set(node, node.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: token("--ease-out") }));
+  }, () => {});
+}
+const labelFits = new WeakMap();
+let labelTokens = null;
+const labelSizes = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(({ target, contentBoxSize }) => {
+  const fitting = labelFits.get(target);
+  fitting.room = contentBoxSize[0].blockSize;
+  fitting.fit();
+})) : null;
+function fitLabel(half, label) {
+  let letters = 0, spaces = 0;
+  const fitting = { half, label, room: 0, need: 0, fit() {
+    const items = letters + spaces;
+    if (!fitting.room || !items) return;
+    if (!labelTokens) {
+      const font = parseFloat(token("--text-label")), em = name => parseFloat(token(name)) * font;
+      labelTokens = { base: em("--tracking-label"), most: em("--label-spread-max"), letter: em("--label-leading"), space: em("--label-word") };
+    }
+    const { base, most, letter, space } = labelTokens, glyphs = letters * letter + spaces * space, gaps = items - 1;
+    const tight = glyphs + gaps * base;
+    const spread = gaps ? clamp((fitting.room - glyphs) / gaps, base, most) : base;
+    const padding = parseFloat(getComputedStyle(half).paddingTop) + parseFloat(getComputedStyle(half).paddingBottom);
+    if (fitting.need !== tight + padding) { fitting.need = tight + padding; StripViews.update(); }
+    label.style.setProperty("--label-spread", `${spread.toFixed(2)}px`);
+    if (!label.classList.contains("fitted")) requestAnimationFrame(() => label.classList.add("fitted"));
+  } };
+  if (labelSizes) { labelFits.set(half, fitting); labelSizes.observe(half); }
+  return text => {
+    const characters = [...text.trim().replace(/\s+/g, " ")];
+    spaces = characters.filter(character => character === " ").length;
+    letters = characters.length - spaces;
+    label.replaceChildren(...characters.map(character => character === " " ? h("span", { class: "strip-space" }) : h("span", {}, character)));
+    fitting.fit();
+  };
+}
+
+const STRIP_VIEW_MIN = 160, STRIP_SETTLE = 150;
+const StripViews = (() => {
+  const strips = new Set();
+  let settle = 0;
+  function place() {
+    const top = parseFloat(token("--view-top"));
+    const heights = [...strips].map(strip => {
+      if (!strip.isConnected) { strips.delete(strip); return null; }
+      const box = strip.getBoundingClientRect(), room = strip.clientHeight, halves = [...strip.querySelectorAll(".strip-half")];
+      const need = halves.length * Math.max(0, ...halves.map(half => labelFits.get(half)?.need ?? 0));
+      const seen = Math.min(box.bottom, innerHeight) - Math.max(box.top, top);
+      return [strip, `${Math.round(clamp(seen, Math.min(Math.max(STRIP_VIEW_MIN, need), room), room))}px`];
+    }).filter(Boolean);
+    Frame.write(() => heights.forEach(([strip, height]) => {
+      if (strip.style.getPropertyValue("--strip-view") !== height) strip.style.setProperty("--strip-view", height);
+    }));
+  }
+  const sizes = "ResizeObserver" in window ? new ResizeObserver(() => Frame.read(place)) : null;
+  addEventListener("scroll", () => {
+    strips.forEach(strip => strip.classList.add("tracking"));
+    clearTimeout(settle);
+    settle = setTimeout(() => strips.forEach(strip => strip.classList.remove("tracking")), STRIP_SETTLE);
+    Frame.read(place);
+  }, { passive: true });
+  addEventListener("resize", () => Frame.read(place), { passive: true });
+  return { add(strip) { strips.add(strip); sizes?.observe(strip); Frame.read(place); }, update: () => Frame.read(place) };
+})();
+
+const PLACE_SLACK = 200, PLACE_ITEMS = ".card, .project, tbody tr";
+function keepPlace(block) {
+  const viewTop = parseFloat(token("--view-top")), content = block.querySelector(".picked-content") ?? block;
+  const gone = node => !node.isConnected || node.hidden || node.inert || node.classList.contains("leaving") || !node.getClientRects().length;
+  const showing = [...block.querySelectorAll(PLACE_ITEMS)].filter(node => !gone(node));
+  const boxes = new Map(showing.map(node => [node, node.getBoundingClientRect()]));
+  const anchor = showing.find(node => boxes.get(node).top >= viewTop && boxes.get(node).top < innerHeight)
+    ?? showing.find(node => boxes.get(node).bottom > viewTop && boxes.get(node).top < innerHeight);
+  if (!anchor) return () => {};
+  const at = boxes.get(anchor).top, frame = content.getBoundingClientRect(), share = clamp((at - frame.top) / frame.height, 0, 1);
+  const scroller = document.documentElement;
+  const hold = () => {
+    let shift;
+    if (!gone(anchor)) shift = anchor.getBoundingClientRect().top - at;
+    else {
+      const now = content.getBoundingClientRect();
+      shift = now.top - Math.max(at - share * now.height, Math.min(viewTop, innerHeight - now.height));
+    }
+    if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: "instant" });
+  };
+  return () => {
+    scroller.style.overflowAnchor = "none";
+    hold();
+    const resized = "ResizeObserver" in window ? new ResizeObserver(hold) : null;
+    resized?.observe(content);
+    const until = performance.now() + motionDuration("--motion-layout") + PLACE_SLACK;
+    const step = now => {
+      hold();
+      if (now < until) { requestAnimationFrame(step); return; }
+      resized?.disconnect();
+      scroller.style.removeProperty("overflow-anchor");
+    };
+    requestAnimationFrame(step);
+  };
+}
+
+const NEAR_REACH = 160, NEAR_EASE = 2, IDLE_FIRST = 3000, IDLE_AGAIN = 5000;
+const Surface = (() => {
+  const sheens = new Map(), visible = new Set();
+  const allowed = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let pointer = null, listening = false;
+  function sheen(strip, { idle = false } = {}) {
+    const duration = motionDuration("--motion-sheen"), node = sheens.get(strip);
+    if (!duration) return;
+    const half = parseFloat(token("--sheen-length")) / 2, easing = token("--ease-flow");
+    const above = { translate: `0 calc(-50% - ${half}px)`, opacity: 1, easing }, below = { translate: `0 calc(50% + ${half}px)`, opacity: 1, easing };
+    node.getAnimations().forEach(animation => animation.cancel());
+    node.classList.toggle("idle", idle);
+    node.animate(idle ? [above, { ...below, offset: .5 }, above] : [above, below], { duration: idle ? 2 * duration : duration });
+  }
+  let idleTimer = 0;
+  function hint() {
+    const top = parseFloat(token("--view-top"));
+    if (document.hidden || closeOpenPick) return;
+    sheens.forEach((_, strip) => {
+      const box = strip.getBoundingClientRect();
+      if (strip.isConnected && box.bottom > top && box.top < innerHeight) sheen(strip, { idle: true });
+    });
+  }
+  const wait = delay => { clearTimeout(idleTimer); idleTimer = setTimeout(() => { hint(); wait(IDLE_AGAIN); }, delay); };
+  addEventListener("scroll", () => wait(IDLE_FIRST), { passive: true });
+  wait(IDLE_FIRST);
+  const written = new Map();
+  const near = (strip, value, at = null) => {
+    const last = written.get(strip) ?? {}, nearness = value.toFixed(3), height = `${Math.round(at)}px`;
+    if (nearness !== last.nearness) strip.style.setProperty("--strip-near", nearness);
+    const showsHeight = at !== null && value > 0 && height !== last.height;
+    if (showsHeight) strip.style.setProperty("--near-y", height);
+    written.set(strip, { nearness, height: showsHeight ? height : last.height });
+  };
+  function measure() {
+    if (!pointer) return;
+    const readings = [...visible].map(strip => {
+      const box = strip.getBoundingClientRect(), [x, y] = pointer;
+      const distance = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
+      return [strip, clamp(1 - distance / NEAR_REACH, 0, 1) ** NEAR_EASE, clamp(y - box.top, 0, box.height)];
+    });
+    Frame.write(() => readings.forEach(reading => near(...reading)));
+  }
+  const rest = () => sheens.forEach((_, strip) => near(strip, 0));
+  const moved = event => { pointer = [event.clientX, event.clientY]; Frame.read(measure); };
+  const scrolled = () => Frame.read(measure);
+  const left = event => { if (!event.relatedTarget) { pointer = null; Frame.write(rest); } };
+  function listen() {
+    const want = allowed.matches;
+    if (want === listening) return;
+    listening = want;
+    const method = want ? "addEventListener" : "removeEventListener";
+    document[method]("pointermove", moved, { passive: true });
+    document[method]("pointerout", left, { passive: true });
+    window[method]("scroll", scrolled, { passive: true });
+    if (!want) { pointer = null; rest(); }
+  }
+  allowed.addEventListener("change", listen);
+  function add(picker, strip) {
+    const node = h("span", { class: "strip-sheen", "aria-hidden": "true" });
+    strip.querySelector(".strip-view").prepend(node);
+    sheens.set(strip, node);
+    onReveal(picker, () => { visible.add(strip); sheen(strip); if (pointer) Frame.read(measure); },
+             () => { visible.delete(strip); near(strip, 0); });
+  }
+  return { add, sheen, listen };
+})();
+
+const ALL = "All", LANGUAGE_WORD = "Language", COUNT_WORD = "Count";
+const PICK_ROWS = 5, PICK_COLUMNS_MAX = 3;
+let pickerSerial = 0, closeOpenPick = null;
+function sidePicker(picked, label, halves) {
+  const id = `pick-${++pickerSerial}`, picker = h("div", { class: "picker" });
+  const view = h("div", { class: "strip-view" });
+  const strip = h("div", { class: "picker-strip", role: "group", "aria-label": `${label} filters` }, view);
+  picker.append(strip);
+  halves.forEach((half, halfIndex) => {
+    const listId = `${id}-${halfIndex}`, colorOf = index => half.choices[index][2]?.color ?? "var(--ink)";
+    const name = `${label} ${half.word.toLowerCase()}`;
+    const caption = h("span", { class: "strip-label", "aria-hidden": "true" });
+    const button = h("button", { class: "strip-half", type: "button", "aria-haspopup": "listbox", "aria-expanded": "false", "aria-controls": listId },
+      caption);
+    const writeLabel = fitLabel(button, caption);
+    const indicator = h("div", { class: "pick-indicator", "aria-hidden": "true" });
+    const options = half.choices.map(([, optionText, extra = {}], index) => h("div",
+      { class: "pick-option", role: "option", id: `${listId}-${index}`, tabindex: "-1", "aria-selected": "false",
+        style: `--i:${index};--pick-color:${colorOf(index)}` },
+      h("span", { class: "pick-marker", "aria-hidden": "true" }), h("span", { class: "pick-text" }, String(optionText)),
+      extra.hint !== undefined ? h("span", { class: "hint" }, String(extra.hint)) : null));
+    const columns = clamp(Math.ceil(options.length / PICK_ROWS), 1, PICK_COLUMNS_MAX);
+    const grid = h("div", { class: "pick-grid", role: "listbox", id: listId, "aria-label": name, "data-columns": columns }, indicator, ...options);
+    const panel = h("div", { class: "pick-panel" }, grid);
+    let selected = -1, open = false, linger = 0;
+
+    const place = slide => { if (slideIndicator(indicator, options[selected], slide)) indicator.style.setProperty("--pick-selected", colorOf(selected)); };
+    indicatorSettles(indicator);
+    const select = (index, { slide = false } = {}) => {
+      const first = selected < 0;
+      options[selected]?.setAttribute("aria-selected", "false");
+      selected = index;
+      options[selected].setAttribute("aria-selected", "true");
+      const [value, text] = half.choices[selected], resting = value === half.rest, shown = resting ? half.word : half.named(String(text));
+      button.style.setProperty("--strip-color", colorOf(selected));
+      button.setAttribute("aria-label", `${name}: ${resting ? text : shown}`);
+      if (open) place(slide);
+      const write = () => writeLabel(shown);
+      if (first) write(); else { relabel(caption, write); Surface.sheen(strip); }
+    };
+    const outside = event => { if (!picker.contains(event.target)) close(); };
+    function close({ refocus = false } = {}) {
+      clearTimeout(linger);
+      if (!open) return;
+      open = false;
+      if (closeOpenPick === close) closeOpenPick = null;
+      panel.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", outside, { capture: true });
+      if (refocus) button.focus({ preventScroll: true });
+    }
+    function show() {
+      if (open) return;
+      closeOpenPick?.();
+      open = true; closeOpenPick = close;
+      Tooltip.hide();
+      const pickerTop = picker.getBoundingClientRect().top, hidden = parseFloat(token("--view-top")) - pickerTop;
+      const buttonTop = button.getBoundingClientRect().top - pickerTop;
+      const level = clamp(hidden, buttonTop, buttonTop + button.offsetHeight);
+      const lift = innerHeight - VIEWPORT_MARGIN - pickerTop - panel.offsetHeight;
+      panel.style.top = `${Math.max(hidden, Math.min(level, lift))}px`;
+      place(false);
+      panel.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+      document.addEventListener("pointerdown", outside, { capture: true, passive: true });
+      options[selected].focus({ preventScroll: true });
+    }
+    let pending = null;
+    const apply = value => {
+      pending = null;
+      const hold = keepPlace(picked);
+      half.choose(value);
+      hold();
+    };
+    const pick = index => {
+      clearTimeout(linger);
+      if (pending) { clearTimeout(pending.timer); apply(pending.value); }
+      if (index === selected) { close({ refocus: true }); return; }
+      select(index, { slide: true });
+      const value = half.choices[index][0];
+      if (picked.getBoundingClientRect().top < parseFloat(token("--view-top"))) {
+        close({ refocus: true });
+        pending = { value, timer: setTimeout(() => apply(value), motionDuration("--motion-swipe-out")) };
+        return;
+      }
+      apply(value);
+      const wait = motionDuration("--pick-linger");
+      if (wait) linger = setTimeout(() => close({ refocus: true }), wait); else close({ refocus: true });
+    };
+
+    button.addEventListener("click", () => open ? close() : show());
+    button.addEventListener("keydown", event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowDown") return;
+      event.preventDefault();
+      show();
+    });
+    grid.addEventListener("keydown", event => {
+      const current = Math.max(0, options.indexOf(document.activeElement));
+      const across = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+      if (event.key === "Escape") { event.stopPropagation(); close({ refocus: true }); }
+      else if (event.key === "Enter" || event.key === " ") pick(current);
+      else if (event.key === "ArrowLeft" && current % across === 0) close({ refocus: true });
+      else if (event.key === "Tab") { close({ refocus: true }); return; }
+      else {
+        const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -across, ArrowDown: across, Home: -options.length, End: options.length }[event.key];
+        if (move === undefined) return;
+        options[clamp(current + move, 0, options.length - 1)].focus({ preventScroll: true });
+      }
+      event.preventDefault();
+    });
+    panel.addEventListener("focusout", event => {
+      if (event.relatedTarget && event.relatedTarget !== button && !panel.contains(event.relatedTarget)) close();
+    });
+    options.forEach((option, index) => option.addEventListener("click", () => pick(index)));
+
+    select(Math.max(0, half.choices.findIndex(([choice]) => choice === half.current)));
+    view.append(button);
+    picker.append(panel);
+  });
+  picked.prepend(picker);
+  Surface.add(picker, strip);
+  StripViews.add(strip);
+  scopeLine(picked, picker);
+  return picker;
+}
+function tintCards(language) {
+  root.classList.toggle("language-picked", language !== ALL);
+  if (language === ALL) root.style.removeProperty("--picked-language");
+  else root.style.setProperty("--picked-language", languageColor(language));
+}
+function languageHalf(languages, current, choose) {
+  const counts = new Map();
+  languages.filter(Boolean).forEach(name => counts.set(name, (counts.get(name) || 0) + 1));
+  const names = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b));
+  return { word: LANGUAGE_WORD, rest: ALL, named: name => name, current,
+           choose: language => { Light.tint(language); tintCards(language); choose(language); },
+           choices: [[ALL, ALL, { hint: number(languages.length) }], ...names.map(name => [name, name, { color: languageColor(name), hint: number(counts.get(name)) }])] };
+}
+const showing = text => `Show ${text.toLowerCase()}`;
+const countHalf = (counts, rest, current, choose) => ({ word: COUNT_WORD, rest, named: showing, current, choose,
+  choices: counts.map(count => [count, String(count)]) });
+const countChoices = (counts, size) => counts.filter(count => count === ALL || count < size);
+function markScope(picked, language, languages, { flow = true } = {}) {
+  picked.dispatchEvent(new CustomEvent("scopechange", { detail: { language, languages, flow } }));
+}
+function weighLanguages(entries) {
+  const totals = new Map();
+  entries.forEach(([name, weight]) => totals.set(name, (totals.get(name) || 0) + weight));
+  return [...totals].sort((a, b) => b[1] - a[1]);
+}
+
+const SCOPE_NEUTRAL = "var(--scope-neutral)";
+const SCOPE_BANDS_MAX = 6, STACK_SCALE = 100, SPARK_IN = 0.1, SPARK_OUT = 0.8;
+const scopeTone = language => language === ALL ? SCOPE_NEUTRAL : languageColor(language);
+function scopeBands(language, languages) {
+  if (language !== ALL) return [[language, languageColor(language), 1]];
+  const weighed = languages.filter(([, weight]) => weight > 0), total = sum(weighed, ([, weight]) => weight);
+  if (!total) return [["", SCOPE_NEUTRAL, 1]];
+  const kept = weighed.length > SCOPE_BANDS_MAX ? weighed.filter(([name]) => name !== OTHER).slice(0, SCOPE_BANDS_MAX - 1) : weighed;
+  const rest = total - sum(kept, ([, weight]) => weight);
+  return [...kept, ...(rest > 0 ? [[OTHER, rest]] : [])].sort((a, b) => languageRank(a[0]) - languageRank(b[0]))
+    .map(([name, weight]) => [name, languageColor(name), weight / total]);
+}
+const bandsSignature = bands => bands.map(([name, , share]) => `${name}:${share.toFixed(3)}`).join("|");
+function scopeLine(picked, picker) {
+  const spark = h("span", { class: "scope-spark" }), holder = h("span", { class: "scope-stack" });
+  const line = h("div", { class: "scope-line", "aria-hidden": "true" }, holder, spark);
+  const content = picked.querySelector(".picked-content"), strip = picker.querySelector(".picker-strip");
+  picker.append(line);
+  let bands = null;
+  const sendSpark = duration => spark.animate([{ "--scope-flow": "0%", opacity: 0 }, { opacity: 1, offset: SPARK_IN }, { opacity: 1, offset: SPARK_OUT },
+    { "--scope-flow": `calc(100% + ${token("--scope-feather")})`, opacity: 0 }], { duration, easing: token("--ease-flow") });
+  function stack(duration) {
+    const current = new Map([...holder.children].map(node => [node.dataset.name, node]));
+    const wanted = new Map(bands.map(([name, color, share]) => [name, { color, share }]));
+    const names = [...new Set([...current.keys(), ...wanted.keys()])].sort((a, b) => languageRank(a) - languageRank(b));
+    const segments = names.map(name => current.get(name) ?? h("span", { class: "scope-segment", "data-name": name, style: "flex-grow:0" }));
+    placeChildren(holder, segments);
+    holder.classList.toggle("still", !duration);
+    if (duration) holder.getBoundingClientRect();
+    segments.forEach((node, index) => {
+      const band = wanted.get(names[index]);
+      clearTimeout(node.leaving);
+      node.style.flexGrow = band ? band.share * STACK_SCALE : 0;
+      if (band) node.style.backgroundColor = band.color;
+      else node.leaving = setTimeout(() => node.remove(), duration);
+    });
+  }
+  picked.addEventListener("scopechange", ({ detail }) => {
+    const tone = scopeTone(detail.language), nextBands = scopeBands(detail.language, detail.languages);
+    const first = bands === null, same = !first && bandsSignature(nextBands) === bandsSignature(bands);
+    bands = nextBands;
+    line.style.setProperty("--scope-tone", tone);
+    strip.style.setProperty("--surface-tone", tone === SCOPE_NEUTRAL ? "var(--surface-neutral)" : tone);
+    const duration = motionDuration("--motion-layout");
+    if (same) { if (detail.flow && duration) sendSpark(duration); return; }
+    stack(first ? 0 : duration);
+  });
+  onReveal(content, () => drawIn(line), () => drawOut(line));
+  return line;
+}
+
+const LIGHT_STEP_MAX = 1 / 30, LIGHT_REST_DISTANCE = 1, LIGHT_REST_SPEED = 4, LIGHT_LEVEL_REST = 0.002;
+const LIGHT_HALO = { scale: 0.5, merge: 24, edge: 2.5, glow: 26, glowShare: 0.35, ring: 1.25, strength: 1.6, blobs: [
+  { radius: 24, intensity: 1, stiffness: 160, damping: 0.8 },
+  { radius: 20, intensity: 1, stiffness: 50, damping: 0.6 },
+] };
+const LIGHT_SHADER = `
+precision mediump float;
+#define BLOBS ${LIGHT_HALO.blobs.length}
+uniform vec4 blobs[BLOBS];
+uniform vec3 tone;
+uniform float merge, edge, glow, glowShare, ring, strength;
+float smoothMin(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+void main() {
+  float field = 0.0, intensity = 0.0;
+  for (int i = 0; i < BLOBS; i++) {
+    float d = distance(gl_FragCoord.xy, blobs[i].xy) - blobs[i].z;
+    field = i == 0 ? d : smoothMin(field, d, merge);
+    intensity = max(intensity, exp(-max(d, 0.0) / merge) * blobs[i].w);
+  }
+  float shape = abs(field) - ring;
+  float light = mix(smoothstep(edge, -edge, shape), smoothstep(glow, 0.0, shape), glowShare) * strength * intensity;
+  gl_FragColor = vec4(tone * light, light);
+}`;
+const LIGHT_VERTEX = "attribute vec2 corner; void main() { gl_Position = vec4(corner, 0.0, 1.0); }";
+const LIGHT_RESTORE_WAIT = 1500, LIGHT_RETRY = 15000;
+const Light = (() => {
+  let canvas = document.getElementById("light");
+  const allowed = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const centres = new Float32Array(LIGHT_HALO.blobs.length * 4);
+  const rgb = hex => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255);
+  const resolve = color => color.startsWith("var(") ? token(color.slice(4, -1)) : color;
+  const shown = { tone: [0, 0, 0], strength: 0 }, wanted = { tone: [0, 0, 0], strength: 0 };
+  let gl = null, uniforms = null, broken = false, running = false, last = 0, pointer = null, present = false, level = 0, settle = 0, tintSettle = 0;
+  let blobs = [], language = ALL, lit = false;
+  function setup() {
+    gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+    if (!gl || gl.isContextLost()) { gl = null; broken = true; return false; }
+    const program = gl.createProgram();
+    [[gl.VERTEX_SHADER, LIGHT_VERTEX], [gl.FRAGMENT_SHADER, LIGHT_SHADER]].forEach(([type, source]) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+    });
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { gl = null; broken = true; return false; }
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const corner = gl.getAttribLocation(program, "corner");
+    gl.enableVertexAttribArray(corner);
+    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+    uniforms = Object.fromEntries(["blobs", "tone", "merge", "edge", "glow", "glowShare", "ring", "strength"]
+      .map(name => [name, gl.getUniformLocation(program, name)]));
+    return true;
+  }
+  let restoreTimer = 0, lost = false;
+  function watch(target) {
+    target.addEventListener("webglcontextlost", event => {
+      event.preventDefault();
+      if (target !== canvas) return;
+      lost = broken = true; gl = null; turn();
+      clearTimeout(restoreTimer); restoreTimer = setTimeout(renew, LIGHT_RESTORE_WAIT);
+    });
+    target.addEventListener("webglcontextrestored", () => { if (target !== canvas) return; clearTimeout(restoreTimer); lost = false; gl = null; uniforms = null; broken = false; turn(); });
+  }
+  function renew() {
+    if (gl?.isContextLost()) lost = broken = true;
+    if (!broken) return;
+    clearTimeout(restoreTimer);
+    const fresh = canvas.cloneNode(false);
+    canvas.replaceWith(fresh);
+    canvas = fresh; lost = false; gl = null; uniforms = null; broken = false;
+    watch(fresh); turn();
+  }
+  watch(canvas);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renew(); });
+  addEventListener("focus", renew);
+  setInterval(() => { if (!document.hidden && !lost) renew(); }, LIGHT_RETRY);
+  let size = [0, 0];
+  const measure = () => { size = [Math.ceil(canvas.clientWidth * LIGHT_HALO.scale), Math.ceil(canvas.clientHeight * LIGHT_HALO.scale)]; };
+  const fit = () => {
+    if (!lit) return;
+    canvas.width = size[0]; canvas.height = size[1];
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  };
+  function configure() {
+    const [x, y] = pointer ?? [0, 0];
+    blobs = LIGHT_HALO.blobs.map(blob => ({ ...blob, x, y, vx: 0, vy: 0 }));
+    if (!lit) return;
+    ["merge", "edge", "glow", "ring"].forEach(key => gl.uniform1f(uniforms[key], LIGHT_HALO[key] * LIGHT_HALO.scale));
+    gl.uniform1f(uniforms.glowShare, LIGHT_HALO.glowShare);
+    measure(); fit();
+  }
+  function draw() {
+    if (!lit) return;
+    blobs.forEach((blob, index) => {
+      centres.set([blob.x * LIGHT_HALO.scale, canvas.height - blob.y * LIGHT_HALO.scale, blob.radius * LIGHT_HALO.scale, blob.intensity], index * 4);
+    });
+    gl.uniform4fv(uniforms.blobs, centres);
+    gl.uniform3fv(uniforms.tone, shown.tone);
+    gl.uniform1f(uniforms.strength, shown.strength * LIGHT_HALO.strength * level);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function spring(blob, [x, y], elapsed) {
+    const dx = x - blob.x, dy = y - blob.y, friction = 2 * blob.damping * Math.sqrt(blob.stiffness);
+    blob.vx += (blob.stiffness * dx - friction * blob.vx) * elapsed; blob.vy += (blob.stiffness * dy - friction * blob.vy) * elapsed;
+    blob.x += blob.vx * elapsed; blob.y += blob.vy * elapsed;
+    return Math.hypot(dx, dy) > LIGHT_REST_DISTANCE || Math.hypot(blob.vx, blob.vy) > LIGHT_REST_SPEED;
+  }
+  const move = elapsed => blobs.map(blob => spring(blob, pointer, elapsed)).some(Boolean);
+  function step(now) {
+    if (!running) return;
+    const elapsed = Math.min(LIGHT_STEP_MAX, Math.max(0, (now - last) / 1000));
+    const ease = constant => constant ? 1 - Math.exp(-elapsed / constant) : 1, pull = ease(settle), tintPull = ease(tintSettle);
+    last = now;
+    const moving = pointer ? move(elapsed) : false;
+    const goal = present ? 1 : 0;
+    level += (goal - level) * pull;
+    shown.tone = shown.tone.map((value, channel) => value + (wanted.tone[channel] - value) * tintPull);
+    shown.strength += (wanted.strength - shown.strength) * pull;
+    const apart = (from, to) => Math.abs(to - from) > LIGHT_LEVEL_REST;
+    const blending = apart(level, goal) || apart(shown.strength, wanted.strength) || shown.tone.some((value, channel) => apart(value, wanted.tone[channel]));
+    if (!blending) { level = goal; Object.assign(shown, { tone: wanted.tone, strength: wanted.strength }); }
+    draw();
+    if (moving || blending) Frame.write(step); else running = false;
+  }
+  function wake() {
+    if (running || !root.dataset.lit) return;
+    running = true; last = performance.now();
+    settle = motionDuration("--light-settle") / 1000; tintSettle = motionDuration("--light-tint-settle") / 1000;
+    Frame.write(step);
+  }
+  function theme({ jump = false } = {}) {
+    const neutral = language === ALL, lift = parseFloat(token("--light-lift")) || 0;
+    wanted.tone = neutral ? rgb(token("--light-neutral")) : rgb(resolve(languageColor(language))).map(value => value + (1 - value) * lift);
+    wanted.strength = (parseFloat(token("--light-strength")) || 0) * (neutral ? parseFloat(token("--light-neutral-strength")) || 0 : 1);
+    if (jump || level < LIGHT_LEVEL_REST) Object.assign(shown, { tone: wanted.tone, strength: wanted.strength });
+    else wake();
+  }
+  function tint(next) {
+    if (next === language) return;
+    language = next;
+    if (root.dataset.lit) theme();
+  }
+  function turn() {
+    running = false;
+    lit = Boolean(allowed.matches && !broken && (gl || setup()));
+    if (!lit) { level = 0; delete root.dataset.lit; if (!allowed.matches) present = false; return; }
+    root.dataset.lit = "on";
+    configure(); theme({ jump: true }); draw();
+    if (present) wake();
+  }
+  document.addEventListener("pointermove", event => {
+    if (!root.dataset.lit || event.pointerType === "touch") return;
+    pointer = [event.clientX, event.clientY];
+    if (level < LIGHT_LEVEL_REST) blobs.forEach(blob => Object.assign(blob, { x: pointer[0], y: pointer[1], vx: 0, vy: 0 }));
+    present = true;
+    wake();
+  }, { passive: true });
+  const away = () => { present = false; wake(); };
+  document.addEventListener("pointerout", event => { if (!event.relatedTarget) away(); }, { passive: true });
+  addEventListener("blur", away);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && root.dataset.lit) { running = false; present = false; level = 0; draw(); } });
+  const refit = () => { if (lit) { fit(); draw(); } };
+  addEventListener("resize", () => { if (lit) { Frame.read(measure); Frame.write(refit); } }, { passive: true });
+  allowed.addEventListener("change", turn);
+  return { start: turn, theme, tint };
+})();
+
+let chartSerial = 0;
+const chartId = name => `${name}-${++chartSerial}`;
+function areaGradient(id, color, series) {
+  return s("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1, "data-series": series },
+    s("stop", { offset: 0, class: "area-top", style: `stop-color:${color}` }), s("stop", { offset: 1, class: "area-bottom", style: `stop-color:${color}` }));
+}
+function barPath(x, y, width, height, radius, along) {
+  if (along === "up") {
+    const r = Math.min(radius, width / 2, height);
+    return `M${x},${y + height}V${y + r}Q${x},${y} ${x + r},${y}H${x + width - r}Q${x + width},${y} ${x + width},${y + r}V${y + height}Z`;
+  }
+  const r = Math.min(radius, height / 2, width);
+  return `M${x},${y}H${x + width - r}Q${x + width},${y} ${x + width},${y + r}V${y + height - r}Q${x + width},${y + height} ${x + width - r},${y + height}H${x}Z`;
+}
+const TAIL_TINTS = 3, OTHER = "Other";
+let languageOrder = null;
+const orderedLanguages = () => languageOrder ??= [...new Set([
+  ...data.languageActivity.series,
+  ...data.languages.map(language => language.name),
+  ...Object.entries(Object.values(data.languageActivity.days).reduce((totals, counts) => {
+    Object.entries(counts).forEach(([language, count]) => totals[language] = (totals[language] || 0) + count);
+    return totals;
+  }, {})).sort((a, b) => b[1] - a[1]).map(([language]) => language),
+])].filter(language => language !== OTHER);
+const languageIndex = name => orderedLanguages().indexOf(name);
+const languageRank = name => { const index = languageIndex(name); return index < 0 ? Infinity : index; };
+function languageColor(name) {
+  if (name === OTHER) return "var(--series-other)";
+  const index = languageIndex(name), palette = data.themes.light.series.length;
+  if (index >= 0 && index < palette) return `var(--series-${index})`;
+  return `var(--series-tail-${Math.max(0, index - palette) % TAIL_TINTS})`;
+}
+function seriesColors(series) {
+  return Object.fromEntries(series.map(name => [name, languageColor(name)]));
+}
+
+function renderHeader() {
+  const profile = data.profile, links = profileLinks(profile), quote = headerQuote;
+  document.title = profile.name ? `${profile.name} (${profile.login})` : profile.login;
+  const separator = () => h("span", { "aria-hidden": "true" }, " · ");
+  document.getElementById("identity").replaceChildren(
+    h("h1", { class: "name hover-card" }, profile.name || profile.login),
+    quote ? h("p", { class: "visually-hidden quote-spoken" }, `“${quote.text}” — ${quote.by}`) : null,
+    quote ? quoteFigure(quote) : null,
+    h("p", { class: "links hover-card" }, links.flatMap((link, index) => index ? [separator(), link] : [link])));
+  document.getElementById("header").classList.toggle("balloon", balloonAllowed.matches && CSS.supports("anchor-name: --name"));
+  document.fonts.ready.then(dealBalloon);
+}
+const QUOTE_LONG = 90;
+const quoteFigure = quote => h("figure",
+  { class: quote.text.length > QUOTE_LONG ? "quote long hover-card" : "quote hover-card" },
+  h("blockquote", {}, quote.text),
+  h("figcaption", {}, h("span", { class: "quote-by" }, quote.by),
+    quote.cite ? h("span", { class: "quote-cite" }, `, ${quote.cite}`) : null,
+    quote.status ? h("span", { class: "quote-status" }, quote.status) : null));
+const QUOTE_STORE = "profile-quote";
+function drawQuote() {
+  const quotes = data.quotes || [];
+  if (quotes.length < 2) return quotes[0] ?? null;
+  let last = -1;
+  try { last = Number.parseInt(localStorage.getItem(QUOTE_STORE), 10); } catch { }
+  const excluded = Number.isInteger(last) && last >= 0 && last < quotes.length;
+  let index = Math.floor(Math.random() * (quotes.length - (excluded ? 1 : 0)));
+  if (excluded && index >= last) index++;
+  try { localStorage.setItem(QUOTE_STORE, String(index)); } catch { }
+  return quotes[index];
+}
+const headerQuote = drawQuote();
+const QUOTE_CYCLE = 20, BALLOON_SETTLE = 250;
+const quotePool = (() => {
+  const rest = (data.quotes || []).filter(quote => quote !== headerQuote);
+  for (let index = rest.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [rest[index], rest[other]] = [rest[other], rest[index]];
+  }
+  return [headerQuote, ...rest].filter(Boolean);
+})();
+const balloonAllowed = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1180px)");
+let quoteCycle = [], quoteTurn = 0;
+const liveQuote = () => document.querySelector("#header .quote:not(.probe)");
+const balloonHidden = node => !node || getComputedStyle(node).visibility === "hidden" || !node.matches(".balloon .quote");
+function showQuote(quote) {
+  const current = liveQuote();
+  if (current && current.querySelector("blockquote").textContent !== quote.text) current.replaceWith(quoteFigure(quote));
+}
+function dealBalloon() {
+  fitBalloon();
+  const name = document.querySelector("#header .name");
+  if (document.getElementById("header").classList.contains("balloon")) name.tabIndex = 0; else name.removeAttribute("tabindex");
+}
+addEventListener("keydown", event => { if (event.key === "Escape" && document.activeElement?.matches("#header .name")) document.activeElement.blur(); });
+function fitBalloon() {
+  const header = document.getElementById("header"), window_ = header.querySelector(".window-figures");
+  if (!balloonAllowed.matches || !CSS.supports("anchor-name: --name") || !quotePool.length || !window_) {
+    header.classList.remove("balloon"); quoteCycle = []; return;
+  }
+  const fits = quote => {
+    const probe = quoteFigure(quote);
+    probe.classList.add("probe"); probe.setAttribute("aria-hidden", "true");
+    header.querySelector(".name").after(probe);
+    const box = probe.getBoundingClientRect(), clear = box.top >= header.getBoundingClientRect().top && box.right <= window_.getBoundingClientRect().left;
+    probe.remove();
+    return clear;
+  };
+  const current = liveQuote()?.querySelector("blockquote").textContent;
+  quoteCycle = [];
+  for (const quote of quotePool) {
+    if (fits(quote)) quoteCycle.push(quote);
+    if (quoteCycle.length === QUOTE_CYCLE) break;
+  }
+  header.classList.toggle("balloon", quoteCycle.length > 0);
+  if (!quoteCycle.length) return;
+  const at = quoteCycle.findIndex(quote => quote.text === current);
+  quoteTurn = Math.max(0, at);
+  if (at < 0 && balloonHidden(liveQuote())) showQuote(quoteCycle[0]);
+}
+let balloonTimer = 0;
+const redealBalloon = () => { clearTimeout(balloonTimer); balloonTimer = setTimeout(dealBalloon, BALLOON_SETTLE); };
+addEventListener("resize", redealBalloon, { passive: true });
+balloonAllowed.addEventListener("change", redealBalloon);
+document.addEventListener("transitionend", event => {
+  const balloon = event.target;
+  if (event.propertyName !== "visibility" || event.pseudoElement || !balloon.matches?.(".balloon .quote:not(.probe)")) return;
+  if (quoteCycle.length < 2 || getComputedStyle(balloon).visibility !== "hidden") return;
+  quoteTurn = (quoteTurn + 1) % quoteCycle.length;
+  showQuote(quoteCycle[quoteTurn]);
+});
+const address = url => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const GITHUB = "GITHUB";
+const BRANDS = {
+  [GITHUB]: { key: "github", mark: "M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" },
+  LINKEDIN: { key: "linkedin", mark: "M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM4.4 3.05a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7ZM3.25 6.4V13h2.3V6.4ZM7 6.4V13h2.3V9.75c0-.95.45-1.6 1.4-1.6.95 0 1.1.75 1.1 1.55V13h2.3V9.25c0-1.75-.5-3.05-2.5-3.05-1.15 0-1.95.55-2.3 1.15V6.4Z" },
+};
+function profileLinks(profile) {
+  const link = (url, provider) => {
+    const brand = BRANDS[provider];
+    if (!brand) return h("a", { href: url }, address(url));
+    const mark = s("svg", { class: "brand-mark", viewBox: "0 0 16 16", "aria-hidden": "true" }, s("path", { d: brand.mark, "fill-rule": "evenodd" }));
+    return h("a", { href: url, class: `brand-${brand.key}` }, mark, address(url));
+  };
+  return [link(profile.url, GITHUB), ...(data.social ?? []).map(account => link(account.url, account.provider)),
+          profile.websiteUrl ? link(profile.websiteUrl) : null, profile.location || null].filter(Boolean);
+}
+
+const DETAIL_ROWS = 8;
+const OVER_LAST_YEAR = "over the last year";
+const sentenceCase = text => text.charAt(0).toUpperCase() + text.slice(1);
+const UPSTREAM_THIS_YEAR = "this year";
+function figures() {
+  const owned = data.projects.filter(project => project.role === "owner");
+  const generatedYear = data.generated.slice(0, 4);
+  const upstreamAll = data.upstream.filter(entry => entry.kind === "pull" || entry.kind === "commits");
+  const upstreamYear = upstreamAll.filter(entry => entry.date.slice(0, 4) === generatedYear);
+  const upstreamWindow = upstreamYear.length ? UPSTREAM_THIS_YEAR : "";
+  const counted = upstreamYear.length ? upstreamYear : upstreamAll;
+  const pulls = counted.filter(entry => entry.kind === "pull"), commits = counted.filter(entry => entry.kind === "commits");
+  const latest = data.years[data.years.length - 1];
+  const since = data.calendar.days[0].date;
+  const upstreamStars = new Map((pulls.length ? pulls : commits).map(entry => [entry.repository, entry.stars]));
+  return {
+    owned, pulls, commits,
+    firstActive: (data.years.find(year => year.total) ?? latest).year,
+    contributions: sum(data.years, year => year.total),
+    active: data.projects.filter(project => project.active.slice(0, 10) >= since),
+    downloads: sum(data.releases, release => release.downloads),
+    stars: sum(owned, project => project.stars),
+    upstreamStars,
+    upstreamStarsTotal: sum([...upstreamStars.values()]),
+    upstreamWindow,
+  };
+}
+const privateNote = count => count ? `including ${number(count)} in private repositories` : "";
+const notes = (...parts) => parts.filter(Boolean).join(" · ");
+const yearDetail = year => {
+  const commits = sum(Object.values(year.languages));
+  return {
+    title: year.title,
+    rows: Object.entries(year.languages).sort((a, b) => b[1] - a[1]).slice(0, DETAIL_ROWS)
+      .map(([name, value]) => [languageColor(name), name, `${percent(value / commits)} · ${number(value)}`]),
+    note: notes(`${plural(year.total, "contribution")}${year.private ? `, ${privateNote(year.private)}` : ""}`,
+                commits ? `${plural(commits, "public commit")} by language` : ""),
+  };
+};
+const starsDetail = (facts, name, stars, role) => () => ({ title: name, rows: [[null, "Stars", number(stars)]],
+  note: role === "owner" ? `${percent(stars / facts.stars)} of the stars on my projects` : `Upstream project${role ? ` (${role})` : ""}, not in my star count` });
+const rolesDetail = () => {
+  const roles = {};
+  data.projects.forEach(project => roles[project.role] = (roles[project.role] || 0) + 1);
+  return { title: "Projects by role", rows: Object.entries(roles).sort((a, b) => b[1] - a[1]).map(([role, total]) => [null, roleName(role), number(total)]) };
+};
+const downloadsDetail = () => ({
+  title: "Downloads by project",
+  rows: data.reach.filter(project => project.downloads).map(project => [null, shortName(project.repository), number(project.downloads)]),
+  note: plural(data.releases.length, "release"),
+});
+
+const activeDetail = facts => () => {
+  const mine = facts.active.filter(project => project.role === "owner").length;
+  return { title: `Projects active ${OVER_LAST_YEAR}`,
+           rows: [[null, "mine", number(mine)], [null, "contributing", number(facts.active.length - mine)]],
+           note: `of ${plural(data.projects.length, "project")} in all` };
+};
+const starsGainedDetail = facts => () => ({
+  title: `Stars gained ${OVER_LAST_YEAR}`,
+  rows: data.stars.repositories.slice(0, DETAIL_ROWS).map(([name, gained]) => [null, name, `+${number(gained)}`]),
+  note: `★ ${number(facts.stars)} on my projects in all` });
+
+function renderFigures(facts) {
+  const figure = (value, caption, detail, className = "figure") => bindDetail(
+    h("div", { class: className }, h("span", { class: "figure-value" }, count(value)), h("span", { class: "figure-caption" }, caption)), detail);
+  const contributions = data.calendar.total, active = facts.active.length, gained = data.stars.gained;
+  document.getElementById("figures").replaceChildren(
+    h("div", { class: "window hover-card", role: "group", "aria-labelledby": "window-title" },
+      h("p", { class: "window-title", id: "window-title" }, sentenceCase(OVER_LAST_YEAR)),
+      h("div", { class: "window-figures" },
+        figure(contributions, noun(contributions, "contribution"), calendarMonths),
+        figure(active, `${noun(active, "project")} active`, activeDetail(facts)),
+        figure(gained, `${noun(gained, "star")} gained`, starsGainedDetail(facts)))),
+    figure(facts.downloads, `total ${noun(facts.downloads, "download")} of my releases`, downloadsDetail, "figure anchor hover-card"));
+}
+
+const projectList = (title, list, value) => () => ({ title, rows: list.slice(0, DETAIL_ROWS).map(project => [null, project.name, value(project)]),
+  note: list.length > DETAIL_ROWS ? `latest ${DETAIL_ROWS} of ${list.length}` : "" });
+const roleName = role => role === "owner" ? "mine" : role;
+
+const SPLIT_ARM = 0.25;
+function projectSplit(facts, detailed) {
+  const others = data.projects.filter(project => project.role !== "owner");
+  const part = (className, value, word, detail) => h("span", { class: className }, detailed(value, detail), h("span", {}, ` ${word}`));
+  const rule = s("svg", { class: "split-rule", viewBox: "0 0 1 1", preserveAspectRatio: "none", "aria-hidden": "true" },
+    s("polyline", { points: `1,${SPLIT_ARM} 0,0.5 1,${1 - SPLIT_ARM}` }));
+  return h("span", { class: "split" },
+    rule,
+    part("split-high", others.length, "contributing", projectList("Contributing to", others, project => roleName(project.role))),
+    part("split-low", facts.owned.length, "mine", projectList("My projects", facts.owned, project => day(project.active))));
+}
+
+function renderMoments(facts) {
+  const moment = (id, ...parts) => document.getElementById(id).replaceChildren(...parts);
+  const detailed = (value, build) => bindDetail(count(value), build);
+  renderActivityMoment();
+  moment("projects-moment", h("span", { class: "split-whole" },
+    detailed(data.projects.length, rolesDetail), ` ${noun(data.projects.length, "project")}`, projectSplit(facts, detailed)));
+  if (facts.pulls.length || facts.commits.length) {
+    const merged = facts.pulls.length > 0, entries = merged ? facts.pulls : facts.commits;
+    const byRepository = {};
+    entries.forEach(entry => byRepository[entry.repository] = (byRepository[entry.repository] || 0) + (merged ? 1 : entry.commits));
+    const amount = sum(Object.values(byRepository)), stars = facts.upstreamStarsTotal, one = facts.upstreamStars.size === 1;
+    const amountDetail = () => ({ title: merged ? "Merged pull requests" : "Commits to other projects",
+      rows: Object.entries(byRepository).sort((a, b) => b[1] - a[1]).map(([name, total]) => [null, name, number(total)]) });
+    const starsByProject = () => ({ title: merged ? "Stars of the projects I merged into" : "Stars of the projects I committed to",
+      rows: [...facts.upstreamStars].sort((a, b) => b[1] - a[1]).map(([name, value]) => [null, name, `★ ${number(value)}`]) });
+    moment("upstream-moment", detailed(amount, amountDetail),
+      ` ${merged ? `${noun(amount, "pull request")} merged into` : `${noun(amount, "commit")} to`} ${one ? "a project" : "projects"}`,
+      ...(stars ? [" with ", detailed(stars, starsByProject), ` ${noun(stars, "star")}${one ? "" : " combined"}`] : []),
+      facts.upstreamWindow ? ` ${facts.upstreamWindow}` : "");
+  }
+  moment("releases-moment", detailed(facts.downloads, downloadsDetail), ` total ${noun(facts.downloads, "download")} of my releases`);
+}
+
+const CALENDAR_OTHER_FILL = "var(--calendar-other-fill)", HATCH_ANGLE = 45, CALENDAR_LEVELS = [1, 2, 3, 4];
+const levelTint = (color, level) => `color-mix(in oklab, ${color} var(--calendar-tint-${level}), var(--calendar-0))`;
+const hatchId = level => `calendar-other-${level}`;
+function hatchPatterns() {
+  const size = parseFloat(token("--calendar-hatch")), line = parseFloat(token("--calendar-hatch-line"));
+  return CALENDAR_LEVELS.map(level => s("pattern", { id: hatchId(level), patternUnits: "userSpaceOnUse", width: size, height: size, patternTransform: `rotate(${HATCH_ANGLE})` },
+    s("rect", { width: size, height: size, style: `fill:${levelTint("var(--calendar-other-ground)", level)}` }),
+    s("rect", { width: line, height: size, style: `fill:${levelTint("var(--calendar-other-line)", level)}` })));
+}
+function dayLanguages(entry) {
+  const totals = new Map();
+  entry.repositories.forEach(([, commits, language]) => totals.set(language, (totals.get(language) || 0) + commits));
+  return [...totals].sort((a, b) => languageRank(a[0]) - languageRank(b[0]));
+}
+function daySlices(entry, languages, box, wave, id, clip) {
+  const level = entry.level, total = Math.max(entry.count, sum(languages, ([, commits]) => commits));
+  const group = s("g", { class: "cell cell-tint", "clip-path": `url(#${clip})`, style: `--wave:${wave}` });
+  let gradient = null, from = 0;
+  if (languages.length) {
+    gradient = s("linearGradient", { id }, ...languages.flatMap(([name, commits]) => {
+      const color = levelTint(languageColor(name), level), start = from / total;
+      from += commits;
+      return [start, from / total].map(offset => s("stop", { offset, style: `stop-color:${color}` }));
+    }));
+    group.append(s("rect", { x: box.x, y: box.y, width: box.width, height: box.height, style: `fill:url(#${id})` }));
+  }
+  const rest = total - from;
+  if (rest > 0) group.append(s("rect", { x: box.x + box.width * from / total, y: box.y, width: box.width * rest / total, height: box.height,
+    style: `fill:url(#${hatchId(level)})` }));
+  return { gradient, group };
+}
+function calendarKey(names) {
+  const item = (color, label) => h("li", {}, h("span", { class: "swatch", style: `background:${color}` }), label);
+  return h("div", { class: "calendar-key" }, h("ul", { "aria-label": "Calendar colours" },
+    ...names.map(name => item(languageColor(name), name)), item(CALENDAR_OTHER_FILL, "Other work")));
+}
+
+const WEEK = 7, LABEL_GAP_WEEKS = 3, CALENDAR_STEP_MIN = 14, CALENDAR_STEP_MAX = 36, CALENDAR_GAP = 3, CALENDAR_RADIUS = 2, CALENDAR_FILL = .8;
+const CALENDAR_MARGIN = 32;
+function flowGrid(count, width) {
+  let best = { rows: WEEK, step: CALENDAR_STEP_MIN, filled: -1 };
+  for (let rows = 1; rows <= WEEK; rows++) {
+    const columns = Math.ceil(count / rows), step = Math.min(CALENDAR_STEP_MAX, Math.floor(width / columns)), filled = columns * step;
+    if (step >= CALENDAR_STEP_MIN && (filled > best.filled || (filled === best.filled && step > best.step))) best = { rows, step, filled };
+  }
+  return best;
+}
+const CALENDAR_SQUARES = 365, CALENDAR_PARTS = 12, CALENDAR_TOP = 22, CALENDAR_LABEL_ROW = 16, LEADER_CLEAR = 4, LEADER_INSET = 1;
+function bandDays(days) {
+  if (days.length <= CALENDAR_SQUARES) return days;
+  return Array.from({ length: CALENDAR_SQUARES }, (_, index) => {
+    const slice = days.slice(Math.floor(index * days.length / CALENDAR_SQUARES), Math.floor((index + 1) * days.length / CALENDAR_SQUARES));
+    const repositories = new Map();
+    slice.forEach(entry => entry.repositories.forEach(([name, commits, language]) => {
+      const known = repositories.get(name) ?? [name, 0, language];
+      known[1] += commits;
+      repositories.set(name, known);
+    }));
+    return { date: slice[0].date, end: slice.at(-1).date, count: sum(slice, entry => entry.count), repositories: [...repositories.values()].sort((a, b) => b[1] - a[1]) };
+  });
+}
+function renderCalendar(options) {
+  const range = activityRange, squared = range === ALL, card = document.getElementById("calendar"), labelY = 10;
+  const top = squared ? CALENDAR_TOP + CALENDAR_LABEL_ROW : CALENDAR_TOP;
+  const days = squared ? bandDays(rangeDays(range)) : rangeDays(range);
+  const levelOf = levelsOf(days), fitted = chartWidth(card, renderCalendar);
+  const weeksOf = list => Math.ceil((list.length + new Date(list[0].date).getUTCDay()) / WEEK);
+  const yearStep = Math.max(CALENDAR_STEP_MIN, Math.floor((fitted - CALENDAR_MARGIN) / weeksOf(data.calendar.days)));
+  const weekStep = Math.max(yearStep, Math.min(CALENDAR_STEP_MAX, Math.floor((fitted - CALENDAR_MARGIN) / weeksOf(days))));
+  const weekly = !squared && CALENDAR_MARGIN + weeksOf(days) * weekStep >= CALENDAR_FILL * fitted;
+  const flow = weekly ? null : squared ? { rows: WEEK, step: Math.max(CALENDAR_STEP_MIN, Math.min(CALENDAR_STEP_MAX, Math.floor(fitted / Math.ceil(days.length / WEEK)))) }
+    : flowGrid(days.length, fitted);
+  const rows = weekly ? WEEK : flow.rows, step = weekly ? weekStep : flow.step, cell = step - CALENDAR_GAP, left = weekly ? CALENDAR_MARGIN : 0;
+  const firstWeekday = weekly ? new Date(days[0].date).getUTCDay() : 0;
+  const columns = Math.ceil((days.length + firstWeekday) / rows);
+  const parts = squared ? new Set(Array.from({ length: CALENDAR_PARTS - 1 }, (_, part) => Math.round((part + 1) * days.length / CALENDAR_PARTS))) : null;
+  const drawn = left + columns * step, height = top + rows * step;
+  const svg = chart(Math.max(fitted, drawn), height), cells = s("g"), dividers = s("g"), keyNames = new Set();
+  const clip = "calendar-cell-clip", corner = CALENDAR_RADIUS / cell;
+  const defs = s("defs", {}, s("clipPath", { id: clip, clipPathUnits: "objectBoundingBox" }, s("rect", { width: 1, height: 1, rx: corner, ry: corner })), ...hatchPatterns());
+  const gutter = column => left + column * step - (step - cell) / 2;
+  const divider = (column, row, year) => s("path", { class: year ? "divider year" : "divider month",
+    d: row ? `M${gutter(column + 1)},${top}V${top + row * step - (step - cell) / 2}H${gutter(column)}V${height}` : `M${gutter(column)},${top}V${height}` });
+  let lastLabel = -LABEL_GAP_WEEKS;
+  const rowEnds = [-Infinity, -Infinity];
+  const items = days.map((raw, index) => {
+    const entry = { ...raw, level: levelOf(raw.count) };
+    const position = index + firstWeekday, column = Math.floor(position / rows), row = position % rows;
+    const date = new Date(entry.date), year = date.getUTCFullYear();
+    const fits = labelColumn => labelColumn - lastLabel >= LABEL_GAP_WEEKS && left + (labelColumn + LABEL_GAP_WEEKS) * step <= Math.max(fitted, drawn);
+    if (squared) {
+      if (parts.has(index)) dividers.append(divider(column, row, true));
+      if (index === 0 || parts.has(index)) {
+        const part = index ? [...parts].indexOf(index) + 1 : 0, x = Math.max(LEADER_INSET, gutter(row ? column + 1 : column)), y = labelY + (part % 2) * CALENDAR_LABEL_ROW;
+        const text = `${MONTHS[date.getUTCMonth()]} ${year}`, width = text.length * AXIS_CHAR_WIDTH, right = Math.max(fitted, drawn);
+        const anchor = index === 0 || x - width / 2 < 0 ? "start" : x + width / 2 > right ? "end" : "middle";
+        const from = anchor === "start" ? x : anchor === "end" ? x - width : x - width / 2;
+        if (from >= rowEnds[part % 2] + AXIS_LABEL_GAP) {
+          svg.append(s("text", { class: "axis lead", x, y, "text-anchor": anchor }, text));
+          dividers.append(s("path", { class: "divider year leader", d: `M${x},${y + LEADER_CLEAR}V${top}` }));
+          rowEnds[part % 2] = from + width;
+        }
+      }
+    } else {
+      if (date.getUTCDate() === 1 && index > 0) dividers.append(divider(column, row, date.getUTCMonth() === 0));
+      if ((index === 0 || (date.getUTCDate() <= rows && row === 0)) && fits(column)) {
+        const january = date.getUTCMonth() === 0;
+        svg.append(s("text", { class: "axis lead", x: left + column * step, y: labelY }, january ? String(year) : MONTHS[date.getUTCMonth()]));
+        if (index > 0) dividers.append(s("path", { class: january ? "divider year leader" : "divider month leader", d: `M${gutter(column)},${labelY + LEADER_CLEAR}V${top}` }));
+        lastLabel = column;
+      }
+    }
+    const box = { x: left + column * step, y: top + row * step, width: cell, height: cell, rx: CALENDAR_RADIUS }, wave = column + row;
+    const languages = dayLanguages(entry);
+    const rect = s("rect", { ...box, class: entry.count ? "cell tinted" : "cell",
+      style: `fill:${entry.level ? `var(--calendar-${entry.level})` : "var(--calendar-0)"};--wave:${wave}` });
+    if (entry.count) {
+      const { gradient, group } = daySlices(entry, languages, box, wave, `calendar-day-${index}`, clip);
+      if (gradient) defs.append(gradient);
+      cells.append(group);
+      languages.forEach(([name]) => keyNames.add(name));
+    }
+    cells.append(rect);
+    return { hit: rect, mark: rect, detail: () => {
+      const repositories = [...entry.repositories].sort((a, b) => languageRank(a[2]) - languageRank(b[2]) || b[1] - a[1]);
+      const named = repositories.map(([name, commits, language]) =>
+        [languageColor(language), h("span", {}, shortName(name), h("span", { class: "muted" }, ` · ${language}`)), plural(commits, "commit")]);
+      const other = entry.count - sum(entry.repositories, ([, commits]) => commits);
+      const rest = other > 0 && named.length ? [[CALENDAR_OTHER_FILL, "Other work", plural(other, "contribution"), "dim"]] : [];
+      const title = entry.end && entry.end !== entry.date ? `${day(entry.date)} – ${day(entry.end)}` : weekday(entry.date);
+      return { title, note: plural(entry.count, "contribution"), rows: [...named, ...rest] };
+    } };
+  });
+  if (weekly) [[1, "Mon"], [3, "Wed"], [5, "Fri"]].forEach(([row, label]) => svg.append(s("text", { class: "axis", x: 0, y: top + row * step + cell / 2 + TEXT_CENTER }, label)));
+  svg.append(defs, dividers, cells);
+  markDetails(svg, items, { label: squared ? "Contributions since the first commit, each square an equal share of the time" : "Contributions per day", steps: { ArrowLeft: -rows, ArrowRight: rows, ArrowUp: -1, ArrowDown: 1 }, start: items.length - 1 });
+  svg.style.setProperty("--chart-natural", `${drawn}px`);
+  const scroller = h("div", { class: "chart-scroll" }, svg);
+  mountChart(card, [cardHead("Contributions", null, calendarMonths), scroller,
+    calendarKey([...keyNames].sort((a, b) => languageRank(a) - languageRank(b)))], options);
+  scroller.scrollLeft = scroller.scrollWidth;
+}
+function calendarMonths() {
+  const range = activityRange, days = rangeDays(range), groups = new Map(), key = date => range === ALL ? date.slice(0, 4) : date.slice(0, 7);
+  days.forEach(entry => groups.set(key(entry.date), (groups.get(key(entry.date)) || 0) + entry.count));
+  const hidden = range === "1y" ? data.calendar.private : range === ALL ? sum(data.years, year => year.private) : 0;
+  return { title: sentenceCase(`contributions ${RANGE_PHRASES[range]}`),
+           rows: [...groups].map(([name, total]) => [null, range === ALL ? name : monthName(name), number(total), total ? undefined : "dim"]),
+           note: notes(`${day(days[0].date)} – ${day(days.at(-1).date)}`, privateNote(hidden)) };
+}
+
+const RANGES = [[ALL, "All"], ["1y", "1 year"], ["6m", "6 months"], ["1m", "1 month"]], RANGE_WORD = "Range", RANGE_DEFAULT = "1y";
+const RANGE_PHRASES = { [ALL]: "since my first commit", "1y": OVER_LAST_YEAR, "6m": "over the last six months", "1m": "over the last month" };
+const DAY = 86400000;
+let activityRange = RANGE_DEFAULT, activityPicker = null, activityFacts = null, calendarDays = null;
+const allDays = () => calendarDays ??= [...(data.calendarHistory ?? []), ...data.calendar.days];
+function rangeDays(range) {
+  if (range === "1y") return data.calendar.days;
+  const days = allDays(), last = days.at(-1).date;
+  if (range === ALL) {
+    const first = (days.find(entry => entry.count) ?? days.at(-1)).date;
+    return days.filter(entry => entry.date >= first);
+  }
+  const from = monthOpening(new Date(`${last}T00:00:00Z`), range === "6m" ? 6 : 1).toISOString().slice(0, 10);
+  return days.filter(entry => entry.date >= from);
+}
+function rangeSince(range) {
+  const first = rangeDays(range)[0].date, date = new Date(`${first}T00:00:00Z`);
+  if (range === ALL) return first.slice(0, 4);
+  return range === "1m" ? shortDay(date) : `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+function levelsOf(days) {
+  const active = days.map(entry => entry.count).filter(Boolean).sort((a, b) => a - b);
+  const quartiles = [1, 2, 3].map(step => active[Math.floor(active.length * step / 4)]);
+  return count => count && active.length ? 1 + quartiles.filter(quartile => count > quartile).length : 0;
+}
+function buildActivityPicker() {
+  activityPicker ??= sidePicker(document.getElementById("activity-picked"), "Activity", [{ word: RANGE_WORD, rest: RANGE_DEFAULT, named: showing,
+    choices: RANGES, current: activityRange, choose: key => { activityRange = key; renderActivity(); } }]);
+}
+const heightEases = new WeakMap();
+function renderActivity() {
+  const cards = [...document.querySelectorAll("#activity-picked .card")], before = cards.map(card => card.offsetHeight);
+  cards.forEach(card => heightEases.get(card)?.cancel());
+  renderActivityMoment(); renderCalendar(); renderLanguageActivity(); renderYears(activityFacts); renderLanguages();
+  const duration = motionDuration("--motion-layout");
+  cards.forEach((card, index) => {
+    const after = card.offsetHeight;
+    if (!duration || Math.abs(after - before[index]) < 1) { card.style.removeProperty("overflow"); return; }
+    card.style.overflow = "clip";
+    const ease = card.animate([{ height: `${before[index]}px` }, { height: `${after}px` }], { duration, easing: token("--ease-out") });
+    heightEases.set(card, ease);
+    const done = () => { if (heightEases.get(card) === ease) { heightEases.delete(card); card.style.removeProperty("overflow"); } };
+    ease.finished.then(done, done);
+  });
+}
+function renderActivityMoment() {
+  const total = sum(rangeDays(activityRange), entry => entry.count);
+  document.getElementById("activity-moment").replaceChildren(bindDetail(count(total), calendarMonths),
+    ` ${noun(total, "contribution")} ${RANGE_PHRASES[activityRange]}`);
+}
+const PLOT_BLEED = 10, SERIES_REACH = 14, LEGEND_ROW = 16, LEGEND_INSET = 10;
+const LEGEND_SIDE_MIN = 600, LEGEND_SIDE = 120, LEGEND_ENTRY = 104, LEGEND_ROW_STACKED = 26, LEGEND_GAP = 8, PLOT_END = 16;
+const AXIS_LABEL_GAP = 10, AXIS_CHAR_WIDTH = 7.5, LEGEND_CHAR_WIDTH = 9;
+const TOOLTIP_FLIP = 0.4;
+const SERIES_MAX = 5, TEXT_CENTER = 4, TICK_GAP = 8, POINT_RADIUS = 4;
+const LEGEND_KEY_START = 6, LEGEND_KEY_END = 20, LEGEND_LABEL_START = 26, LEGEND_KEY_WIDTH = 3, LEGEND_RADIUS = 4, LEGEND_ENTRY_GAP = 4;
+
+const utc = (year, month, date) => new Date(Date.UTC(year, month, date));
+const monthOpening = (last, back) => {
+  const year = last.getUTCFullYear(), month = last.getUTCMonth() - back;
+  return utc(year, month, Math.min(last.getUTCDate(), utc(year, month + 1, 0).getUTCDate()) + 1);
+};
+const shortDay = date => `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+
+const MONTH_DAYS = 30, MONTH_STEP_DAYS = 3;
+const lastCommitDay = () => Object.keys(data.languageActivity.days).sort().at(-1) ?? data.generated.slice(0, 10);
+function languagePeriods(range) {
+  const { smoothing } = data.languageActivity;
+  const last = new Date(`${lastCommitDay()}T00:00:00Z`), close = utc(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate() + 1);
+  const opening = new Date(`${data.languageActivity.since}T00:00:00Z`);
+  const periods = range === "1m" ? MONTH_DAYS / MONTH_STEP_DAYS
+    : range === ALL ? Math.max(data.languageActivity.periods, (close.getUTCFullYear() - opening.getUTCFullYear()) * 12 + close.getUTCMonth() - opening.getUTCMonth())
+    : data.languageActivity.periods;
+  const total = periods + smoothing;
+  const monthsBack = back => {
+    const year = close.getUTCFullYear(), month = close.getUTCMonth() - back;
+    return utc(year, month, Math.min(close.getUTCDate(), utc(year, month + 1, 0).getUTCDate()));
+  };
+  const wholeDay = time => new Date(Math.round(time / DAY) * DAY);
+  const boundary = {
+    "1y": monthsBack,
+    [ALL]: monthsBack,
+    "6m": back => back % 2 ? wholeDay((monthsBack((back - 1) / 2).getTime() + monthsBack((back + 1) / 2).getTime()) / 2) : monthsBack(back / 2),
+    "1m": back => utc(close.getUTCFullYear(), close.getUTCMonth(), close.getUTCDate() - back * MONTH_STEP_DAYS),
+  }[range];
+  const since = Date.parse(`${data.languageActivity.since}T00:00:00Z`), result = [];
+  for (let back = total - 1; back >= 0; back--) result.push({ start: boundary(back + 1), end: boundary(back) });
+  for (const period of result) period.commits = period.start < since ? null : {};
+  for (const [date, counts] of Object.entries(data.languageActivity.days)) {
+    const moment = Date.parse(`${date}T12:00:00Z`);
+    const period = result.find(candidate => candidate.start <= moment && moment < candidate.end);
+    if (period?.commits) for (const [language, count] of Object.entries(counts)) period.commits[language] = (period.commits[language] || 0) + count;
+  }
+  return result;
+}
+
+function fillGaps(known, times, prior) {
+  const marks = known.map((mix, index) => mix && { mix, time: times[index] });
+  return known.map((mix, index) => {
+    if (mix) return { mix, filled: null };
+    const before = marks.slice(0, index).findLast(Boolean) ?? prior, after = marks.slice(index + 1).find(Boolean);
+    if (!after) return before ? { mix: before.mix, filled: "hold" } : { mix: null, filled: null };
+    if (!before) return { mix: after.mix, filled: "first" };
+    const along = (times[index] - before.time) / (after.time - before.time);
+    return { mix: Object.fromEntries(Object.keys(after.mix).map(name => [name, before.mix[name] + (after.mix[name] - before.mix[name]) * along])), filled: "blend" };
+  });
+}
+
+const periodLast = period => new Date(period.end.getTime() - DAY);
+function periodLabel(range, period, first) {
+  const last = periodLast(period);
+  if (range === ALL) return last.getUTCMonth() === 0 ? String(last.getUTCFullYear()) : null;
+  if (range !== "1y") return shortDay(last);
+  const month = MONTHS[last.getUTCMonth()];
+  return first || last.getUTCMonth() === 0 ? `${month} ${last.getUTCFullYear()}` : month;
+}
+
+function periodTitle(range, period) {
+  const last = periodLast(period);
+  if ((range === "1y" || range === ALL) && period.start.getUTCDate() === 1) return `${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
+  return `${shortDay(period.start)} – ${shortDay(last)} ${last.getUTCFullYear()}`;
+}
+
+function renderLanguageActivity(options) {
+  const { smoothing } = data.languageActivity, range = activityRange, card = document.getElementById("language-months");
+  const picked = document.getElementById("activity-picked");
+  const all = languagePeriods(range), shown = all.slice(smoothing - 1);
+  const totals = {};
+  shown.slice(1).forEach(period => Object.entries(period.commits ?? {}).forEach(([name, value]) => totals[name] = (totals[name] || 0) + value));
+  const named = Object.keys(totals).filter(name => name !== "Other").sort((a, b) => totals[b] - totals[a]).slice(0, SERIES_MAX);
+  const series = [...named, ...(Object.keys(totals).some(name => name === "Other" || !named.includes(name)) ? ["Other"] : [])];
+  const colors = seriesColors(series);
+  const width = chartWidth(card, renderLanguageActivity), side = width >= LEGEND_SIDE_MIN;
+  const left = 40, right = side ? LEGEND_SIDE : PLOT_END, top = 24, bottom = 26, plotHeight = 200;
+  const entry = Math.max(LEGEND_ENTRY, LEGEND_LABEL_START + Math.max(0, ...series.map(name => name.length)) * LEGEND_CHAR_WIDTH + LEGEND_ENTRY_GAP);
+  const columns = side ? 1 : Math.max(1, Math.floor((width - left) / entry)), legendTop = top + plotHeight + bottom + LEGEND_GAP;
+  const height = side ? top + plotHeight + bottom : legendTop + Math.ceil(series.length / columns) * LEGEND_ROW_STACKED;
+  const plotRight = width - right, step = (plotRight - left) / (shown.length - 1), baseline = top + plotHeight;
+  const labelsAt = every => shown.map((period, index) => (shown.length - 1 - index) % every ? null
+    : periodLabel(range, period, index === (shown.length - 1) % every));
+  const clears = labels => labels.every((text, index) => {
+    const previous = labels.findLastIndex((other, at) => at < index && other);
+    return !text || previous < 0 || (index - previous) * step >= (labels[previous].length + text.length) * AXIS_CHAR_WIDTH / 2 + AXIS_LABEL_GAP;
+  });
+  let labelEvery = 1, axisLabels = labelsAt(1);
+  while (labelEvery < shown.length - 1 && !clears(axisLabels)) axisLabels = labelsAt(++labelEvery);
+  const svg = chart(width, height);
+  const y = share => top + plotHeight * (1 - share);
+  const mixOf = counts => {
+    const window = {};
+    counts.forEach(commits => Object.entries(commits).forEach(([name, value]) => {
+      const key = series.includes(name) ? name : "Other";
+      if (!series.includes(key)) return;
+      window[key] = (window[key] || 0) + value;
+    }));
+    const total = sum(Object.values(window));
+    return total ? Object.fromEntries(series.map(name => [name, (window[name] || 0) / total])) : null;
+  };
+  const known = shown.map((_, index) => mixOf(all.slice(index, index + smoothing).flatMap(period => period.commits ? [period.commits] : [])));
+  const windowStart = all[0].start.getTime(), span = all[smoothing - 1].end.getTime() - windowStart;
+  const dayTime = date => Date.parse(`${date}T12:00:00Z`);
+  const earlier = Object.keys(data.languageActivity.days).filter(date => dayTime(date) < windowStart).sort().at(-1);
+  const prior = earlier ? { time: dayTime(earlier), mix: mixOf(Object.entries(data.languageActivity.days)
+    .filter(([date]) => dayTime(date) <= dayTime(earlier) && dayTime(date) > dayTime(earlier) - span).map(([, counts]) => counts)) } : null;
+  const fills = fillGaps(known, shown.map(period => periodLast(period).getTime()), prior);
+  const shares = fills.map(fill => fill.mix);
+  [0, 0.5, 1].forEach(tick => {
+    svg.append(s("line", { class: tick ? "grid" : "baseline", x1: left, x2: plotRight, y1: y(tick), y2: y(tick) }));
+    svg.append(s("text", { x: left - TICK_GAP, y: y(tick) + TEXT_CENTER, "text-anchor": "end" }, `${tick * 100}%`));
+  });
+  const dayOf = index => periodLast(shown[index]).getTime();
+  const xOf = time => {
+    const index = shown.findIndex((_, i) => i === shown.length - 2 || dayOf(i + 1) > time);
+    return left + (index + (time - dayOf(index)) / (dayOf(index + 1) - dayOf(index))) * step;
+  };
+  const first = periodLast(shown[0]);
+  for (let month = utc(first.getUTCFullYear(), first.getUTCMonth() + 1, 1); month.getTime() - DAY / 2 < dayOf(shown.length - 1); month = utc(month.getUTCFullYear(), month.getUTCMonth() + 1, 1)) {
+    const january = month.getUTCMonth() === 0;
+    if (range === ALL && !january) continue;
+    const x = xOf(month.getTime() - DAY / 2);
+    svg.append(s("line", { class: "grid", x1: x, x2: x, y1: top, y2: baseline }));
+  }
+  axisLabels.forEach((text, index) => {
+    if (text) svg.append(s("text", { class: "axis", x: left + index * step, y: baseline + bottom - 6, "text-anchor": "middle" }, text));
+  });
+  const crosshair = s("line", { class: "crosshair", y1: top, y2: baseline });
+  svg.append(crosshair);
+  const defs = s("defs"), sweepId = chartId("sweep"), areas = s("g", { "clip-path": `url(#${sweepId})` }), lines = s("g");
+  defs.append(s("clipPath", { id: sweepId }, s("rect", { class: "sweep", x: left, y: 0, width: plotRight - left, height })));
+  if (shares[0]) [...series].reverse().forEach(name => {
+    const gradient = chartId("area");
+    defs.append(areaGradient(gradient, colors[name], name));
+    const trace = shares.map((share, index) => `${index ? "L" : "M"}${left + index * step},${y(share[name])}`).join("");
+    areas.append(s("path", { class: "area", "data-series": name, fill: `url(#${gradient})`, d: `${trace}V${baseline}H${left}Z` }));
+    lines.append(s("path", { class: "line", "data-series": name, d: trace, style: `stroke:${colors[name]}`, pathLength: 1 }));
+  });
+  const ownCommits = index => sum(Object.values(shown[index].commits ?? {}));
+  const points = shown.map((_, index) => {
+    const hollow = Boolean(fills[index].filled) || !ownCommits(index);
+    return s("g", { class: "points" }, shares[index] ? series.filter(name => shares[index][name])
+      .map(name => s("circle", { class: hollow ? "point hollow" : "point", "data-series": name, cx: left + index * step, cy: y(shares[index][name]),
+                                 r: POINT_RADIUS, style: hollow ? `stroke:${colors[name]}` : `fill:${colors[name]}` })) : []);
+  });
+  const overlay = s("rect", { class: "hit", x: left - step / 2, y: top - PLOT_BLEED, width: plotRight - left + step, height: plotHeight + 2 * PLOT_BLEED });
+  const anchor = s("rect", { class: "anchor", width: 1, height: 1, fill: "none", visibility: "hidden" });
+  svg.append(defs, areas, lines, ...points, overlay, anchor);
+  const last = shares.map((share, index) => share ? index : -1).reduce((a, b) => Math.max(a, b), -1);
+  const targets = series.map(name => last >= 0 ? y(shares[last][name]) : top + plotHeight);
+  const order = series.map((_, index) => index).sort((a, b) => targets[a] - targets[b]);
+  const placed = order.map(index => targets[index]);
+  for (let i = 1; i < placed.length; i++) placed[i] = Math.max(placed[i], placed[i - 1] + LEGEND_ROW);
+  placed[placed.length - 1] = Math.min(placed[placed.length - 1], top + plotHeight);
+  for (let i = placed.length - 2; i >= 0; i--) placed[i] = Math.min(placed[i], placed[i + 1] - LEGEND_ROW);
+  const legendEntry = (name, x, keyY, entryWidth, rowHeight) => s("g", { class: "legend-item", "data-series": name },
+    s("rect", { class: "legend-hit", x, y: keyY - rowHeight / 2, width: entryWidth, height: rowHeight, rx: LEGEND_RADIUS }),
+    s("line", { class: "key", x1: x + LEGEND_KEY_START, x2: x + LEGEND_KEY_END, y1: keyY, y2: keyY, style: `stroke:${colors[name]}`,
+                "stroke-width": LEGEND_KEY_WIDTH, "stroke-linecap": "round" }),
+    s("text", { x: x + LEGEND_LABEL_START, y: keyY + TEXT_CENTER, class: "label" }, name));
+  const legend = side
+    ? order.map((index, position) => legendEntry(series[index], plotRight + LEGEND_INSET, Math.max(placed[position], top), right - LEGEND_INSET - 2, LEGEND_ROW))
+    : series.map((name, position) => legendEntry(name, left + (position % columns) * entry,
+        legendTop + Math.floor(position / columns) * LEGEND_ROW_STACKED + LEGEND_ROW_STACKED / 2, entry - LEGEND_ENTRY_GAP, LEGEND_ROW_STACKED));
+  svg.append(...legend);
+
+  const marks = [...svg.querySelectorAll("[data-series]")], lastIndex = last >= 0 ? last : shown.length - 1;
+  const xOfIndex = index => left + index * step;
+  const glide = glider(([x]) => crosshair.setAttribute("transform", `translate(${x} 0)`));
+  let active = -1, focused = null, hovering = false;
+  const focus = name => {
+    if (name === focused) return;
+    focused = name;
+    svg.classList.toggle("focusing", Boolean(name));
+    marks.forEach(node => node.classList.toggle("focus", node.dataset.series === name));
+  };
+  const activate = index => {
+    if (index === active) return;
+    points[active]?.classList.remove("active");
+    points[index]?.classList.add("active");
+    crosshair.classList.toggle("visible", index >= 0);
+    if (index >= 0) glide.to([xOfIndex(index)], { jump: active < 0 });
+    active = index;
+  };
+  const clear = () => { activate(-1); focus(null); Tooltip.hide(); };
+  const seriesCommits = name => name === "Other" ? sum(Object.keys(totals).filter(key => !named.includes(key)), key => totals[key]) : totals[name] || 0;
+  const periodDetail = index => () => {
+    const period = shown[index], state = name => focused ? (name === focused ? "focus" : "dim") : undefined;
+    const commits = ownCommits(index);
+    return { title: periodTitle(range, period),
+             note: commits ? plural(commits, "commit") : period.commits ? "No commits" : "Before the data starts",
+             rows: shares[index] ? series.map(name => [colors[name], name, percent(shares[index][name]), state(name)]) : [] };
+  };
+  const valueAt = (name, position) => {
+    const at = clamp(position, 0, shown.length - 1), index = clamp(Math.floor(at), 0, shown.length - 2);
+    const before = shares[index]?.[name], after = shares[index + 1]?.[name];
+    if (before === undefined || after === undefined) return shares[Math.round(at)]?.[name];
+    return before + (after - before) * (at - index);
+  };
+  const pointer = { x: 0, y: 0, viewX: 0, viewY: 0 };
+  const readPointer = () => {
+    const box = svg.getBoundingClientRect(), scale = width / box.width;
+    pointer.viewX = (pointer.x - box.left) * scale; pointer.viewY = (pointer.y - box.top) * scale;
+    Frame.write(applyPointer);
+  };
+  const applyPointer = () => {
+    if (!hovering) return;
+    const position = (pointer.viewX - left) / step, index = clamp(Math.round(position), 0, shown.length - 1);
+    let nearest = null, distance = SERIES_REACH;
+    series.forEach(name => {
+      const value = valueAt(name, position);
+      if (value !== undefined && Math.abs(y(value) - pointer.viewY) < distance) { distance = Math.abs(y(value) - pointer.viewY); nearest = name; }
+    });
+    activate(index); focus(nearest);
+    Tooltip.show(`${index}|${nearest}`, periodDetail(index), pointer.x, pointer.y,
+      { above: pointer.viewY > baseline - plotHeight * TOOLTIP_FLIP });
+  };
+  overlay.addEventListener("pointermove", event => {
+    hovering = true; pointer.x = event.clientX; pointer.y = event.clientY;
+    Frame.read(readPointer);
+  }, { passive: true });
+  overlay.addEventListener("pointerleave", () => { hovering = false; clear(); }, { passive: true });
+  legend.forEach(item => {
+    const name = item.dataset.series;
+    bindDetail(item, () => ({ title: name, rows: [[colors[name], "Latest share", last >= 0 ? percent(shares[last][name]) : "none"]],
+                              note: `${plural(seriesCommits(name), "commit")} in this range` }));
+    item.addEventListener("pointerenter", () => focus(name), { passive: true });
+    item.addEventListener("pointerleave", () => focus(null), { passive: true });
+    item.addEventListener("focus", () => focus(name));
+    item.addEventListener("blur", () => focus(null));
+  });
+  const showKeyboard = () => {
+    const value = focused ? shares[active]?.[focused] : undefined;
+    anchor.setAttribute("x", xOfIndex(active));
+    anchor.setAttribute("y", value === undefined ? top : y(value));
+    Tooltip.showAt(`${active}|${focused}`, periodDetail(active), anchor);
+  };
+  svg.tabIndex = 0;
+  svg.setAttribute("role", "group");
+  svg.setAttribute("aria-label", "Languages over time; left and right arrows move between periods, up and down between languages");
+  svg.addEventListener("focus", event => {
+    if (event.target !== svg || !svg.matches(":focus-visible")) return;
+    activate(active >= 0 ? active : lastIndex);
+    showKeyboard();
+  });
+  svg.addEventListener("blur", event => { if (event.target === svg) clear(); });
+  svg.addEventListener("keydown", event => {
+    if (event.target !== svg) return;
+    const along = { ArrowLeft: -1, ArrowRight: 1, Home: -shown.length, End: shown.length }[event.key], across = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+    if (along === undefined && across === undefined) return;
+    event.preventDefault();
+    const current = active >= 0 ? active : lastIndex;
+    if (along !== undefined) activate(clamp(current + along, 0, shown.length - 1));
+    else {
+      activate(current);
+      const present = series.filter(name => shares[current]?.[name]).sort((a, b) => shares[current][b] - shares[current][a]);
+      const at = present.indexOf(focused);
+      if (present.length) focus(present[at < 0 ? (across > 0 ? 0 : present.length - 1) : (at + across + present.length) % present.length]);
+    }
+    showKeyboard();
+  });
+
+  mountChart(card, [cardHead(`Languages ${RANGE_PHRASES[range]}`), svg], options);
+  markScope(picked, ALL, weighLanguages(series.map(name => [name, seriesCommits(name)])), { flow: !options?.quiet });
+}
+
+const BAR_MAX = 24, BAR_FILL = 0.6, BAR_RADIUS = 4, GRID_TICKS = 3;
+function niceTicks(peak, ticks) {
+  const rough = peak / ticks, power = 10 ** Math.floor(Math.log10(rough));
+  const unit = [1, 2, 5, 10].map(factor => factor * power).find(candidate => candidate >= rough);
+  return Array.from({ length: Math.floor(peak / unit) }, (_, index) => (index + 1) * unit);
+}
+const BAR_DAYS = 5, BAR_WINDOWS = 6, BAR_MONTHS = { "1y": 2, "6m": 1 };
+function rangeBars(range, facts) {
+  if (range === ALL) return data.years.filter(year => year.year >= facts.firstActive).map(year => ({ ...year, label: String(year.year), title: String(year.year) }));
+  const days = rangeDays(range), last = new Date(`${days.at(-1).date}T00:00:00Z`), bars = new Map();
+  const months = BAR_MONTHS[range] ?? 1;
+  const windowStarts = Array.from({ length: BAR_WINDOWS }, (_, back) => monthOpening(last, (BAR_WINDOWS - back) * months).toISOString().slice(0, 10));
+  const spans = Math.ceil(days.length / BAR_DAYS);
+  const barOf = (entry, index) => BAR_MONTHS[range] ? Math.max(0, windowStarts.filter(start => start <= entry.date).length - 1)
+    : spans - 1 - Math.min(spans - 1, Math.floor((days.length - 1 - index) / BAR_DAYS));
+  days.forEach((entry, index) => {
+    const key = barOf(entry, index), bar = bars.get(key) ?? { from: entry.date, total: 0, private: 0, languages: {} };
+    bar.to = entry.date;
+    bar.total += entry.count;
+    entry.repositories.forEach(([, commits, language]) => bar.languages[language] = (bar.languages[language] || 0) + commits);
+    bars.set(key, bar);
+  });
+  return [...bars].map(([, bar]) => ({ ...bar, label: shortDay(new Date(`${bar.from}T00:00:00Z`)), title: `${day(bar.from)} – ${day(bar.to)}` }));
+}
+function renderYears(facts, options) {
+  const card = document.getElementById("years"), range = activityRange;
+  const years = rangeBars(range, facts), total = sum(years, year => year.total), width = chartWidth(card, next => renderYears(facts, next)), height = 230, top = 20, bottom = 24, plotHeight = height - top - bottom, baseline = top + plotHeight;
+  const step = width / years.length, barWidth = Math.min(BAR_MAX, step * BAR_FILL), peak = Math.max(1, ...years.map(year => year.total));
+  const svg = chart(width, height);
+  niceTicks(peak, GRID_TICKS).forEach(tick => svg.append(s("line", { class: "grid", x1: 0, x2: width, y1: baseline - plotHeight * tick / peak, y2: baseline - plotHeight * tick / peak })));
+  const widest = Math.max(...years.map(year => year.label.length)) * AXIS_CHAR_WIDTH;
+  const every = Math.max(1, Math.ceil((widest + AXIS_LABEL_GAP) / step));
+  const items = years.map((year, index) => {
+    const x = index * step + (step - barWidth) / 2, barHeight = plotHeight * year.total / peak, order = `--i:${index}`;
+    const bar = barHeight ? s("path", { class: "bar grow-y", d: barPath(x, baseline - barHeight, barWidth, barHeight, BAR_RADIUS, "up"), style: order }) : null;
+    if (bar) svg.append(bar);
+    svg.append(s("text", { class: "after", x: x + barWidth / 2, y: baseline - barHeight - 6, "text-anchor": "middle", style: order }, number(year.total)));
+    if ((years.length - 1 - index) % every === 0) svg.append(s("text", { class: "axis", x: x + barWidth / 2, y: height - 6, "text-anchor": "middle" }, year.label));
+    const hit = s("rect", { class: "hit", x: index * step, y: 0, width: step, height });
+    svg.append(hit);
+    return { hit, mark: bar || hit, detail: () => yearDetail(year) };
+  });
+  svg.append(s("line", { class: "baseline", x1: 0, x2: width, y1: baseline + 0.5, y2: baseline + 0.5 }));
+  const per = range === "1y" ? "2 months" : range === "6m" ? "month" : range === "1m" ? `${BAR_DAYS} days` : "year";
+  markDetails(svg, items, { label: `Contributions per ${per}`, start: items.length - 1 });
+  mountChart(card, [cardHead(`Contributions since ${rangeSince(range)}`, number(total), () => ({ title: sentenceCase(`contributions ${RANGE_PHRASES[range]} by ${per}`),
+    rows: years.map(year => [null, year.title, number(year.total), year.total ? undefined : "dim"]) })), svg], options);
+}
+
+const LANGUAGE_ROWS = 8, LANGUAGE_BAR = 12, LANGUAGE_BAR_RADIUS = 2, LANGUAGE_BAR_MIN = 2;
+function rangeLanguages(range) {
+  if (range === ALL || !data.codeActivity?.length) return data.languages;
+  const days = rangeDays(range), from = days[0].date, to = days.at(-1).date, sizes = new Map(), repositories = new Map();
+  data.codeActivity.filter(repository => repository.days.some(date => date >= from && date <= to)).forEach(repository =>
+    Object.entries(repository.languages).forEach(([name, size]) => {
+      sizes.set(name, (sizes.get(name) || 0) + size);
+      repositories.set(name, (repositories.get(name) || 0) + 1);
+    }));
+  return [...sizes].sort((a, b) => b[1] - a[1]).map(([name, size]) => ({ name, bytes: size, repositories: repositories.get(name) }));
+}
+function renderLanguages(options) {
+  const card = document.getElementById("languages"), range = activityRange, ranged = rangeLanguages(range);
+  const head = cardHead(`Languages since ${rangeSince(range)}`, `${plural(ranged.length, "language")} by code size`);
+  if (!ranged.length) {
+    mountChart(card, [head, h("p", { class: "muted" }, "No commits to my repositories in this range.")], options);
+    return;
+  }
+  const languages = ranged.slice(0, LANGUAGE_ROWS), total = ranged.reduce((sum, entry) => sum + entry.bytes, 0);
+  const width = chartWidth(card, renderLanguages), row = 24, labelWidth = 96, valueWidth = 44, height = languages.length * row, textY = 14, barTop = 4;
+  const peak = languages[0].bytes, barSpace = width - labelWidth - valueWidth;
+  const svg = chart(width, height);
+  const items = languages.map((language, index) => {
+    const y = index * row, order = `--i:${index}`, length = Math.max(LANGUAGE_BAR_MIN, barSpace * language.bytes / peak);
+    const bar = s("path", { class: "bar grow-x", d: barPath(labelWidth, y + barTop, length, LANGUAGE_BAR, LANGUAGE_BAR_RADIUS, "right"),
+      style: `${order};fill:${languageColor(language.name)}` });
+    const hit = s("rect", { class: "hit", x: 0, y, width, height: row });
+    svg.append(s("text", { x: 0, y: y + textY, class: "label" }, language.name), bar,
+      s("text", { class: "after", x: width, y: y + textY, "text-anchor": "end", style: order }, percent(language.bytes / total)), hit);
+    return { hit, mark: bar, detail: () => ({ title: language.name,
+      rows: [[languageColor(language.name), "Code", bytes(language.bytes)], [null, "Repositories", number(language.repositories)]],
+      note: `${percent(language.bytes / total)} of all code` }) };
+  });
+  markDetails(svg, items, { label: "Languages by code size" });
+  bindDetail(head.querySelector(".muted"), () => ({
+    title: "Languages by code size",
+    rows: ranged.slice(0, DETAIL_ROWS).map(language => [languageColor(language.name), language.name, percent(language.bytes / total)]),
+    note: notes(ranged.length > DETAIL_ROWS ? `top ${DETAIL_ROWS} of ${ranged.length}` : "", range === ALL ? "" : "repositories with commits in the range") }));
+  mountChart(card, [head, svg], options);
+}
+
+const PROJECT_COUNTS = [6, 12, ALL], MIX_MIN_SHARE = 0.02;
+let projectLanguage = ALL, projectCount = PROJECT_COUNTS[0];
+const projectTiles = new Map();
+function renderProjects(facts) {
+  const projects = data.projects, picked = document.getElementById("projects-picked");
+  const update = () => {
+    const matching = projects.filter(project => projectLanguage === ALL || project.language === projectLanguage);
+    const shown = projectCount === ALL ? matching : matching.slice(0, projectCount);
+    renderProjectTiles(shown, facts);
+    markScope(picked, projectLanguage, weighLanguages(shown.flatMap(mixShares)));
+  };
+  const counts = countChoices(PROJECT_COUNTS, projects.length);
+  if (!counts.includes(projectCount)) projectCount = ALL;
+  sidePicker(picked, "Projects", [
+    languageHalf(projects.map(project => project.language), projectLanguage, language => { projectLanguage = language; update(); }),
+    ...(counts.length > 1 ? [countHalf(counts, PROJECT_COUNTS[0], projectCount, count => { projectCount = count; update(); })] : []),
+  ]);
+  update();
+  glideReflow(document.getElementById("projects"));
+}
+
+function mixShares(project) {
+  const size = sum(project.languages, ([, value]) => value);
+  return size ? project.languages.filter(([, value]) => value / size >= MIX_MIN_SHARE).map(([name, value]) => [name, value / size]) : [];
+}
+const tag = text => h("span", { class: "tag" }, text);
+const roleTag = role => role && role !== "owner" ? tag(role) : null;
+function projectTile(project, facts) {
+  const segments = mixShares(project);
+  const mix = bindDetail(h("div", { class: "mix" }, segments.map(([name, share]) =>
+    bindDetail(h("span", { style: `flex:${share};background:${languageColor(name)}` }),
+      () => ({ title: name, rows: [[languageColor(name), "Share of code", percent(share)]], note: project.name }), { focusable: false }))),
+    () => ({ title: project.name, rows: segments.map(([name, share]) => [languageColor(name), name, percent(share)]), note: "Share of code" }),
+    { pointer: false });
+  const stars = project.stars
+    ? bindDetail(h("span", { class: "number" }, `★ ${number(project.stars)}`), starsDetail(facts, project.name, project.stars, project.role)) : null;
+  return h("article", { class: "project", ...(project.language ? { style: `--tile-language:${languageColor(project.language)}` } : {}) },
+    h("h3", {}, h("a", { href: project.url }, project.name), roleTag(project.role), project.archived ? tag("archived") : null),
+    h("p", {}, project.description || "No description yet."),
+    segments.length ? mix : null,
+    h("div", { class: "meta" },
+      project.language ? h("span", {}, project.language) : null,
+      stars,
+      h("span", {}, `active ${day(project.active)}`),
+      project.homepage ? h("a", { href: project.homepage }, "site") : null),
+    project.topics.length ? h("div", { class: "meta" }, project.topics.map(topic => h("span", { class: "tag" }, topic))) : null);
+}
+
+function renderProjectTiles(shown, facts) {
+  const grid = document.getElementById("projects"), duration = motionDuration("--motion-layout");
+  const tiles = shown.map(project => {
+    if (!projectTiles.has(project.name)) projectTiles.set(project.name, projectTile(project, facts));
+    return stay(projectTiles.get(project.name));
+  });
+  const current = [...grid.children].filter(node => !node.classList.contains("leaving"));
+  const leaving = current.filter(node => !tiles.includes(node));
+  leaving.forEach(forgetReveal);
+  if (!duration || !current.length) {
+    leaving.forEach(node => node.remove());
+    placeChildren(grid, tiles);
+    reveal();
+    return;
+  }
+  const heightBefore = grid.getBoundingClientRect().height, before = new Map(current.map(node => [node, node.getBoundingClientRect()]));
+  fadeAway(grid, leaving);
+  placeChildren(grid, tiles);
+  const after = tiles.map(node => before.has(node) ? node.getBoundingClientRect() : null), heightAfter = grid.getBoundingClientRect().height;
+  const easing = token("--ease-out");
+  tiles.forEach((node, index) => {
+    const from = before.get(node), to = after[index];
+    if (!from || (from.left === to.left && from.top === to.top)) return;
+    node.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: "none" }], { duration, easing });
+  });
+  if (heightBefore !== heightAfter) grid.animate([{ height: `${heightBefore}px` }, { height: `${heightAfter}px` }], { duration, easing });
+  reveal();
+}
+function glideReflow(grid) {
+  if (!("ResizeObserver" in window)) return;
+  let columns = 0, height = 0, places = new Map(), growth = null;
+  new ResizeObserver(([{ borderBoxSize }]) => {
+    const tiles = [...grid.children].filter(node => !node.classList.contains("leaving"));
+    const now = new Map(tiles.map(node => [node, [node.offsetLeft, node.offsetTop]]));
+    const natural = Math.max(0, ...tiles.map(node => node.offsetTop + node.offsetHeight));
+    const count = getComputedStyle(grid).gridTemplateColumns.split(" ").length, duration = ColumnGlide.remaining();
+    if (columns && count !== columns && duration) {
+      const easing = token("--ease-out");
+      tiles.forEach(node => {
+        const from = places.get(node), to = now.get(node);
+        if (from) node.animate([{ transform: `translate(${from[0] - to[0]}px, ${from[1] - to[1]}px)` }, { transform: "none" }], { duration, easing });
+      });
+      growth = grid.animate([{ height: `${height}px` }, { height: `${natural}px` }], { duration, easing });
+    } else if (growth?.playState === "running") {
+      const [from, to] = growth.effect.getKeyframes();
+      if (to.height !== `${natural}px`) growth.effect.setKeyframes([from, { ...to, height: `${natural}px` }]);
+    }
+    columns = count; height = borderBoxSize[0].blockSize; places = now;
+  }).observe(grid);
+}
+
+function upstreamEntry(entry, facts) {
+  const mine = entry.kind === "own" || entry.kind === "created";
+  const repository = h("a", { href: entry.repositoryUrl }, breakable(mine ? shortName(entry.repository) : entry.repository));
+  const stars = entry.stars ? [" · ", bindDetail(h("span", { class: "number" }, `★ ${number(entry.stars)}`),
+    starsDetail(facts, mine ? shortName(entry.repository) : entry.repository, entry.stars, mine ? "owner" : undefined))] : null;
+  const where = h("div", { class: "muted" }, repository, mine ? tag("mine") : null, stars);
+  if (entry.kind === "pull") {
+    const net = entry.additions - entry.deletions;
+    const lines = bindDetail(h("span", {},
+      h("span", { class: "number added" }, `+${number(entry.additions)}`), " ",
+      h("span", { class: "number removed" }, `−${number(entry.deletions)}`)), () => ({
+      title: "Lines changed", note: entry.title,
+      rows: [[null, "Added", number(entry.additions)], [null, "Removed", number(entry.deletions)], [null, "Net", `${net < 0 ? "−" : "+"}${number(Math.abs(net))}`]] }));
+    where.append(" · ", lines);
+    return h("li", {},
+      h("div", { class: "when" }, `merged ${day(entry.date)}`),
+      h("div", { class: "what" }, h("a", { href: entry.url }, entry.title)),
+      where);
+  }
+  if (entry.kind === "created") {
+    return h("li", { class: "created" }, h("div", { class: "when" }, `created ${day(entry.date)}`), h("div", { class: "what" }, "New project"), where);
+  }
+  const span = day(entry.first) === day(entry.date) ? day(entry.date) : `${day(entry.first)} – ${day(entry.date)}`;
+  return h("li", { class: mine ? "own" : "" },
+    h("div", { class: "when" }, span),
+    h("div", { class: "what" }, bindDetail(h("span", {}, plural(entry.commits, "commit")), () => ({
+      title: entry.repository, rows: [[null, "Commits", number(entry.commits)], [null, "First", day(entry.first)], [null, "Latest", day(entry.date)]] }))),
+    where);
+}
+
+function renderUpstream(facts) {
+  if (!data.upstream.length) {
+    document.getElementById("rail").hidden = true;
+    root.dataset.upstream = "none";
+    return;
+  }
+  timeline(data.upstream, entry => upstreamEntry(entry, facts));
+}
+
+const TIMELINE_BATCH = 24, TIMELINE_AHEAD = 480, DIVIDER_WEIGHT = 0.35;
+function timeline(entries, render) {
+  const scroller = document.getElementById("rail-scroll"), list = document.getElementById("upstream"), more = document.getElementById("rail-more");
+  const scrubber = document.getElementById("scrubber"), track = document.getElementById("scrub-track");
+  const [thumb, , label] = track.children;
+  const rows = [], months = [];
+  entries.forEach(entry => {
+    const key = entry.date.slice(0, 7);
+    if (months.at(-1)?.key !== key) {
+      months.push({ key, row: rows.length, year: months.at(-1)?.key.slice(0, 4) !== key.slice(0, 4), label: monthName(key) });
+      rows.push({ month: months.at(-1) });
+    }
+    rows.push({ entry });
+  });
+  const weights = rows.map(row => row.month ? DIVIDER_WEIGHT : 1), starts = [];
+  const total = weights.reduce((start, weight) => { starts.push(start); return start + weight; }, 0);
+  const at = month => starts[month.row] / total;
+
+  const nodes = [];
+  let tops = null;
+  const build = ({ month, entry }) => month
+    ? h("li", { class: month.year ? "timeline-month year" : "timeline-month" }, month.label) : render(entry);
+  function renderTo(count) {
+    const fresh = rows.slice(nodes.length, Math.min(rows.length, count)).map(build);
+    if (!fresh.length) return;
+    nodes.push(...fresh);
+    list.append(...fresh);
+    reveal(fresh);
+    tops = null;
+    if (nodes.length === rows.length) { loader?.disconnect(); more.remove(); }
+  }
+  const loader = "IntersectionObserver" in window ? new IntersectionObserver(([{ isIntersecting }]) => {
+    if (!isIntersecting) return;
+    renderTo(nodes.length + TIMELINE_BATCH);
+    if (nodes.length < rows.length) { loader.unobserve(more); loader.observe(more); }
+  }, { root: scroller, rootMargin: `0px 0px ${TIMELINE_AHEAD}px 0px` }) : null;
+  renderTo(loader ? TIMELINE_BATCH : rows.length);
+  loader?.observe(more);
+  if (months.length < 2) return;
+
+  const along = y => {
+    tops ??= [...nodes.map(node => node.offsetTop), nodes.at(-1).offsetTop + nodes.at(-1).offsetHeight];
+    let low = 0, high = nodes.length - 1;
+    while (low < high) { const middle = (low + high + 1) >> 1; if (tops[middle] <= y) low = middle; else high = middle - 1; }
+    return (starts[low] + weights[low] * clamp((y - tops[low]) / Math.max(1, tops[low + 1] - tops[low]), 0, 1)) / total;
+  };
+  const view = () => {
+    const fade = parseFloat(getComputedStyle(scroller).paddingTop);
+    return [along(scroller.scrollTop + fade), along(scroller.scrollTop + scroller.clientHeight - fade)];
+  };
+  const place = () => {
+    const [from, to] = view();
+    Frame.write(() => { thumb.style.setProperty("--from", from); thumb.style.setProperty("--size", to - from); });
+  };
+  const current = () => {
+    const [from] = view();
+    return Math.max(0, months.findLastIndex(month => at(month) <= from + Number.EPSILON));
+  };
+
+  const ticks = months.map(month => h("span", { class: month.year ? "scrub-tick year" : "scrub-tick", style: `--at:${at(month)}` }));
+  track.prepend(...ticks);
+  scrubber.hidden = false;
+  scrubber.setAttribute("aria-valuemin", "0");
+  scrubber.setAttribute("aria-valuemax", String(months.length - 1));
+  let chosen = -1;
+  function choose(index) {
+    if (index === chosen) return;
+    ticks[chosen]?.classList.remove("chosen");
+    chosen = index;
+    scrubber.classList.toggle("previewing", index >= 0);
+    if (index < 0) return;
+    ticks[index].classList.add("chosen");
+    label.textContent = months[index].label;
+    scrubber.style.setProperty("--chosen", at(months[index]));
+    scrubber.setAttribute("aria-valuenow", String(index));
+    scrubber.setAttribute("aria-valuetext", months[index].label);
+  }
+  const pointed = event => {
+    const box = track.getBoundingClientRect(), share = clamp((event.clientY - box.top) / Math.max(1, box.height), 0, 1);
+    return months.reduce((best, month, index) => Math.abs(at(month) - share) < Math.abs(at(months[best]) - share) ? index : best, 0);
+  };
+
+  let glide = null, frame = 0;
+  const stop = () => { glide?.cancel(); glide = null; cancelAnimationFrame(frame); };
+  function skip(index) {
+    stop();
+    const month = months[index];
+    renderTo(month.row + TIMELINE_BATCH);
+    const fade = parseFloat(getComputedStyle(scroller).paddingTop), start = scroller.scrollTop;
+    const end = clamp(nodes[month.row].offsetTop - fade, 0, scroller.scrollHeight - scroller.clientHeight);
+    const duration = motionDuration("--motion-scroll");
+    if (!duration || start === end) { scroller.scrollTop = end; return; }
+    glide = new Animation(new KeyframeEffect(null, null, { duration, easing: token("--ease-out") }));
+    glide.play();
+    const step = () => {
+      const progress = glide?.effect.getComputedTiming().progress;
+      if (progress === null || progress === undefined || glide.playState === "finished") { scroller.scrollTop = end; glide = null; return; }
+      scroller.scrollTop = start + (end - start) * progress;
+      frame = requestAnimationFrame(step);
+    };
+    step();
+  }
+
+  scrubber.addEventListener("pointermove", event => choose(pointed(event)), { passive: true });
+  scrubber.addEventListener("pointerdown", event => choose(pointed(event)), { passive: true });
+  scrubber.addEventListener("pointerleave", () => { if (!scrubber.matches(":focus-visible")) choose(-1); }, { passive: true });
+  scrubber.addEventListener("click", event => skip(pointed(event)));
+  scrubber.addEventListener("focus", () => { if (scrubber.matches(":focus-visible")) choose(current()); });
+  scrubber.addEventListener("blur", () => choose(-1));
+  scrubber.addEventListener("keydown", event => {
+    const from = chosen >= 0 ? chosen : current();
+    const years = months.flatMap((month, index) => month.year ? [index] : []);
+    const to = {
+      ArrowDown: from + 1, ArrowRight: from + 1, ArrowUp: from - 1, ArrowLeft: from - 1,
+      PageDown: years.find(index => index > from) ?? months.length - 1, PageUp: years.findLast(index => index < from) ?? 0,
+      Home: 0, End: months.length - 1,
+    }[event.key];
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); skip(from); return; }
+    if (to === undefined) return;
+    event.preventDefault();
+    choose(clamp(to, 0, months.length - 1));
+  });
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(type => scroller.addEventListener(type, stop, { passive: true }));
+  scroller.addEventListener("scroll", () => Frame.read(place), { passive: true });
+  if ("ResizeObserver" in window) {
+    const resized = new ResizeObserver(() => { tops = null; Frame.read(place); });
+    [list, scroller].forEach(node => resized.observe(node));
+  }
+  Frame.read(place);
+}
+
+const RELEASE_COUNTS = [3, 6, ALL];
+let releaseLanguage = ALL, releaseCount = RELEASE_COUNTS[0];
+function renderReleases() {
+  const total = sum(data.reach, project => project.downloads);
+  const groups = data.reach.map(project => {
+    const releases = data.releases.filter(release => release.repository === project.repository);
+    const detailed = (text, build) => bindDetail(h("span", {}, text), build);
+    const published = () => project.releases ? detailed(plural(project.releases, "release"), () => ({
+      title: project.repository, rows: releases.slice(0, DETAIL_ROWS).map(release => [null, release.name, day(release.date)]) })) : "no releases";
+    return [
+      h("tr", { class: "project-row" },
+        h("td", {}, h("a", { href: project.url }, breakable(project.repository)), roleTag(project.role), h("div", { class: "folded muted" }, published())),
+        h("td", { class: "muted published" }, published()),
+        h("td", { class: "n number" }, project.stars ? `★ ${number(project.stars)}` : ""),
+        h("td", { class: "n number" }, detailed(number(project.downloads), () => ({
+          title: `${project.repository} downloads`,
+          rows: releases.slice(0, DETAIL_ROWS).map(release => [null, release.name, number(release.downloads)]),
+          note: total ? `${percent(project.downloads / total)} of all downloads` : "" })))),
+      ...releases.map(release => h("tr", { class: "release-row" },
+        h("td", {}, h("a", { href: release.url }, breakable(release.name)), h("div", { class: "folded muted" }, day(release.date))),
+        h("td", { class: "muted published" }, day(release.date)),
+        h("td", {}),
+        h("td", { class: "n number muted" }, detailed(number(release.downloads), () => ({
+          title: `${shortName(release.repository)} ${release.name}`,
+          rows: [[null, "Downloads", number(release.downloads)], [null, "Published", day(release.date)]],
+          note: project.downloads ? `${percent(release.downloads / project.downloads)} of this project's downloads` : "" }))))),
+    ];
+  });
+  const wrap = h("div", { class: "table-wrap" }, h("table", {},
+    h("thead", {}, h("tr", {}, h("th", {}, "Project / release"), h("th", { class: "published" }, "Published"), h("th", { class: "n" }, "Stars"), h("th", { class: "n" }, "Downloads"))),
+    h("tbody", {}, groups.flat())));
+  const projectLanguages = new Map(data.projects.map(project => [project.name, project.language]));
+  const languages = data.reach.map(project => projectLanguages.get(project.repository) ?? "");
+  const counts = countChoices(RELEASE_COUNTS, groups.length);
+  if (!counts.includes(releaseCount)) releaseCount = ALL;
+  const picked = document.getElementById("releases-picked");
+  const update = ({ instant = false } = {}) => {
+    const matching = groups.map((_, index) => index).filter(index => releaseLanguage === ALL || languages[index] === releaseLanguage);
+    const shown = releaseCount === ALL ? matching : matching.slice(0, releaseCount);
+    showGroups(wrap, groups, shown.map(index => groups[index]), { instant });
+    markScope(picked, releaseLanguage, weighLanguages(shown.filter(index => languages[index]).map(index => [languages[index], 1])));
+  };
+  document.getElementById("releases").replaceChildren(wrap);
+  sidePicker(picked, "Releases", [
+    languageHalf(languages, releaseLanguage, language => { releaseLanguage = language; update(); }),
+    ...(counts.length > 1 ? [countHalf(counts, RELEASE_COUNTS[0], releaseCount, count => { releaseCount = count; update(); })] : []),
+  ]);
+  update({ instant: true });
+}
+
+const groupMotion = new WeakMap();
+function showGroups(wrap, groups, shown, { instant = false } = {}) {
+  const rows = groups.flat(), wanted = new Set(shown.flat());
+  const duration = instant ? 0 : motionDuration("--motion-layout");
+  const heightBefore = wrap.getBoundingClientRect().height, running = groupMotion.get(wrap) ?? [];
+  const opacity = new Map(running.length ? rows.filter(row => !row.hidden).map(row => [row, parseFloat(getComputedStyle(row).opacity)]) : []);
+  running.forEach(animation => animation.cancel());
+  groupMotion.delete(wrap);
+  const shownBefore = new Set(rows.filter(row => !row.hidden));
+  rows.forEach(row => { row.hidden = !wanted.has(row); row.inert = !wanted.has(row); });
+  if (!duration) return;
+  const heightAfter = wrap.getBoundingClientRect().height;
+  const leaving = rows.filter(row => shownBefore.has(row) && !wanted.has(row));
+  leaving.forEach(row => row.hidden = false);
+  const easing = token("--ease-out"), fade = motionDuration("--motion-swap");
+  const animations = [wrap.animate([{ height: `${heightBefore}px` }, { height: `${heightAfter}px` }], { duration, easing })];
+  rows.forEach(row => {
+    if (row.hidden) return;
+    const from = opacity.get(row) ?? (shownBefore.has(row) ? 1 : 0), to = wanted.has(row) ? 1 : 0;
+    if (from !== to) animations.push(row.animate([{ opacity: from }, { opacity: to }], { duration: to ? duration : fade, easing, fill: "forwards" }));
+  });
+  groupMotion.set(wrap, animations);
+  animations[0].finished.then(() => {
+    leaving.forEach(row => row.hidden = true);
+    animations.forEach(animation => animation.cancel());
+    groupMotion.delete(wrap);
+  }, () => {});
+}
+
+function render() {
+  const facts = figures();
+  activityFacts = facts;
+  buildActivityPicker();
+  renderHeader(); renderFigures(facts); renderMoments(facts);
+  renderCalendar(); renderLanguageActivity(); renderYears(facts); renderLanguages(); renderProjects(facts);
+  renderUpstream(facts); renderReleases();
+  document.getElementById("footer").textContent = `Generated from GitHub data · last updated ${day(data.generated)}`;
+  reveal();
+}
+
+let themeFade = 0;
+function setDark(on) {
+  root.classList.add("theme-fading");
+  root.classList.toggle("dark", on);
+  Light.theme();
+  clearTimeout(themeFade);
+  themeFade = setTimeout(() => root.classList.remove("theme-fading"), motionDuration("--motion-theme"));
+}
+systemDark.addEventListener("change", event => setDark(event.matches));
+
+const RAIL_DOCKED = "(min-width: 1140px)", RAIL_STORE = "profile-rail";
+function setupRail() {
+  const docked = matchMedia(RAIL_DOCKED), rail = document.getElementById("rail");
+  const tab = document.getElementById("rail-tab"), toggle = document.getElementById("rail-toggle");
+  const behind = ["header", "flow"].map(id => document.getElementById(id));
+  const isOpen = () => docked.matches ? root.dataset.rail !== "compact" : root.dataset.drawer === "open";
+  const sync = () => {
+    const open = isOpen();
+    [tab, toggle].forEach(control => control.setAttribute("aria-expanded", String(open)));
+    toggle.setAttribute("aria-label", docked.matches ? "Compact Upstream" : "Close Upstream");
+    behind.forEach(node => node.inert = open && !docked.matches);
+  };
+  const store = state => { try { sessionStorage.setItem(RAIL_STORE, state); } catch { } };
+  const set = open => {
+    if (open === isOpen()) return;
+    const refocus = rail.contains(document.activeElement) || (!docked.matches && !open);
+    if (docked.matches) {
+      ColumnGlide.follow(() => { if (open) delete root.dataset.rail; else root.dataset.rail = "compact"; });
+      store(open ? "open" : "compact");
+    }
+    else if (open) root.dataset.drawer = "open"; else delete root.dataset.drawer;
+    Tooltip.hide();
+    sync();
+    if (!refocus) return;
+    const target = open ? toggle : tab;
+    target.focus({ preventScroll: true });
+    if (document.activeElement !== target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
+  };
+  try { if (sessionStorage.getItem(RAIL_STORE) === "compact") root.dataset.rail = "compact"; } catch { }
+  tab.addEventListener("click", () => set(true));
+  toggle.addEventListener("click", () => set(false));
+  document.getElementById("rail-scrim").addEventListener("click", () => set(false));
+  addEventListener("keydown", event => { if (event.key === "Escape" && !docked.matches) set(false); });
+  docked.addEventListener("change", () => { delete root.dataset.drawer; sync(); });
+  document.getElementById("rail-scroll").addEventListener("scroll", () => Tooltip.scrolled(), { passive: true });
+  sync();
+}
+setupRail();
+render();
+Light.start();
+Surface.listen();
+</script>
+</body>
+</html>

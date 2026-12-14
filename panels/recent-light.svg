@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="306" viewBox="0 0 400 306" role="img" aria-label="Recently active: last 12 months">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}.text{fill:#1f2328}.muted{fill:#59636e}</style>
+<rect x="0.5" y="0.5" width="399" height="305" rx="6" fill="none" stroke="#d0d7de"/>
+<text x="20" y="32" font-size="14" font-weight="600" text-anchor="start" class="text">Recently active</text>
+<text x="380" y="32" font-size="12" font-weight="400" text-anchor="end" class="muted">last 12 months</text>
+<text x="20" y="64" font-size="12" font-weight="600" text-anchor="start" class="text">jetbrains-font-magisk-module</text>
+<text x="20" y="81" font-size="11" font-weight="400" text-anchor="start" class="muted">Shell · 7 commits · 26 Nov 2026</text>
+<text x="20" y="104" font-size="12" font-weight="600" text-anchor="start" class="text">TerminalRess</text>
+<text x="20" y="121" font-size="11" font-weight="400" text-anchor="start" class="muted">PowerShell · 24 commits · 25 Nov 2026</text>
+<text x="20" y="144" font-size="12" font-weight="600" text-anchor="start" class="text">projectivy-random-wallpapers-plugin</text>
+<text x="20" y="161" font-size="11" font-weight="400" text-anchor="start" class="muted">Kotlin · 7 commits · 25 Nov 2026</text>
+<text x="20" y="184" font-size="12" font-weight="600" text-anchor="start" class="text">allumeur</text>
+<text x="20" y="201" font-size="11" font-weight="400" text-anchor="start" class="muted">Shell · 3 commits · 25 Nov 2026</text>
+<text x="20" y="224" font-size="12" font-weight="600" text-anchor="start" class="text">spocky/miproja1</text>
+<text x="20" y="241" font-size="11" font-weight="400" text-anchor="start" class="muted">Python · 1 commit · 1 pull request · 23 Nov 2026</text>
+<text x="20" y="264" font-size="12" font-weight="600" text-anchor="start" class="text">molten-river/lost-in-memory</text>
+<text x="20" y="281" font-size="11" font-weight="400" text-anchor="start" class="muted">C++ · 68 commits · 18 Nov 2026</text>
+</svg>

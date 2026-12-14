@@ -1,0 +1,851 @@
+[
+  {
+    "text": "But without the zero, numbers are just arithmetic. Without the empty chord, music is just noise.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "History has to be observed. Otherwise it's not history.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "Here's an important rule: never give a monkey the key to the banana plantation.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "Give anyone a lever long enough and they can change the world. It's unreliable levers that are the problem.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "Books shouldn't be kept too close together, otherwise they interact in strange and unforeseeable ways.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "In his experience, anything really important never got written down, because by then people were too busy shouting.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "It is well known that a vital ingredient of success is not knowing that what you're attempting can't be done.",
+    "by": "Terry Pratchett",
+    "cite": "1987"
+  },
+  {
+    "text": "Light thinks it travels faster than anything but it is wrong. No matter how fast light travels it finds the darkness has always got there first, and is waiting for it.",
+    "by": "Terry Pratchett",
+    "cite": "1991"
+  },
+  {
+    "text": "Bishops move diagonally. That's why they often turn up where the kings don't expect them to be.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "Not being certain is what being a philosopher is all about.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "The trouble was that wizards were such ingenious fools.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "If you want to help them, build a big library or something somewhere and leave the door open.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "Fools ignore complexity. Pragmatists suffer it. Some can avoid it. Geniuses remove it.",
+    "by": "Alan J. Perlis",
+    "cite": "1982"
+  },
+  {
+    "text": "Within C++, there is a much smaller and cleaner language struggling to get out",
+    "by": "Bjarne Stroustrup",
+    "cite": "1994"
+  },
+  {
+    "text": "Clear is better than clever.",
+    "by": "Rob Pike",
+    "cite": "2015"
+  },
+  {
+    "text": "It can follow analysis; but it has no power of anticipating any analytical relations or truths.",
+    "by": "Ada Lovelace",
+    "cite": "1843"
+  },
+  {
+    "text": "Simplicity is prerequisite for reliability.",
+    "by": "Edsger W. Dijkstra",
+    "cite": "1975"
+  },
+  {
+    "text": "It is easier to write an incorrect program than understand a correct one.",
+    "by": "Alan J. Perlis",
+    "cite": "1982"
+  },
+  {
+    "text": "Design and programming are human activities; forget that and all is lost",
+    "by": "Bjarne Stroustrup",
+    "cite": "1997"
+  },
+  {
+    "text": "The bigger the interface, the weaker the abstraction.",
+    "by": "Rob Pike",
+    "cite": "2015"
+  },
+  {
+    "text": "There is inherently no silver bullet.",
+    "by": "Frederick P. Brooks, Jr.",
+    "cite": "IEEE Computer, 1987"
+  },
+  {
+    "text": "Make it work, make it right, make it fast.",
+    "by": "Kent Beck"
+  },
+  {
+    "text": "Simplicity does not precede complexity, but follows it.",
+    "by": "Alan J. Perlis",
+    "cite": "1982"
+  },
+  {
+    "text": "Make simple things simple and ensure that nothing essential is impossible or unreasonably expensive",
+    "by": "Bjarne Stroustrup",
+    "cite": "2020"
+  },
+  {
+    "text": "Simplicity is complicated but the clarity is worth the fight.",
+    "by": "Rob Pike",
+    "cite": "2015"
+  },
+  {
+    "text": "The first principle is that you must not fool yourself—and you are the easiest person to fool.",
+    "by": "Richard Feynman",
+    "cite": "1974"
+  },
+  {
+    "text": "But, as we look to the horizon of a decade hence, we see no silver bullet.",
+    "by": "Frederick P. Brooks, Jr.",
+    "cite": "IEEE Computer, 1987"
+  },
+  {
+    "text": "The details are not the details. They make the design.",
+    "by": "Charles Eames"
+  },
+  {
+    "text": "If you do not work on an important problem, it's unlikely you'll do important work.",
+    "by": "Richard W. Hamming",
+    "cite": "1986"
+  },
+  {
+    "text": "Make interfaces easy to use correctly and hard to use incorrectly.",
+    "by": "Scott Meyers",
+    "cite": "2004"
+  },
+  {
+    "text": "Talk is cheap. Show me the code.",
+    "by": "Linus Torvalds",
+    "cite": "2000"
+  },
+  {
+    "text": "Good design is as little design as possible.",
+    "by": "Dieter Rams"
+  },
+  {
+    "text": "It was brought to our attention over a year ago that there might have been some conference papers...",
+    "by": "IEEE",
+    "cite": "statement to Nature, 2014"
+  },
+  {
+    "text": "Less, but better.",
+    "by": "Dieter Rams",
+    "cite": "1995"
+  },
+  {
+    "text": "Most great scientists know many important problems.",
+    "by": "Richard W. Hamming",
+    "cite": "1986"
+  },
+  {
+    "text": "Verbosity often represents a loss of intent, a loss of design information.",
+    "by": "Kevlin Henney",
+    "cite": "2001"
+  },
+  {
+    "text": "Shipping first time code is like going into debt.",
+    "by": "Ward Cunningham",
+    "cite": "1992"
+  },
+  {
+    "text": "This paper presents cooperative technology and classical Communication.",
+    "by": "A peer reviewer",
+    "cite": "IEEE-co-sponsored conference, 2008",
+    "status": "paper removed"
+  },
+  {
+    "text": "Well done is better than well said.",
+    "by": "Benjamin Franklin",
+    "cite": "1737"
+  },
+  {
+    "text": "The competent programmer is fully aware of the strictly limited size of his own skull.",
+    "by": "Edsger W. Dijkstra",
+    "cite": "1972"
+  },
+  {
+    "text": "The STL is general so that we can be specific.",
+    "by": "Kevlin Henney",
+    "cite": "2001"
+  },
+  {
+    "text": "There has to be a plan for growth.",
+    "by": "Guy L. Steele Jr.",
+    "cite": "1998"
+  },
+  {
+    "text": "We are glad to see that the tools we have put in place to spot non-conforming articles are working.",
+    "by": "Steven Heffner, IEEE",
+    "cite": "on 400 retracted papers, 2022"
+  },
+  {
+    "text": "If a component is not efficient enough, it usually means that it's not abstract enough.",
+    "by": "Alexander Stepanov",
+    "cite": "1995"
+  },
+  {
+    "text": "Simplicity is a great virtue but it requires hard work to achieve it and education to appreciate it.",
+    "by": "Edsger W. Dijkstra",
+    "cite": "1984"
+  },
+  {
+    "text": "Programs must be written for people to read, and only incidentally for machines to execute.",
+    "by": "Harold Abelson and Gerald Jay Sussman",
+    "cite": "1985"
+  },
+  {
+    "text": "The most important single aspect of software development is to be clear about what you are trying to build",
+    "by": "Bjarne Stroustrup",
+    "cite": "1997"
+  },
+  {
+    "text": "This leads me to claim that, from now on, a main goal in designing a language should be to plan for growth.",
+    "by": "Guy L. Steele Jr.",
+    "cite": "1998"
+  },
+  {
+    "text": "The price of reliability is the pursuit of the utmost simplicity.",
+    "by": "Tony Hoare",
+    "cite": "1981"
+  },
+  {
+    "text": "Adding manpower to a late software project makes it later.",
+    "by": "Frederick P. Brooks Jr.",
+    "cite": "1975"
+  },
+  {
+    "text": "The belief that complex systems require armies of designers and programmers is wrong.",
+    "by": "Niklaus Wirth",
+    "cite": "IEEE Computer, 1995"
+  },
+  {
+    "text": "What I cannot create, I do not understand.",
+    "by": "Richard Feynman",
+    "cite": "1988"
+  },
+  {
+    "text": "The purpose of abstracting is not to be vague, but to create a new semantic level in which one can be absolutely precise.",
+    "by": "Edsger W. Dijkstra",
+    "cite": "1972"
+  },
+  {
+    "text": "Bad programmers worry about the code. Good programmers worry about data structures and their relationships.",
+    "by": "Linus Torvalds",
+    "cite": "2006"
+  },
+  {
+    "text": "In an editing error, the word \"foolproof\" was inserted into a sentence in Mr. Rennie's article...",
+    "by": "IEEE Spectrum",
+    "cite": "editor's note, 2010",
+    "status": "correction"
+  },
+  {
+    "text": "Organizations which design systems are constrained to produce designs which are copies of the communication structures of these organizations.",
+    "by": "Melvin E. Conway",
+    "cite": "1968"
+  },
+  {
+    "text": "Programming properly should be regarded as an activity by which the programmers form or achieve a certain kind of insight, a theory, of the matters at hand.",
+    "by": "Peter Naur",
+    "cite": "1985"
+  },
+  {
+    "text": "Beware of the Turing tar-pit in which everything is possible but nothing of interest is easy.",
+    "by": "Alan J. Perlis",
+    "cite": "1982"
+  },
+  {
+    "text": "The fact that 'goto' can do anything is exactly why we don't use it",
+    "by": "Bjarne Stroustrup",
+    "cite": "2017"
+  },
+  {
+    "text": "Interfaces that rely on clients remembering to do something are easy to use incorrectly.",
+    "by": "Scott Meyers",
+    "cite": "2004"
+  },
+  {
+    "text": "Strive for class interfaces that are complete and minimal.",
+    "by": "Scott Meyers",
+    "cite": "1998"
+  },
+  {
+    "text": "Say what you mean; understand what you're saying.",
+    "by": "Scott Meyers",
+    "cite": "1998"
+  },
+  {
+    "text": "Prefer compile-time and link-time errors to runtime errors.",
+    "by": "Scott Meyers",
+    "cite": "1998"
+  },
+  {
+    "text": "Use const whenever possible.",
+    "by": "Scott Meyers",
+    "cite": "1998"
+  },
+  {
+    "text": "Minimize compilation dependencies between files.",
+    "by": "Scott Meyers",
+    "cite": "1998"
+  },
+  {
+    "text": "Pay attention to compiler warnings.",
+    "by": "Scott Meyers",
+    "cite": "1998"
+  },
+  {
+    "text": "Programming is about expression, which is about intent, which is about meaning.",
+    "by": "Kevlin Henney",
+    "cite": "2001"
+  },
+  {
+    "text": "Try to design for use rather than for features.",
+    "by": "Kevlin Henney",
+    "cite": "2001"
+  },
+  {
+    "text": "It is not a question of style versus substance: the style is the substance.",
+    "by": "Kevlin Henney",
+    "cite": "2001"
+  },
+  {
+    "text": "If it looks like line noise - and you're familiar with the language - then it's too short.",
+    "by": "Kevlin Henney",
+    "cite": "2001"
+  },
+  {
+    "text": "I found that efficiency and generality were not mutually exclusive.",
+    "by": "Alexander Stepanov",
+    "cite": "1995"
+  },
+  {
+    "text": "Compile cleanly at high warning levels.",
+    "by": "Herb Sutter",
+    "cite": "2004"
+  },
+  {
+    "text": "Prefer composition to inheritance.",
+    "by": "Herb Sutter",
+    "cite": "2004"
+  },
+  {
+    "text": "Know when and how to code for concurrency.",
+    "by": "Herb Sutter",
+    "cite": "2004"
+  },
+  {
+    "text": "But, no, it would never grow up to be a big, reliable, commercial network.",
+    "by": "Robert W. Lucky",
+    "cite": "IEEE Spectrum, 2008"
+  },
+  {
+    "text": "Now that we can have it for free, not many people even want it.",
+    "by": "Robert W. Lucky",
+    "cite": "IEEE Spectrum, 2008"
+  },
+  {
+    "text": "In countless panel discussions on the future of technology, I’m not sure I ever got anything right.",
+    "by": "Robert W. Lucky",
+    "cite": "IEEE Spectrum, 2008"
+  },
+  {
+    "text": "I am not worried; we will think of something when it happens.",
+    "by": "Robert W. Lucky",
+    "cite": "1989, as quoted by IEEE Spectrum"
+  },
+  {
+    "text": "And most of his predictions come with so many loopholes that they border on the unfalsifiable.",
+    "by": "John Rennie",
+    "cite": "IEEE Spectrum, 2010"
+  },
+  {
+    "text": "If the rest of the world fails to think that’s enough, the rest of the world is wrong.",
+    "by": "John Rennie",
+    "cite": "IEEE Spectrum, 2010"
+  },
+  {
+    "text": "How does $30 a month for a T1 line grab you?",
+    "by": "Carl Malamud",
+    "cite": "1994, as quoted by IEEE Spectrum"
+  },
+  {
+    "text": "Talk about having it both ways.",
+    "by": "John Rennie",
+    "cite": "IEEE Spectrum, 2010"
+  },
+  {
+    "text": "Good design is long-lasting.",
+    "by": "Dieter Rams"
+  },
+  {
+    "text": "Good design is honest.",
+    "by": "Dieter Rams"
+  },
+  {
+    "text": "You have to try and get your mind around the Universe before you can give it a twist.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "But magic is never as simple as people think. It has to obey certain universal laws.",
+    "by": "Terry Pratchett",
+    "cite": "1995"
+  },
+  {
+    "text": "She assumed that anything written down was probably a lie, and that applied to numbers, too.",
+    "by": "Terry Pratchett",
+    "cite": "1995"
+  },
+  {
+    "text": "Debugging involves backwards reasoning, like solving murder mysteries.",
+    "by": "Brian Kernighan",
+    "cite": "1999"
+  },
+  {
+    "text": "The more automated your testing process, the more likely that you will run it routinely and often.",
+    "by": "Brian Kernighan",
+    "cite": "2006"
+  },
+  {
+    "text": "Clean code reads like well-written prose.",
+    "by": "Grady Booch",
+    "cite": "2008"
+  },
+  {
+    "text": "Leave the campground cleaner than you found it.",
+    "by": "Robert C. Martin",
+    "cite": "2008"
+  },
+  {
+    "text": "Clean code always looks like it was written by someone who cares.",
+    "by": "Michael Feathers",
+    "cite": "2008"
+  },
+  {
+    "text": "Thinking doesn't guarantee that we won't make mistakes. But not thinking guarantees that we will.",
+    "by": "Leslie Lamport",
+    "cite": "2013"
+  },
+  {
+    "text": "We refined the model; the code coevolved.",
+    "by": "Eric Evans",
+    "cite": "2003"
+  },
+  {
+    "text": "chaos is found in greatest abundance wherever order is being sought.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "meddle first, understand later.",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "You never know until you look.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "Clean code is simple and direct.",
+    "by": "Grady Booch",
+    "cite": "2008"
+  },
+  {
+    "text": "The best way to predict the future is to invent it.",
+    "by": "Alan Kay",
+    "cite": "1971"
+  },
+  {
+    "text": "Real artists ship.",
+    "by": "Steve Jobs",
+    "cite": "1983"
+  },
+  {
+    "text": "If you give people the choice of writing good code or fast code, there's something wrong. Good code should be fast",
+    "by": "Bjarne Stroustrup",
+    "cite": "2018"
+  },
+  {
+    "text": "IEEE Spectrum has brilliantly predicted major tech breakthroughs and occasionally mistaken dross for gold.",
+    "by": "IEEE Spectrum",
+    "cite": "grading its own forecasts, 2004"
+  },
+  {
+    "text": "Nevertheless, Ada will not prove to be the silver bullet that slays the software productivity monster.",
+    "by": "Frederick P. Brooks, Jr.",
+    "cite": "IEEE Computer, 1987"
+  },
+  {
+    "text": "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.",
+    "by": "Ada Lovelace",
+    "cite": "1843"
+  },
+  {
+    "text": "But you won't change your life, or your real overall expertise as a programmer in 24 hours or 21 days.",
+    "by": "Peter Norvig",
+    "cite": "2001"
+  },
+  {
+    "text": "Gods don't like people not doing much work. People who aren't busy all the time might start to think.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "\"A lot of knowledge is a dangerous thing,\" said the skull. \"A lot more dangerous than just a little.\"",
+    "by": "Terry Pratchett",
+    "cite": "1994"
+  },
+  {
+    "text": "Sometimes the truth keeps itself alive in devious ways despite the best efforts of the official keepers of information.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "The only way to make the deadline—the only way to go fast—is to keep the code as clean as possible at all times.",
+    "by": "Robert C. Martin",
+    "cite": "2008"
+  },
+  {
+    "text": "Your architectures should tell readers about the system, not about the frameworks you used in your system.",
+    "by": "Robert C. Martin",
+    "cite": "2011"
+  },
+  {
+    "text": "Indeed, I have often suggested that every comment represents a failure to make the code self explanatory.",
+    "by": "Robert C. Martin",
+    "cite": "2017"
+  },
+  {
+    "text": "The enjoyment of one's tools is an essential ingredient of successful work.",
+    "by": "Donald E. Knuth",
+    "cite": "1969"
+  },
+  {
+    "text": "An algorithm must be seen to be believed.",
+    "by": "Donald E. Knuth",
+    "cite": "1968"
+  },
+  {
+    "text": "The most important property of a program is whether it accomplishes the intentions of its user.",
+    "by": "Tony Hoare",
+    "cite": "1969"
+  },
+  {
+    "text": "We've tended to forget that no computer will ever ask a new question.",
+    "by": "Grace Hopper",
+    "cite": "1987"
+  },
+  {
+    "text": "Most creativity is a transition from one context into another where things are more surprising.",
+    "by": "Alan Kay",
+    "cite": "2004"
+  },
+  {
+    "text": "Thinking doesn't guarantee that you won't make mistakes. Not thinking guarantees that you will.",
+    "by": "Leslie Lamport",
+    "cite": "2014"
+  },
+  {
+    "text": "Inheritance is the second-tightest coupling relationship in C++, second only to friendship.",
+    "by": "Herb Sutter",
+    "cite": "2004"
+  },
+  {
+    "text": "Successful builds should be silent (warning-free).",
+    "by": "Herb Sutter",
+    "cite": "2004"
+  },
+  {
+    "text": "Trust the compiler, always trust the compiler.",
+    "by": "Matt Godbolt"
+  },
+  {
+    "text": "The compiler has your back whatever you wrote, so don't trick yourself",
+    "by": "Matt Godbolt"
+  },
+  {
+    "text": "Write code that's easy to read, because the human is more important than the compiler now.",
+    "by": "Matt Godbolt"
+  },
+  {
+    "text": "Prolific programmers contribute to certain disaster.",
+    "by": "Niklaus Wirth",
+    "cite": "IEEE Computer, 1995"
+  },
+  {
+    "text": "The only programs that don’t get changed are those that are so bad nobody wants to use them.",
+    "by": "David Lorge Parnas",
+    "cite": "ICSE, 1994"
+  },
+  {
+    "text": "Designing for change is designing for success.",
+    "by": "David Lorge Parnas",
+    "cite": "ICSE, 1994"
+  },
+  {
+    "text": "Programs, like people, get old.",
+    "by": "David Lorge Parnas",
+    "cite": "ICSE, 1994"
+  },
+  {
+    "text": "Pray, Mr. Babbage, if you put into the machine wrong figures, will the right answers come out?",
+    "by": "Charles Babbage",
+    "cite": "1864"
+  },
+  {
+    "text": "As soon as an Analytical Engine exists, it will necessarily guide the future course of science.",
+    "by": "Charles Babbage",
+    "cite": "1864"
+  },
+  {
+    "text": "The whole of arithmetic now appeared within the grasp of mechanism.",
+    "by": "Charles Babbage",
+    "cite": "1864"
+  },
+  {
+    "text": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+    "by": "Alan Turing",
+    "cite": "1950"
+  },
+  {
+    "text": "Machines take me by surprise with great frequency.",
+    "by": "Alan Turing",
+    "cite": "1950"
+  },
+  {
+    "text": "Above all else show the data.",
+    "by": "Edward Tufte",
+    "cite": "2012"
+  },
+  {
+    "text": "Only common sense. It's a lot more reliable in the long run.",
+    "by": "Terry Pratchett",
+    "cite": "1987"
+  },
+  {
+    "text": "No one ever saw a thousand-to-one chance come up.",
+    "by": "Terry Pratchett",
+    "cite": "1989"
+  },
+  {
+    "text": "This book had two authors, and they were both the same person.",
+    "by": "Terry Pratchett",
+    "cite": "1971"
+  },
+  {
+    "text": "C is quirky, flawed, and an enormous success.",
+    "by": "Dennis Ritchie",
+    "cite": "1993"
+  },
+  {
+    "text": "Keep basic interfaces stable.",
+    "by": "Butler W. Lampson",
+    "cite": "1983"
+  },
+  {
+    "text": "Hence plan to throw one away; you will, anyhow.",
+    "by": "Frederick P. Brooks Jr.",
+    "cite": "1975"
+  },
+  {
+    "text": "I will contend that conceptual integrity is the most important consideration in system design.",
+    "by": "Frederick P. Brooks Jr.",
+    "cite": "1975"
+  },
+  {
+    "text": "Optimism is an occupational hazard of programming: feedback is the treatment.",
+    "by": "Kent Beck",
+    "cite": "1999"
+  },
+  {
+    "text": "Show me your flowcharts and conceal your tables, and I shall continue to be mystified.",
+    "by": "Frederick P. Brooks Jr.",
+    "cite": "1975"
+  },
+  {
+    "text": "What you don't use, you don't pay for.",
+    "by": "Bjarne Stroustrup",
+    "cite": "2012"
+  },
+  {
+    "text": "After careful and considered review of its content... We regret any inconvenience.",
+    "by": "IEEE",
+    "cite": "removal notice, 2021",
+    "status": "removed"
+  },
+  {
+    "text": "...the much-touted amphibious algorithm for the refinement of randomized algorithms is impossible...",
+    "by": "A peer reviewer",
+    "cite": "IEEE-co-sponsored conference, 2008",
+    "status": "paper removed"
+  },
+  {
+    "text": "really it was amazing how intelligent people kept on making the same mistakes.",
+    "by": "Terry Pratchett",
+    "cite": "1992"
+  },
+  {
+    "text": "Everything fails all the time.",
+    "by": "Werner Vogels",
+    "cite": "2008"
+  },
+  {
+    "text": "Code either works or it doesn't.",
+    "by": "Linus Torvalds",
+    "cite": "2016"
+  },
+  {
+    "text": "The fundamental problem of communication is that of reproducing at one point either exactly or approximately a message selected at another point.",
+    "by": "Claude Shannon",
+    "cite": "1948"
+  },
+  {
+    "text": "The system must be designed to operate for each possible selection, not just the one which will actually be chosen since this is unknown at the time of design.",
+    "by": "Claude Shannon",
+    "cite": "1948"
+  },
+  {
+    "text": "Refactoring is a disciplined technique for restructuring an existing body of code, altering its internal structure without changing its external behavior.",
+    "by": "Martin Fowler"
+  },
+  {
+    "text": "We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.",
+    "by": "Donald E. Knuth",
+    "cite": "1974"
+  },
+  {
+    "text": "I have regarded it as the highest goal of programming language design to enable good ideas to be elegantly expressed.",
+    "by": "Tony Hoare",
+    "cite": "1981"
+  },
+  {
+    "text": "An algorithm is called absolutely efficient if it's as efficient as a nongeneric assembly language version.",
+    "by": "Alexander Stepanov",
+    "cite": "1995"
+  },
+  {
+    "text": "IEEE no longer has confidence in the review mechanisms used by this conference to screen, review, and accept this article.",
+    "by": "IEEE",
+    "cite": "retraction notice, 2022",
+    "status": "retracted"
+  },
+  {
+    "text": "We may say most aptly, that the Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves.",
+    "by": "Ada Lovelace",
+    "cite": "1843"
+  },
+  {
+    "text": "Any one who considers arithmetical methods of producing random digits is, of course, in a state of sin.",
+    "by": "John von Neumann",
+    "cite": "1951"
+  },
+  {
+    "text": "They say a little knowledge is a dangerous thing, but it is not one half so bad as a lot of ignorance.",
+    "by": "Terry Pratchett",
+    "cite": "1987"
+  },
+  {
+    "text": "I wish that the people who sing about the deeds of heroes would think about the people who have to clear up after them.",
+    "by": "Terry Pratchett",
+    "cite": "1971"
+  },
+  {
+    "text": "Complexity is anything related to the structure of a software system that makes it hard to understand and modify the system.",
+    "by": "John Ousterhout",
+    "cite": "2018"
+  },
+  {
+    "text": "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system.",
+    "by": "Andrew Hunt and David Thomas",
+    "cite": "1999"
+  },
+  {
+    "text": "A programmer’s competence should be judged by the ability to find simple solutions, certainly not by productivity...",
+    "by": "Niklaus Wirth",
+    "cite": "IEEE Computer, 1995"
+  },
+  {
+    "text": "if you ignore the rules people will, half the time, quietly rewrite them so that they don't apply to you.",
+    "by": "Terry Pratchett",
+    "cite": "1987"
+  },
+  {
+    "text": "if you didn't word things exactly right, they delighted in giving you absolutely accurate and completely misleading answers.",
+    "by": "Terry Pratchett",
+    "cite": "1988"
+  },
+  {
+    "text": "Fancy algorithms are slow when n is small, and n is usually small. Fancy algorithms have big constants.",
+    "by": "Rob Pike",
+    "cite": "1987"
+  },
+  {
+    "text": "Data dominates. If you've chosen the right data structures and organized things well, the algorithms will almost always be self-evident.",
+    "by": "Rob Pike",
+    "cite": "1987"
+  },
+  {
+    "text": "Anyone can build a fast CPU. The trick is to build a fast system.",
+    "by": "Seymour Cray"
+  },
+  {
+    "text": "More resources can be profitably spent to make the creation process easier.",
+    "by": "John Carmack",
+    "cite": "2009"
+  },
+  {
+    "text": "Good design is actually a lot harder to notice than poor design, in part because good designs fit our needs so well that the design is invisible.",
+    "by": "Donald A. Norman",
+    "cite": "1988"
+  },
+  {
+    "text": "One way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies.",
+    "by": "Charles Antony Richard Hoare",
+    "cite": "1980"
+  },
+  {
+    "text": "\"Hooray,\" he mutters, sourly, \"here comes another bloody quantum...\"",
+    "by": "Terry Pratchett"
+  },
+  {
+    "text": "It seems that perfection is attained not when there is nothing more to add, but when there is nothing more to remove.",
+    "by": "Antoine de Saint-Exupéry",
+    "cite": "1939"
+  }
+]
