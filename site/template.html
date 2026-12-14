@@ -574,7 +574,7 @@ document.documentElement.classList.toggle("dark", systemDark.matches);
                                              var(--scope-tone, var(--ink)), transparent); }
   .projects { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); align-content: start; gap: var(--card-gap); }
   .projects > * { min-width: 0; }
-  .project { border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius); padding: var(--tile-pad); display: flex; flex-direction: column; gap: var(--space-3);
+  .project { position: relative; border: var(--hairline-width) solid var(--hairline); border-radius: var(--radius); padding: var(--tile-pad); display: flex; flex-direction: column; gap: var(--space-3);
              background: var(--card-surface); box-shadow: var(--shadow-rest);
              transition: var(--reveal-transition, opacity 0s), translate var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out),
                          box-shadow var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out); }
