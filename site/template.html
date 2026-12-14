@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub profile</title>
 <link rel="icon" href="data:,">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 document.documentElement.classList.toggle("dark", systemDark.matches);
+document.documentElement.classList.add("pending");
+setTimeout(() => document.documentElement.classList.remove("pending"), 3000);
 </script>
 <style>
   @font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
@@ -76,7 +82,7 @@ document.documentElement.classList.toggle("dark", systemDark.matches);
   :root {
     --ease-out: cubic-bezier(.16, 1, .3, 1);
     --motion-reveal: 650ms; --motion-hover: 200ms; --motion-press: 120ms; --motion-theme: 360ms;
-    --stagger: 60ms; --reveal-shift: 18px; --press-scale: .97; --lift: -3px; --lift-small: -2px;
+    --stagger: 60ms; --reveal-sweep: 560ms; --reveal-lean: 90ms; --reveal-shift: 18px; --press-scale: .97; --lift: -3px; --lift-small: -2px;
     --glide: 70ms; --motion-slide: 380ms; --motion-swap: 240ms; --motion-layout: 520ms; --motion-scroll: 700ms;
     --dim: .32; --dim-bar: .3;
     --focus-width: 2px; --focus-offset: 3px; --focus-rest: 7px;
@@ -84,17 +90,17 @@ document.documentElement.classList.toggle("dark", systemDark.matches);
   }
   @media (prefers-reduced-motion: reduce) {
     :root { --motion-reveal: 0ms; --motion-hover: 0ms; --motion-press: 0ms; --motion-theme: 0ms;
-            --stagger: 0ms; --reveal-shift: 0px; --press-scale: 1; --lift: 0px; --lift-small: 0px;
+            --stagger: 0ms; --reveal-sweep: 0ms; --reveal-lean: 0ms; --reveal-shift: 0px; --press-scale: 1; --lift: 0px; --lift-small: 0px;
             --glide: 0ms; --motion-slide: 0ms; --motion-swap: 0ms; --motion-layout: 0ms; --motion-scroll: 0ms; --focus-rest: var(--focus-offset); }
     *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   }
 
   .reveal {
-    --reveal-delay: calc(var(--reveal-index, 0) * var(--stagger));
-    --reveal-transition: opacity var(--motion-reveal) var(--ease-out) var(--reveal-delay), transform var(--motion-reveal) var(--ease-out) var(--reveal-delay);
+    --reveal-transition: opacity var(--motion-reveal) var(--ease-out) var(--reveal-delay, 0ms), transform var(--motion-reveal) var(--ease-out) var(--reveal-delay, 0ms);
     opacity: 0; transform: translateY(var(--reveal-shift)); transition: var(--reveal-transition);
   }
   .reveal.shown { opacity: 1; transform: none; }
+  :root.pending body > * { visibility: hidden; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
   * { box-sizing: border-box; }
@@ -458,7 +464,6 @@ document.documentElement.classList.toggle("dark", systemDark.matches);
   .card + .picked { margin-top: var(--card-gap); }
   .picked-content { position: relative; min-width: 0; }
   .picked-content > :first-child { margin-top: 0; }
-  .picked > .picker.reveal, .picked-content > .card.reveal { --reveal-delay: 0s; }
   .picked > .picker.reveal { transform: none; }
   @media (prefers-reduced-motion: no-preference) {
     .picked:has(> .picked-content > .card.reveal:first-child:not(.shown)) > .picker.reveal { opacity: 0; transform: translateY(var(--reveal-shift)); }
@@ -562,7 +567,7 @@ document.documentElement.classList.toggle("dark", systemDark.matches);
   :root.dark { --scope-rest: .84; --scope-neutral: color-mix(in srgb, #fff 80%, var(--paper)); }
   .scope-line { position: absolute; top: 0; bottom: 0; right: 0; width: var(--scope-width);
                 pointer-events: none; opacity: var(--scope-rest); transform-origin: 50% 0;
-                transition: opacity var(--motion-hover) var(--ease-out), scale var(--motion-draw) var(--ease-out); }
+                transition: opacity var(--motion-hover) var(--ease-out), scale var(--motion-draw) var(--ease-out) var(--reveal-delay, 0ms); }
   @media (prefers-reduced-motion: no-preference) { .scope-line:not(.drawn) { scale: 1 0; } }
   .picked:has(> .picker:is(:hover, :focus-within)) .scope-line { opacity: 1; }
   .scope-stack { position: absolute; inset: 0; display: flex; flex-direction: column; }
@@ -840,24 +845,72 @@ const shortName = name => name.startsWith(`${data.profile.login}/`) ? name.slice
 const WORD_SEAM = /(?<=[a-z0-9])(?=[A-Z])|(?<=[/_.-])(?=.)/;
 const breakable = name => name.split(WORD_SEAM).flatMap((part, index) => index ? [h("wbr"), part] : [part]);
 
-const STAGGER_MAX = 6, REVEAL_MARGIN = "0px 0px -8% 0px", REVEAL_THRESHOLD = 0.08;
+const REVEAL_MARGIN = "0px 0px -8% 0px", REVEAL_THRESHOLD = 0.08, FONT_WAIT = 1500, REVEAL_SETTLE = 2500;
 const motionDuration = name => parseFloat(token(name)) || 0;
 
-const revealCallbacks = new WeakMap();
-const revealer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-  let index = 0;
-  for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
-    if (target.classList.contains("reveal")) {
-      if (isIntersecting) target.style.setProperty("--reveal-index", Math.min(index++, STAGGER_MAX));
-      const below = boundingClientRect.top >= (rootBounds?.bottom ?? innerHeight);
-      if (isIntersecting || below) target.classList.toggle("shown", isIntersecting);
+const revealCallbacks = new WeakMap(), arriving = new Set();
+let entranceOpen = false, entranceFrame = 0, entranceHeld = 0;
+const PICKER_PARTNER = ".picked > .picker", CARD_PARTNER = ".picked-content > .card:first-child";
+function partnerOf(node) {
+  if (node.matches(PICKER_PARTNER)) return node.parentElement.querySelector(CARD_PARTNER);
+  if (node.matches(CARD_PARTNER)) return node.closest(".picked").querySelector(":scope > .picker");
+  return null;
+}
+function enter() {
+  entranceFrame = 0;
+  const viewTop = parseFloat(token("--view-top")) || 0;
+  const batch = [...arriving].filter(node => node.isConnected).map(node => ({ node, box: node.getBoundingClientRect() }))
+    .filter(({ box }) => box.bottom > 0 && box.top < innerHeight);
+  arriving.clear();
+  if (!batch.length) return;
+  const top = Math.max(viewTop, Math.min(...batch.map(({ box }) => box.top))), left = Math.min(...batch.map(({ box }) => box.left));
+  const sweep = motionDuration("--reveal-sweep"), lean = motionDuration("--reveal-lean");
+  const delays = new Map(batch.map(({ node, box }) => [node,
+    Math.round(sweep * clamp((box.top - top) / innerHeight, 0, 1) + lean * clamp((box.left - left) / innerWidth, 0, 1))]));
+  delays.forEach((delay, node) => {
+    const partner = partnerOf(node);
+    if (partner && delays.has(partner)) delays.set(node, Math.min(delay, delays.get(partner)));
+  });
+  const ordered = [...delays].sort((a, b) => a[1] - b[1]).map(([node]) => node);
+  ordered.filter(node => node.classList.contains("reveal")).forEach(node => {
+    const delay = `${delays.get(node)}ms`;
+    node.style.setProperty("--reveal-delay", delay);
+    node.classList.add("shown");
+    setTimeout(() => { if (node.style.getPropertyValue("--reveal-delay") === delay) node.style.removeProperty("--reveal-delay"); },
+      delays.get(node) + REVEAL_SETTLE);
+  });
+  ordered.forEach(node => {
+    const callbacks = revealCallbacks.get(node);
+    if (callbacks && !callbacks.visible) {
+      callbacks.visible = true;
+      callbacks.enter?.(node);
     }
+  });
+}
+const askEntrance = () => { if (entranceOpen && !entranceHeld && !entranceFrame) entranceFrame = requestAnimationFrame(enter); };
+function holdEntrance() {
+  entranceHeld++;
+  requestAnimationFrame(() => requestAnimationFrame(() => { entranceHeld--; askEntrance(); }));
+}
+Promise.race([Promise.all("fonts" in document ? [...document.fonts].map(face => face.load()) : []), new Promise(resolve => setTimeout(resolve, FONT_WAIT))])
+  .catch(() => {})
+  .then(() => requestAnimationFrame(() => {
+    entranceOpen = true;
+    root.classList.remove("pending");
+    enter();
+  }));
+const revealer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+    if (isIntersecting) { arriving.add(target); continue; }
+    arriving.delete(target);
+    if (target.classList.contains("reveal") && boundingClientRect.top >= (rootBounds?.bottom ?? innerHeight)) target.classList.remove("shown");
     const callbacks = revealCallbacks.get(target);
-    if (callbacks && callbacks.visible !== isIntersecting) {
-      callbacks.visible = isIntersecting;
-      (isIntersecting ? callbacks.enter : callbacks.leave)?.(target);
+    if (callbacks?.visible) {
+      callbacks.visible = false;
+      callbacks.leave?.(target);
     }
   }
+  askEntrance();
 }, { rootMargin: REVEAL_MARGIN, threshold: REVEAL_THRESHOLD }) : null;
 function onReveal(node, enter, leave) {
   if (revealCallbacks.has(node)) return;
@@ -865,13 +918,62 @@ function onReveal(node, enter, leave) {
   revealCallbacks.set(node, { enter, leave, visible: false });
   revealer.observe(node);
 }
-const REVEALED = ".name, .quote, .links, .window-title, .figure, .section-head > h2, .rail-head, .moment, .card, .project, .timeline li, .picker";
+const REVEALED = ".name, .quote, .links, .window-title, .figure, .section-head > h2, .rail-head, .moment, .card, .project, .timeline, .timeline li, .scrubber, .picker, #releases tbody tr";
 function reveal(nodes = document.querySelectorAll(REVEALED)) {
   if (!revealer) return;
-  nodes.forEach(node => {
-    node.classList.add("reveal");
-    revealer.observe(node);
+  const fresh = [...nodes].filter(node => !node.classList.contains("reveal"));
+  fresh.forEach(node => { node.style.transition = "none"; node.classList.add("reveal"); });
+  if (fresh.length) {
+    document.body.getBoundingClientRect();
+    fresh.forEach(node => node.style.removeProperty("transition"));
+  }
+  nodes.forEach(node => revealer.observe(node));
+}
+function replay(node) {
+  node.style.transition = "none";
+  node.classList.remove("shown");
+  node.getAnimations().forEach(animation => animation.cancel());
+  node.getBoundingClientRect();
+  node.style.removeProperty("transition");
+  if (!revealer) return;
+  node.classList.add("reveal");
+  revealer.unobserve(node);
+  revealer.observe(node);
+}
+const exchanges = new WeakMap();
+const onScreen = box => box.bottom > 0 && box.top < innerHeight;
+function exchange(container, outgoing, change) {
+  const duration = motionDuration("--motion-swap"), running = exchanges.get(container);
+  if (running) clearTimeout(running.timer);
+  const column = container.closest(".flow") ?? document.body;
+  const followers = running?.followers ?? [...column.querySelectorAll(".reveal.shown")].filter(node =>
+    !container.contains(node) && !node.contains(container) && container.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING
+    && onScreen(node.getBoundingClientRect()));
+  const places = running?.places ?? new Map(followers.map(node => [node, node.getBoundingClientRect().top - container.getBoundingClientRect().top]));
+  const easing = token("--ease-out");
+  const fading = [...outgoing, ...followers].filter(node => onScreen(node.getBoundingClientRect()) && parseFloat(getComputedStyle(node).opacity) > 0);
+  fading.forEach(node => {
+    const current = node.getAnimations().find(animation => animation.id === "exchange");
+    if (current) { if (current.playbackRate < 0) current.reverse(); return; }
+    const fade = node.animate([{ opacity: getComputedStyle(node).opacity }, { opacity: 0 }], { duration, easing, fill: "forwards" });
+    fade.id = "exchange";
   });
+  const swapNow = () => {
+    exchanges.delete(container);
+    holdEntrance();
+    change().forEach(replay);
+    const top = container.getBoundingClientRect().top;
+    followers.forEach(node => {
+      const fade = node.getAnimations().find(animation => animation.id === "exchange");
+      if (Math.abs(node.getBoundingClientRect().top - top - places.get(node)) >= 1) replay(node);
+      else if (fade && fade.playbackRate > 0) {
+        fade.reverse();
+        fade.finished.then(() => { if (fade.playbackRate < 0) fade.cancel(); }, () => {});
+      }
+    });
+  };
+  if (!duration || (!fading.length && !running)) { swapNow(); return; }
+  exchanges.set(container, { timer: setTimeout(swapNow, duration), followers, places });
 }
 
 function count(value) {
@@ -1062,15 +1164,9 @@ function fadeAway(parent, nodes) {
     setTimeout(gone, duration + FADE_GRACE);
   });
 }
-function stay(node) {
-  if (!node.classList.contains("leaving")) return node;
-  settle(node, fades.get(node));
-  fades.delete(node);
-  return node;
-}
 function mountChart(card, children, { quiet = false } = {}) {
   const inView = card.classList.contains("shown");
-  if (inView) card.style.setProperty("--reveal-index", 0);
+  if (inView) card.style.setProperty("--reveal-delay", "0ms");
   const fresh = children.flatMap(node => node.matches("svg.chart") ? [node] : [...node.querySelectorAll("svg.chart")]);
   if (quiet && inView) fresh.forEach(drawIn);
   const wanted = new Set(children), old = [...card.children].filter(node => !wanted.has(node) && !node.matches(".leaving"));
@@ -1266,6 +1362,8 @@ const StripViews = (() => {
 })();
 
 const PLACE_SLACK = 200, PLACE_ITEMS = ".card, .project, tbody tr";
+const USER_SCROLL = ["wheel", "touchstart", "keydown", "pointerdown"];
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 function keepPlace(block) {
   const viewTop = parseFloat(token("--view-top")), content = block.querySelector(".picked-content") ?? block;
   const gone = node => !node.isConnected || node.hidden || node.inert || node.classList.contains("leaving") || !node.getClientRects().length;
@@ -1288,14 +1386,23 @@ function keepPlace(block) {
   return () => {
     scroller.style.overflowAnchor = "none";
     hold();
-    const resized = "ResizeObserver" in window ? new ResizeObserver(hold) : null;
+    let released = false;
+    const resized = "ResizeObserver" in window ? new ResizeObserver(() => { if (!released) hold(); }) : null;
     resized?.observe(content);
-    const until = performance.now() + motionDuration("--motion-layout") + PLACE_SLACK;
-    const step = now => {
-      hold();
-      if (now < until) { requestAnimationFrame(step); return; }
+    const release = () => {
+      if (released) return;
+      released = true;
       resized?.disconnect();
       scroller.style.removeProperty("overflow-anchor");
+      USER_SCROLL.forEach(type => removeEventListener(type, takeOver, true));
+    };
+    const takeOver = event => { if (event.type !== "keydown" || SCROLL_KEYS.has(event.key)) release(); };
+    USER_SCROLL.forEach(type => addEventListener(type, takeOver, { capture: true, passive: true }));
+    const until = performance.now() + motionDuration("--motion-swap") + motionDuration("--motion-layout") + PLACE_SLACK;
+    const step = now => {
+      if (released) return;
+      hold();
+      if (now < until) requestAnimationFrame(step); else release();
     };
     requestAnimationFrame(step);
   };
@@ -2613,32 +2720,19 @@ function projectTile(project, facts) {
 }
 
 function renderProjectTiles(shown, facts) {
-  const grid = document.getElementById("projects"), duration = motionDuration("--motion-layout");
+  const grid = document.getElementById("projects");
   const tiles = shown.map(project => {
     if (!projectTiles.has(project.name)) projectTiles.set(project.name, projectTile(project, facts));
-    return stay(projectTiles.get(project.name));
+    return projectTiles.get(project.name);
   });
-  const current = [...grid.children].filter(node => !node.classList.contains("leaving"));
-  const leaving = current.filter(node => !tiles.includes(node));
-  leaving.forEach(forgetReveal);
-  if (!duration || !current.length) {
-    leaving.forEach(node => node.remove());
+  const current = [...grid.children];
+  const change = () => {
+    current.filter(node => !tiles.includes(node)).forEach(node => { forgetReveal(node); node.remove(); });
     placeChildren(grid, tiles);
-    reveal();
-    return;
-  }
-  const heightBefore = grid.getBoundingClientRect().height, before = new Map(current.map(node => [node, node.getBoundingClientRect()]));
-  fadeAway(grid, leaving);
-  placeChildren(grid, tiles);
-  const after = tiles.map(node => before.has(node) ? node.getBoundingClientRect() : null), heightAfter = grid.getBoundingClientRect().height;
-  const easing = token("--ease-out");
-  tiles.forEach((node, index) => {
-    const from = before.get(node), to = after[index];
-    if (!from || (from.left === to.left && from.top === to.top)) return;
-    node.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: "none" }], { duration, easing });
-  });
-  if (heightBefore !== heightAfter) grid.animate([{ height: `${heightBefore}px` }, { height: `${heightAfter}px` }], { duration, easing });
-  reveal();
+    return tiles;
+  };
+  if (!current.length) { change(); reveal(); return; }
+  exchange(grid, current, change);
 }
 function glideReflow(grid) {
   if (!("ResizeObserver" in window)) return;
@@ -2883,33 +2977,14 @@ function renderReleases() {
   update({ instant: true });
 }
 
-const groupMotion = new WeakMap();
 function showGroups(wrap, groups, shown, { instant = false } = {}) {
   const rows = groups.flat(), wanted = new Set(shown.flat());
-  const duration = instant ? 0 : motionDuration("--motion-layout");
-  const heightBefore = wrap.getBoundingClientRect().height, running = groupMotion.get(wrap) ?? [];
-  const opacity = new Map(running.length ? rows.filter(row => !row.hidden).map(row => [row, parseFloat(getComputedStyle(row).opacity)]) : []);
-  running.forEach(animation => animation.cancel());
-  groupMotion.delete(wrap);
-  const shownBefore = new Set(rows.filter(row => !row.hidden));
-  rows.forEach(row => { row.hidden = !wanted.has(row); row.inert = !wanted.has(row); });
-  if (!duration) return;
-  const heightAfter = wrap.getBoundingClientRect().height;
-  const leaving = rows.filter(row => shownBefore.has(row) && !wanted.has(row));
-  leaving.forEach(row => row.hidden = false);
-  const easing = token("--ease-out"), fade = motionDuration("--motion-swap");
-  const animations = [wrap.animate([{ height: `${heightBefore}px` }, { height: `${heightAfter}px` }], { duration, easing })];
-  rows.forEach(row => {
-    if (row.hidden) return;
-    const from = opacity.get(row) ?? (shownBefore.has(row) ? 1 : 0), to = wanted.has(row) ? 1 : 0;
-    if (from !== to) animations.push(row.animate([{ opacity: from }, { opacity: to }], { duration: to ? duration : fade, easing, fill: "forwards" }));
-  });
-  groupMotion.set(wrap, animations);
-  animations[0].finished.then(() => {
-    leaving.forEach(row => row.hidden = true);
-    animations.forEach(animation => animation.cancel());
-    groupMotion.delete(wrap);
-  }, () => {});
+  const change = () => {
+    rows.forEach(row => { row.hidden = !wanted.has(row); row.inert = !wanted.has(row); });
+    return rows.filter(row => wanted.has(row));
+  };
+  if (instant) { change(); return; }
+  exchange(wrap, rows.filter(row => !row.hidden), change);
 }
 
 function render() {
