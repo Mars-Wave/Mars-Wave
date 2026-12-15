@@ -1,7 +1,9 @@
-<a href="https://mars-wave.github.io/Mars-Wave/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="panels/contributions-dark.svg">
-  <img alt="Contribution calendar for the last year" src="panels/contributions-light.svg" width="100%">
-</picture></a>
+<p>
+  <a href="https://mars-wave.github.io/Mars-Wave/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="panels/contributions-dark.svg">
+    <img alt="Contribution calendar for the last year" src="panels/contributions-light.svg" width="100%">
+  </picture></a>
+</p>
 
 <p>
   <a href="https://mars-wave.github.io/Mars-Wave/"><picture>
