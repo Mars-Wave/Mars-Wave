@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
+      - name: Install font tools
+        run: python -m pip install fonttools==4.69.1
       - name: Build panels and page
         run: python scripts/site.py
         env:

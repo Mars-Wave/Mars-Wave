@@ -7,6 +7,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import card
 import panels
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -514,7 +515,9 @@ def main():
     gathered = gather()
     summary = panels.summarize(gathered["data"])
     panels.write_panels(summary)
-    write_site(site_data(gathered, summary))
+    content = site_data(gathered, summary)
+    write_site(content)
+    card.write(content)
 
 
 if __name__ == "__main__":
