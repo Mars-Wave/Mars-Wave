@@ -369,6 +369,7 @@
 <rect x="775" y="154" width="11" height="11" rx="2" fill="#eff2f5"/>
 <rect x="789" y="70" width="11" height="11" rx="2" fill="#eff2f5"/>
 <rect x="789" y="84" width="11" height="11" rx="2" fill="#eff2f5"/>
+<rect x="789" y="98" width="11" height="11" rx="2" fill="#eff2f5"/>
 <text x="89" y="62" font-size="11" font-weight="400" text-anchor="start" class="muted">Jan</text>
 <text x="145" y="62" font-size="11" font-weight="400" text-anchor="start" class="muted">Feb</text>
 <text x="201" y="62" font-size="11" font-weight="400" text-anchor="start" class="muted">Mar</text>
